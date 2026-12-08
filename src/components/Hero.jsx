@@ -228,7 +228,7 @@ export default function Hero({ onPrimary, onSecondary, staticSlide, slideOverrid
         ))
       )}
       <div style={heroStyles.scrim} className="ov-hero-scrim" />
-      <div style={heroStyles.noise} />
+      <div className="ov-hero-noise" style={heroStyles.noise} />
 
       <div className="ov-hero-content" style={heroStyles.content}>
         <SlideEyebrow light={slide.eyebrowLight}>{slide.eyebrow}</SlideEyebrow>

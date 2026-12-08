@@ -22,17 +22,21 @@ const THEMES = {
     labelColor: "var(--ov-navy-900)",
     detailColor: "var(--ov-grey-600)",
     dividerColor: "var(--ov-border-faint)",
-    textAlign: "center",
-    alignItems: "center",
+    textAlign: "left",
+    alignItems: "flex-start",
+    valueWeight: 400,
+    sectionPadTop: 24,
+    cellPad: "36px 40px",
+    footTopPad: 20,
   },
 };
 
-export default function StatsStrip({ variant = "default", stats, footnote, footnoteId }) {
+export default function StatsStrip({ variant = "default", stats, footnote, footnoteId, footnoteBottomPad = 40 }) {
   const t = THEMES[variant] ?? THEMES.default;
   const items = stats || STATS;
 
   return (
-    <section style={{ background: t.sectionBg }}>
+    <section style={{ background: t.sectionBg, paddingTop: t.sectionPadTop ?? 0 }}>
       <div className="ov-container">
         <div style={{
           display: "grid",
@@ -41,7 +45,7 @@ export default function StatsStrip({ variant = "default", stats, footnote, footn
         }} className={t.gridClass}>
           {items.map((s, i) => (
             <div key={s.label} style={{
-              padding: "52px 40px",
+              padding: t.cellPad ?? "52px 40px",
               borderLeft: i > 0 ? `1px solid ${t.dividerColor}` : "none",
               display: "flex",
               flexDirection: "column",
@@ -51,7 +55,7 @@ export default function StatsStrip({ variant = "default", stats, footnote, footn
             }}>
               <div style={{
                 fontFamily: "var(--ov-ff-display)",
-                fontWeight: 800,
+                fontWeight: t.valueWeight ?? 800,
                 fontSize: "clamp(22px, 2.4vw, 34px)",
                 lineHeight: 1,
                 color: t.valueColor,
@@ -84,7 +88,7 @@ export default function StatsStrip({ variant = "default", stats, footnote, footn
           ))}
         </div>
         {footnote ? (
-          <div style={{ padding: "28px 16px 40px" }}>
+          <div style={{ padding: `${t.footTopPad ?? 28}px 16px ${footnoteBottomPad}px` }}>
             <p id={footnoteId} style={{
               fontFamily: "var(--ov-ff-sans)",
               fontSize: 13,

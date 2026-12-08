@@ -64,7 +64,7 @@ const S = {
   },
 }
 
-export default function CTABanner({ eyebrow, title, titleAccent, body, cta = 'Get Started', onClick, secondary }) {
+export default function CTABanner({ eyebrow, title, titleAccent, body, cta = 'Get Started', onClick, secondary, headingStyle, accentStyle }) {
   return (
     <div style={S.wrap}>
       <div style={S.left}>
@@ -74,9 +74,9 @@ export default function CTABanner({ eyebrow, title, titleAccent, body, cta = 'Ge
             <span style={S.eyebrow}>{eyebrow}</span>
           </div>
         )}
-        <h2 style={S.heading}>
+        <h2 style={{ ...S.heading, ...headingStyle }}>
           {title}
-          {titleAccent && <> <em style={S.accent}>{titleAccent}</em></>}
+          {titleAccent && <> <em style={{ ...S.accent, ...accentStyle }}>{titleAccent}</em></>}
         </h2>
         {body && <p style={S.body}>{body}</p>}
       </div>

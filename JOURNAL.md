@@ -13,6 +13,15 @@ Shared session log for all AI agents. Newest entries at the top.
 - Local WP Professionals page: jQuery `Syntax error, unrecognized expression: #` traced to Ninja Popups `snp_resp()` (`arscode-ninja-popups` 4.7.5). Fixed locally with `if (popup !== undefined && popup !== '')`. The page's audience gate (popup 2221) is intentional and stays.
 - Upstream bug report written (not sent): `~/Developer/oceanview-backups/2026-12-08/ninja-popups-bug-report.md`.
 
+**Local WP homepage — A.M. Best footnote added (same session):**
+- Added the footnote (`id="home-rating-disclosure"`, wording copied from `HomeV2Page.jsx`) directly under the stats row on the local homepage, post ID 6 (`page_on_front`). Placement follows `StatsStrip.jsx`. The asterisk on "Rated by AM Best*" was already there.
+- Written straight to the local DB (`local`, `wp_posts`). Pre-change content saved at `~/Developer/oceanview-backups/2026-12-08/home-post-6-content.html`. Verified on `https://oceanview.local/`. Local only; nothing pushed to staging or prod.
+
+**Repo homepage matched to local WP (same session):**
+- Typography, spacing, and newsletter form now follow the local WP homepage at 1440px. Changes are scoped to `.home-v2-page` in `tokens.css` and `HomeV2Page.jsx`. Shared components only gained optional props with unchanged defaults (`StatsStrip.footnoteBottomPad`, `CTABanner.headingStyle` / `accentStyle`).
+- Section positions now match within about 10px per section. Still different: eyebrow size, text-link arrow glyph, hero ~8px taller on WP, newsletter form ~40px higher than WP.
+- Local WP: a bad DB write briefly put literal `\n` text into the homepage. Restored from revision 9090 and re-applied the footnote. Lesson: read WP post content with `HEX()` or a non-batch mysql mode, never `-B`.
+
 **Decisions:**
 - Did not remove the Professionals audience popup; it is a compliance gate.
 - Tried a PHP-FPM `OBJC_DISABLE_INITIALIZE_FORK_SAFETY` workaround for local 502s on `admin-ajax.php`. It did not reach the workers, so it was reverted from `www.conf.hbs`.
