@@ -2,6 +2,185 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-08 — Claude Code (Haiku 5.5) — Local WP + prototype health check
+
+**Request:** get the local WP site and the React prototype into a known-good state without breaking anything.
+
+**Done:**
+- Backups (outside the repo): `~/Developer/oceanview-backups/2026-12-08/` — repo tracked-change patch, untracked-files tarball, full copy of the local theme, original `ninjapopups.js`, original `www.conf.hbs`, baseline screenshots and `report.json`, and an upstream bug report.
+- Prototype: `npm run build` passes. All 72 hash routes load with no console errors.
+- Baseline captured: 10 main pages × 1440/390 px on prototype and local WP (40 screenshots).
+- Local WP Professionals page: jQuery `Syntax error, unrecognized expression: #` traced to Ninja Popups `snp_resp()` (`arscode-ninja-popups` 4.7.5). Fixed locally with `if (popup !== undefined && popup !== '')`. The page's audience gate (popup 2221) is intentional and stays.
+- Upstream bug report written (not sent): `~/Developer/oceanview-backups/2026-12-08/ninja-popups-bug-report.md`.
+
+**Decisions:**
+- Did not remove the Professionals audience popup; it is a compliance gate.
+- Tried a PHP-FPM `OBJC_DISABLE_INITIALIZE_FORK_SAFETY` workaround for local 502s on `admin-ajax.php`. It did not reach the workers, so it was reverted from `www.conf.hbs`.
+
+**Loose ends:**
+- Local-only: `admin-ajax.php` returns 502 because the local PHP-FPM workers abort (`SIGABRT`) on macOS fork safety. Not a theme or plugin bug; not seen on staging or prod.
+- Local-only: a 404 on every page for `cdn.acsbapp.com` config for `oceanview.local` (accessibility widget, unregistered domain).
+- The Ninja Popups fix lives only in the local plugin file. A plugin update will overwrite it until the upstream fix ships.
+- Repo working tree unchanged this session (still 12 modified and the untracked files from earlier work). No commits, no WPE pushes.
+
+## 2026-12-08 — Claude Code (Haiku 5.5) — Homepage A.M. Best disclosure
+
+**Request:** add the A.M. Best rating disclosure under the homepage trust strip.
+
+**Changes:**
+- `StatsStrip.jsx`: optional `footnote` and `footnoteId` props render a centered 13px note under the stats grid. Other callers are unchanged.
+- `StatsStrip.jsx` footnote is now a pill: `--ov-surface-tint` background, 24px radius, 12px 24px padding (first tried 6px, too tight per Matt's screenshot; now 12px 24px per Matt — "6pc" was set aside).
+- `HomeV2Page.jsx`: passes the disclosure text as supplied. Trust-strip label changed from "AM Best" to "A.M. Best" to match the disclosure. `HomePage.jsx` is untouched.
+
+**Verified:** `npm run build` passes. Playwright at 1440 and 390 shows the note once, no horizontal overflow, no page errors.
+
+**Loose ends:**
+- The disclosure says "February, 11, 2026". The comma is kept as supplied; compliance should confirm the wording and that this is still the current rating (today is 2026-12-08).
+- The asterisk is not yet a link to the note.
+- The same claim appears on other pages (HomePage hero copy, partner and product pages); those are not updated.
+
+## 2026-12-07 — Grok — LPL landing typography cleanup
+
+**Request:** typography cleanup on `#lpl-landing` following design audit.
+
+**Changes:** `.pm-page--lpl` CSS for `text-wrap`, tighter ch measure on long compliance copy, teal-700 eyebrows on light bands, launch fine-print size/contrast; partner shell micro labels 11px; nbsp copy fixes for stragglers in LevelCap launch + Harbourview rate qualifier.
+
+**Verified:** `npm run build` passes.
+
+## 2026-12-07 — Grok — Partner microsite touch targets
+
+**Request:** fix touch targets on `#lpl-landing` (partner shell + footer).
+
+**Changes:** `tokens.css` 44px min-height on pm-local nav/contact, region toggles, rate links, docs, featured CTAs, product/support links; footer link rows + social 44px at mobile.
+
+**Verified:** `npm run build` passes; Playwright @390 shows no sub-44px height on main/footer controls.
+
+## 2026-12-07 — opencode — Products hero: more breathing room, flat image bottom
+
+**Request (Matt):** hero needs more top and bottom padding; remove the cut-out image and give it a flat bottom.
+
+**Change (`PageHero.jsx`, `ProductsPage.jsx`):**
+- `PageHero` gained optional `flat` and `padding` props. Default behaviour is unchanged (`flat={false}`, `padding="20px 0 0"`), so other inner pages are untouched.
+- Products passes `flat` + `padding="40px 0"`: the white curved `HeroShaper` is no longer rendered, and the hero section now has 40px above and below the card.
+- Card height and border radius are unchanged; the bottom is now a straight image edge with the existing rounded card corners.
+
+**Verified:** `npm run build` passes. At 1440/1280/1024/390 the hero computes `40px` top and bottom padding, `.ov-hero-shaper` count is 0, and the page has no new overflow. Pre-existing at 1024: the footer signup row is 538px wide and pushes document `scrollWidth` to 1050 — unrelated to this change.
+
+**Open:** HomeV2 still uses the curved shaper; apply the same `flat` treatment there if Matt wants the new pages to match.
+
+## 2026-12-04 — opencode — LPL LevelCap addition (prototype + Figma)
+
+**Request (Matt):** add the LevelCap FIA content from `docs/Oceanview LPL Landing Page LevelCap addition red copy.docx` to the LPL landing page Figma board before the push.
+
+**Prototype (`src/components/LPLLandingPage.jsx`, `PartnerMicrosite.jsx`, `src/styles/tokens.css`):**
+- Hero paragraph → LevelCap version.
+- New `launch` band immediately below the hero: eyebrow, "Introducing Oceanview LevelCap™ FIA", "Your cap. Your term. Unchanged.", body, "Compare more than today's cap.", CTA, disclosure.
+- Rates: new intro + LevelCap rate card first (three cards total).
+- Products: "Three products…" + LevelCap story first, with "What stays the same. What can change." support block.
+- Resources: "Compare More Than Today's Cap." featured card + LevelCap resource column.
+- Support: intro, sales-desk copy, closing line.
+- `PartnerMicrosite` gained optional `launch` and `product.support`; `.pm-launch*` / `.pm-product__note*` styles; `.pm-featured` became auto-fit; `.pm-rate-grid` already 3-up.
+- **Withheld by the handoff's own rule:** 9.60% / 9.55% callouts and the effective-date sentence (optional pending rate confirmation). LevelCap National/CA rate-sheet links point at `#client-resources?tab=rates` until approved PDFs exist.
+- Verified at 1440 / 1280 / 1024 / 768 / 390: no horizontal scroll, no clipped text, no console errors.
+
+**Figma (`new pages`, `9001:32`):**
+- Matt imported the updated page into Page 18 (`9517:32`); the 1440 capture is `9517:644` (1440×7483, 212 editable text layers).
+- Adopted it as `LPL — LevelCap 2026-12-04` in section ① (`9383:14970`) at the old LPL slot; section resized to 4820×7883. Old `LPL — REV2 2026-10-29` moved to ⑥ SUPERSEDED and renamed; ⑥ resized to 4720×6758.
+- **Import defects fixed:** removed the Figma browser-extension toolbar overlay; changed the resources featured grid from 4 to 3 columns (cards were 287px and clipping their body copy); removed hard line breaks in card 1 so it reflows at 336px; aligned the three card bodies/links.
+- **Mobile 390:** rebuilt `LPL — 390 — LevelCap 2026-12-04` (`9517:1473`, 390×13435) from the DOM extractor with PP fonts via Desktop Bridge; removed the captured menu overlay and hidden desktop nav text. Section ③ resized to 1770×13835; old mobile artboard moved to Page 18 and marked superseded.
+- Verified 0 top-level overlaps.
+
+**Open:** LevelCap National/CA rate-sheet PDFs; Conversation Guide asset; rate callouts/effective date pending approval; Compliance sign-off.
+
+**Method learned:** the official Figma MCP plugin has **no PP Editorial New / PP Mori** (loadFontAsync fails); the Desktop Bridge plugin (figma-console) does. Page 18 imports are HTML→Figma captures — expect hidden overlays, 4-col grids and hard line breaks.
+
+**Follow-up 2026-12-07 — hero image:** the prototype/Figma heroes used `hero-beach-couple.jpg` (grey beach walk) while the live staging page uses the sailor couple (warm sunset). Downloaded `gen-x-cacuasian-couple-sitting-on-sail-boat-retirement-options-FIA-sm.webp` → `public/assets/lpl-hero-couple.webp`, pointed `hero.image` at it, and replaced the image fills on both Figma artboards (desktop `9517:735`, mobile `9517:1505`). Uploading with `upload_assets`'s `nodeIds` did **not** change the fills; upload once, read the hash, then set `fills` via `use_figma`.
+
+**Follow-up 2026-12-07 — LPL hero design pass:** LPL-only refinement scoped with `.pm-page--lpl` so Cetera keeps its approved hero. Title `clamp(32px, 3.3vw, 46px)`, lede 16px/1.65 at 56ch, rhythm 14px eyebrow→title, 14px title→body, 24px body→CTAs, column gap 56. Image 4:3 on desktop (542×406 at 1440), 16:9 at ≤1024 (960×540), 3:2 at ≤720 (358×239), with a soft offset gradient frame + shadow that is disabled once the hero stacks. Text leads the image at ≤1024 (order 0). Verified 1440/1024/768/390, no horizontal scroll; Cetera hero unchanged (36px title, 490×306 image at 1440).
+
+**Follow-up 2026-12-07 — hero max-height removed:** the prototype capped the hero image (`max-height: 320/240/150px` + `21/9` on mobile), which cropped the mobile photo to 150px. Staging has **no** max-height and uses a 16/10 ratio at every width (measured 1440 490×306, 1280 490×306, 1024 960×600, 768 704×440, 390 358×224). Removed all three caps and the 21/9 override. Figma mobile `9517:1505` resized 150→224 and everything below shifted +74; frame 13435→13509, section ③ 13835→13909.
+
+## 2026-10-31 — opencode — Figma: revised pages rebuilt as native artboards
+
+**Request (Matt):** "use this page and organize it the pages asked to be revised first" — page `✅ DEV New` (`8014:2`) — then "update everything needed". Follow-up: "i need everything that we have done that is new or revised here [page `new pages`, `9001:32`] and replace what is revised".
+
+**`new pages` (`9001:32`) is now the live inventory.** Section ① `9383:14970` **REVISED 2026-10-29** sits above the page row and holds the three rebuilt artboards (Cetera, LPL REV2, Professional Blog) with labels. The stale June `LPL` (`9006:2280`) and `blog` (`9381:1809`) were pulled out of the row into `SUPERSEDED — June 2026 LPL + blog artboards` (`9388:21258`) below it; Renewal Rates moved into the freed slot. Zero overlapping nodes.
+
+**`✅ DEV New` (`8014:2`)** keeps ②–⑥ (1440 page row, 2026 sections, June captures, June partner superseded group) plus a pointer note at the top. Section ① moved wholesale to `new pages`.
+
+**Follow-up ("do it") — added the missing pages and mobile:** section ② `9389:21261` **Products** `9389:22445` (1440×6810 — option-5 category pills + product tabs, previously absent) and **Home** `9389:22838` (1440×5428); section ③ `9390:23036` **MOBILE 390** for Cetera `9390:23037`, LPL `9390:23465`, Professional Blog `9390:23797` (the board had zero mobile artboards). Board order is now ① desktop partners → ② new pages → ③ mobile → page row → superseded, no overlaps. Two extractor fixes came out of it: CSS `linear-gradient` scrims now become `GRADIENT_LINEAR` fills (Figma requires `a` on every stop colour, otherwise it throws and the layer silently vanishes), and `background-image: url(...)` layers become image ops with `/noise/i` textures skipped. **Follow-up 2 — layer organization:** the board is now exactly six top-level layers, panel order matching canvas order (① top → ⑥ bottom, 500px gaps): ① REVISED desktop partners → ② Products + Home → ③ MOBILE 390 → ④ `9390:23982` **PAGE ARTBOARDS** (all 14 June captures pulled into one section as a two-row grid — 6 product pages, then 8 resources/audience, with row labels) → ⑤ `9390:23986` **2026 SECTIONS** (the three comparison/Compliance sections nested inside one section) → ⑥ SUPERSEDED. Duplicate brochure captures renamed `(1 of 4)`…`(4 of 4)`. Verified 0 overlaps at top level, inside each section, and no child overflowing its section.
+
+Contact deferred until its tab scope is confirmed; the 11 remaining June captures left alone.
+
+**Organized `✅ DEV New`:** ① `9383:14970` **REVIEW FIRST** (cream) = the three revised artboards + labels · ② `9383:15704` 1440 page artboards in one row · ③ `9383:15705` 2026 sections · ④ `9383:15706` / ⑤ `9383:15707` June captures · ⑥ `9388:21253` **SUPERSEDED** (the three June partner artboards, renamed `[superseded 2026-10-29]`).
+
+**Built (native, editable — no screenshots):**
+
+| Artboard | Node | Size |
+|---|---|---|
+| `Cetera — 2026-10-29` | `9388:20285` | 1440×6557 |
+| `LPL — REV2 2026-10-29` | `9388:20717` | 1440×6398 |
+| `Professional Blog — 2026-10-29` | `9388:21057` | 1440×4184 |
+
+**Method:** Playwright dumps the live `#app` DOM to ops JSON (rects, **per-line** text runs, images, SVGs) at 1440px → one `figma_execute` call builds each frame. Per-line runs are what fixed the mixed-style headings (`<em>` in `h1`/`h3`) that previously drew on top of the plain text; 4px width slack + `textAutoResize='NONE'` stops any rewrap from overlapping the block below.
+
+**Other fixes found in QA:** `A`/`BUTTON` must not be flattened as inline text (it swallowed the outline pills), `var(--ov-*)` has to be resolved inside SVG markup or icons render invisible, and 1px thin rects (eyebrow dashes, dividers, link underlines) need their own rule — an area threshold silently dropped them all.
+
+**Images:** the plugin can't `fetch` the repo or localhost, so artboards reuse existing file hashes — `hero-couple.jpg`→`7fbeb89b…`, `family.png`→`d6290a8a…`, `older-couple-1.png`→`0adf505f…`, `couple-walking.png`→`307abb8f…`, `hero-beach-couple.jpg`→`e11db662…`, logo→`cb451f96…`; blog post images were read off the old `blog` artboard by post title.
+
+**Verified:** frame exports at 1440 compared band-by-band with Playwright full-page captures (hero, rate cards, product stories, resources, AM Best, support, final band, disclosures, footer). No numeric rate tables anywhere — still withheld pending channel-approved sources. LPL footer has no newsletter block; blog keeps it.
+
+**Open:** unchanged — Cetera/LPL rate values, effective dates and National/CA PDFs unapproved; Simplicity wholesaler map URL provisional; `#horizon-myga` wording unverified; Compliance sign-off on LPL/Cetera policy-form and rating disclosures.
+
+## 2026-10-31 — opencode — LPL REV2 copy pass
+
+**Request (Matt):** the full `Oceanview_LPL_Microsite_Staging_Refinement_Copy_Design_Handoff_REV2.docx` text arrived; "the designs are already there" — refine the LPL page to it exactly rather than build new Figma frames.
+
+**Done — REV2 is a refinement, not a redesign:**
+
+| Area | Change |
+|---|---|
+| Utility bar | FOR LPL FINANCIAL PROFESSIONALS / DISTRIBUTED BY SIMPLICITY + `855-805-7684` + **Find Your Wholesaler** |
+| Hero | Single REV2 paragraph, no extra product line; hero 497 → **402px**, rates top 665 → **570px** @1440 (831 @390) |
+| Rates | "Special fixed strategy rates: Contract Year 1 only" / "Guaranteed interest rates for the selected initial guarantee period"; both qualifiers and the closing line replaced with REV2 wording |
+| Products | "Two products. Different roles in the conversation."; FIA + Horizon copy verbatim, Horizon gets two body paragraphs; CTAs → Explore Current FIA/Horizon Rates, View Horizon MYGA Details |
+| Resources | Advisor-facing Financial Strength copy + "application forms and guidance through Simplicity" |
+| Why Oceanview | Eyebrow changed; REV2 body + REV2 rating qualifier |
+| Support | "Have a case in mind? Start with Simplicity." + REV2 body/closing + Find Your Simplicity Wholesaler |
+| Disclosures | Both REV2 paragraphs verbatim + LPL-specific Compliance disclosures still to be added |
+
+**Still withheld by requirement:** no numeric rate tables, no term asserted (FIA 5/7/10 and Horizon 3/5/7/10 all need live-availability confirmation), no Horizon band rate without a named band and rider election. October 7 FIA analysis stays historical.
+
+**Shell:** `PartnerMicrosite` gained optional `hero.productsLine` / `hero.contactLine`, `utility.link`, `product.paragraphs[]`, `support.closing` — Cetera unaffected.
+
+**Verified:** `npm run build` passes; 1440 + 390, no overflow, zero numeric tables on either partner page.
+
+**Open:** corrected Rates That Keep Pace PDF (Sept version's outdated Vermont restriction); Horizon Oct 13 specs vs Oct 28 rate-sheet premium-band/form-language reconciliation; `#horizon-myga` product-name/form/maturity wording; North Carolina new-business pause + platform state permissions; Product/Compliance sign-off on product explanations, guarantees, rider/liquidity language, rating text and disclosures.
+
+## 2026-10-31 — opencode — Cetera + LPL microsite refinement + Professional Blog
+
+**Request (Matt):** build Mae's 2026-10-29 staging refinement round for the Cetera and LPL microsites, plus the missed Professional Blog redesign. Target is **client staging review only**.
+
+**Built (React prototype):**
+
+| Area | Change |
+|---|---|
+| Shell | new `src/components/PartnerMicrosite.jsx` — local utility bar, compact hero, rate groups, product stories, resources, strength strip, support panels, final band, disclosures |
+| Cetera | 3 rate groups, 3 product stories, **two** support panels (NFG + Cetera), resource/doc groups per product |
+| LPL | REV2 scope: 2 rate groups, 2 product stories, **Simplicity only** support (`tel:+18558057684`) |
+| Removed | John/Betty case study + consumer email signup on both pages; footer signup suppressed for `cetera-landing` / `lpl-landing` |
+| Proof | generic proof replaced with Oceanview-only **AM Best A (Excellent), Stable, Feb 11 2026, third of 15** |
+| Blog | `#professional-blog` surfaces the approved `#blog` design (`BlogPage`) with an `h1`; content + links untouched |
+| CSS | `.pm-*` block appended to `src/styles/tokens.css` (1024/720/480 breakpoints) |
+
+**Decision — rates withheld.** No channel-approved, effective-dated Cetera or LPL rate source exists, so every numeric table ships in a designed "published in the linked rate sheets" state. A row can be inserted (`term`, `rate`, `strategy`, `state`) without touching structure, but only when the number, effective date, PDF and qualifier arrive together.
+
+**Verified:** `npm run build` passes; 1440 and 390 both pages — Cetera 3 groups / 3 products, LPL 2 / 2, no horizontal overflow, rates reachable inside the first mobile screen-and-a-bit, LPL shows no invented email.
+
+**Docs:** `docs/CETERA_LPL_MICROSITE_HANDOFF_2026-10-29.md` — section order, module specs, hidden modules, **D1–D12 dependency/approval map**, WPBakery row mapping, analytics events, QA checklist, Professional Blog WP steps.
+
+**Loose ends:** LPL REV2 `.docx` is not on this machine (built from the task-text B spec); no approved rate values/dates; Cetera National/CA + brochure/spec links are internal placeholders; LPL spec links internal; Simplicity map URL provisional; NFG logo missing from repo; compliance review of the final disclosure block outstanding. **No WP deployment performed.**
+
 ## 2026-10-24 — DeepSeek (OpenCode) — Rate inventory for Mikko / Mae
 
 **Request (Matt):** give Mikko a list of every rate location across the site so he can copy them into one place for Mae to update.
