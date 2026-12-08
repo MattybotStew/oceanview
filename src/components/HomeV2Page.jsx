@@ -9,7 +9,7 @@ import { PillMint, PillGhost, TextLink } from './Buttons.jsx'
 
 // ── Trust / proof bar (draft §2) ──────────────────────────────────────────────
 const TRUST_STATS = [
-  { value: 'A (Excellent)', label: 'Rated by AM Best*' },
+  { value: 'A (Excellent)', label: 'Rated by A.M. Best*' },
   { value: '$XX.X Billion', label: 'Total Assets*' },
   { value: 'Focused on Annuities', label: 'Fixed & Fixed Indexed Solutions' },
   { value: 'Broad Distribution', label: 'Through Agents, Advisors, Banks & Broker-Dealers' },
@@ -183,7 +183,12 @@ export default function HomeV2Page({ goto }) {
       />
 
       {/* §2 Trust / proof bar */}
-      <StatsStrip variant="light" stats={TRUST_STATS} />
+      <StatsStrip
+        variant="light"
+        stats={TRUST_STATS}
+        footnoteId="home-rating-disclosure"
+        footnote="*A.M. Best Rating as of February, 11, 2026, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. The outlook assigned to these Credit Ratings is stable."
+      />
 
       {/* §3 Audience routing — centered display intro (editorial) */}
       <section style={{ background: '#fff' }} className="ov-section">
