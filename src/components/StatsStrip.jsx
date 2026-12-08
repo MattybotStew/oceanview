@@ -27,7 +27,7 @@ const THEMES = {
   },
 };
 
-export default function StatsStrip({ variant = "default", stats }) {
+export default function StatsStrip({ variant = "default", stats, footnote, footnoteId }) {
   const t = THEMES[variant] ?? THEMES.default;
   const items = stats || STATS;
 
@@ -83,6 +83,24 @@ export default function StatsStrip({ variant = "default", stats }) {
             </div>
           ))}
         </div>
+        {footnote ? (
+          <div style={{ padding: "28px 16px 40px" }}>
+            <p id={footnoteId} style={{
+              fontFamily: "var(--ov-ff-sans)",
+              fontSize: 13,
+              lineHeight: 1.6,
+              color: t.detailColor,
+              margin: "0 auto",
+              padding: "12px 24px",
+              maxWidth: 800,
+              textAlign: "center",
+              background: "var(--ov-surface-tint)",
+              borderRadius: 24,
+            }}>
+              {footnote}
+            </p>
+          </div>
+        ) : null}
       </div>
     </section>
   );
