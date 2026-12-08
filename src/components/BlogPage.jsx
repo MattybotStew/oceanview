@@ -154,7 +154,7 @@ function PostCard({ category, date, title, excerpt, img, href }) {
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 
-export default function BlogPage() {
+export default function BlogPage({ heading = "Blog" }) {
   const [activeCategory, setActiveCategory] = useState("All");
 
   const filtered = activeCategory === "All"
@@ -163,6 +163,9 @@ export default function BlogPage() {
 
   return (
     <main>
+      {/* Page-level heading — visually hidden; the featured post is the visual
+          entry point in the approved design. */}
+      <h1 className="pm-sr-only">{heading}</h1>
       {/* ── Featured post ─────────────────────────────────────────────────── */}
       <section style={{ background: "var(--ov-navy-1000)" }} className="ov-section">
         <div className="ov-container">

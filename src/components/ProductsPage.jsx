@@ -463,6 +463,8 @@ export default function ProductsPage({ navVariant = "default" }) {
         titleAccent="protect and grow your savings."
         subtitle="Explore our full lineup of fixed and fixed-indexed annuities — principal protection guaranteed, competitive rates, and zero market risk."
         ctaPrimary="Compare Products"
+        flat
+        padding="40px 0"
       />
 
       {isFilter ? (

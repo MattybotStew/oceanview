@@ -83,7 +83,7 @@ const STUB_ROUTES = {
 const ROUTE_TO_NAV = {
   "about": "About", "products": "Products",
   "client-resources": "Client Resources", "insights": "Insights",
-  "faq": "FAQ", "blog": "Blog", "blog-annuity-timing": "Blog", "blog-retirement-protection-agent": "Blog", "blog-retirement-protection-client": "Blog", "leadership": "About", "board": "About", "newsroom": "About",
+  "faq": "FAQ", "blog": "Blog", "professional-blog": "Blog", "blog-annuity-timing": "Blog", "blog-retirement-protection-agent": "Blog", "blog-retirement-protection-client": "Blog", "leadership": "About", "board": "About", "newsroom": "About",
   "white-papers": "Insights", "case-studies": "Client Resources",
   "retirement-risk": "Insights", "life-events": "Insights",
   "rrs-market-risk": "Insights", "rrs-inflation-risk": "Insights",
@@ -108,7 +108,7 @@ const HOME_V2_ROUTES = new Set(["home", "home-v2"]);
 
 const PAGE_ROUTES = new Set([
   "", "home", "products", "about", "client-resources", "insights", "faq",
-  "blog", "blog-annuity-timing", "blog-retirement-protection-agent", "blog-retirement-protection-client", "leadership", "board", "newsroom", "white-papers", "case-studies",
+  "blog", "professional-blog", "blog-annuity-timing", "blog-retirement-protection-agent", "blog-retirement-protection-client", "leadership", "board", "newsroom", "white-papers", "case-studies",
   "retirement-risk", "life-events", "downloads", "brochures", "our-story", "individuals", "state-approval",
   "rrs-market-risk", "rrs-inflation-risk", "rrs-longevity-risk", "rrs-interest-rate-risk",
   "les-approaching-retirement", "les-market-volatility", "les-financial-windfall", "les-career-transitions",
@@ -162,6 +162,7 @@ export default function Page() {
       "insights": "Insights — Oceanview",
       "faq": "FAQ — Oceanview",
       "blog": "Blog — Oceanview",
+      "professional-blog": "Financial Professional Blog — Oceanview",
       "blog-annuity-timing": "When Is the Best Time to Consider Buying an Annuity? — Oceanview",
       "blog-retirement-protection-agent": "Retirement Protection Starts with Better Questions — Oceanview",
       "blog-retirement-protection-client": "Five Questions to Ask About Protecting Your Retirement Plan — Oceanview",
@@ -197,6 +198,8 @@ export default function Page() {
       "russell-strategy": "Russell 2000 Crediting Strategy — Harbourview FIA — Oceanview",
       "nasdaq-strategy": "Nasdaq-100 Crediting Strategy — Harbourview FIA — Oceanview",
       "national-senior-games": "Oceanview Life | Proud Sponsor of the National Senior Games Association",
+      "cetera-landing": "Cetera — Current Rates and Resources — Oceanview",
+      "lpl-landing": "LPL — Current Rates and Resources — Oceanview",
       "protection-for-whats-next": "Protection for What's Next | Oceanview Life",
       "alzheimers-awareness": "Financial Planning for Alzheimer's & Dementia | Oceanview",
       "renewal-rates": "Harbourview FIA Renewal Rates | Oceanview Life",
@@ -221,6 +224,7 @@ export default function Page() {
       "insights": "Retirement planning insights, research, and educational content from Oceanview Life and Annuity.",
       "faq": "Frequently asked questions about Oceanview annuities, products, account management, and company information.",
       "blog": "Articles and perspectives on retirement planning, annuities, and financial security from Oceanview.",
+      "professional-blog": "A financial professional blog from Oceanview — retirement planning perspectives, product updates and practical resources for advisors.",
       "blog-annuity-timing": "A practical look at when it makes sense to consider buying an annuity, from approaching retirement to reassessing income needs.",
       "blog-retirement-protection-agent": "Use Oceanview's Retirement Protection Conversation Guide and Checkup to ask better questions, uncover priorities and earn permission for a deeper planning discussion.",
       "blog-retirement-protection-client": "Five educational questions to help you reflect on predictable income, market uncertainty, interest rates, longevity and the role of your savings in retirement.",
@@ -235,6 +239,8 @@ export default function Page() {
       "levelcap": "LevelCap Fixed Indexed Annuity keeps the declared cap level for the full 5- or 7-year surrender-charge period on selected Cap Rate Guarantee Strategies.",
       "fia-overview": "Explore Oceanview's Fixed Indexed Annuity line — Harbourview FIA, CapLock, LevelCap, and Topsider — index-linked growth with zero-floor principal protection.",
       "national-senior-games": "Oceanview Life and Annuity Company is proud to sponsor the National Senior Games Association and celebrate active aging, community, competition and the long game in life and retirement.",
+      "cetera-landing": "Current Cetera-approved rates, product materials and sales support for Harbourview MYGA, Harbourview FIA and CapLock FIA — for Cetera financial professionals only.",
+      "lpl-landing": "Current LPL-approved rates, product materials and Simplicity support for Harbourview FIA and Horizon MYGA — for LPL financial professionals only.",
       "protection-for-whats-next": "Use Oceanview's Retirement Protection Conversation Guide and client Checkup to ask better questions, uncover retirement priorities and identify where a deeper conversation may help.",
       "alzheimers-awareness": "Learn practical steps to plan for Alzheimer's and dementia, from legal documents and care costs to financial safeguards, retirement resources and next steps.",
       "renewal-rates": "Explore Oceanview’s historical Harbourview FIA renewal cap-rate experience, how renewal rates are reviewed, and what financial professionals should consider beyond the initial rate.",
@@ -328,6 +334,7 @@ export default function Page() {
       case "agent-faqs":        return <AgentFAQsPage />;
       case "contact":           return <ContactPage />;
       case "blog":               return <BlogPage />;
+      case "professional-blog":  return <BlogPage heading="Financial Professional Blog" />;
       case "blog-annuity-timing": return <BlogArticlePage />;
       case "blog-retirement-protection-agent": return <BlogProtectionAgentArticlePage />;
       case "blog-retirement-protection-client": return <BlogProtectionClientArticlePage />;
@@ -359,7 +366,7 @@ export default function Page() {
       <div id="main-content" tabIndex={-1} style={{ outline: "none" }}>
         {renderPage()}
       </div>
-      <Footer hideSignup={route === "national-senior-games" || route === "alzheimers-awareness" || HOME_V2_ROUTES.has(route)} />
+      <Footer hideSignup={route === "national-senior-games" || route === "alzheimers-awareness" || route === "cetera-landing" || route === "lpl-landing" || HOME_V2_ROUTES.has(route)} />
       <BackToTop />
     </>
   );

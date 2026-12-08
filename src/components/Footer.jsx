@@ -174,9 +174,9 @@ const S = {
     paddingTop: 14,
   },
   socialBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     border: '1px solid rgba(255,255,255,.2)',
     display: 'inline-flex',
     alignItems: 'center',

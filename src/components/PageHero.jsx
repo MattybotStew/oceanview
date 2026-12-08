@@ -2,10 +2,10 @@
 import { PillMint, PillGhost } from './Buttons.jsx'
 import HeroShaper from './HeroShaper.jsx'
 
-export default function PageHero({ image, imgFocus, badge, eyebrow, title, titleAccent, subtitle, ctaPrimary, onPrimary, ctaSecondary, onSecondary }) {
+export default function PageHero({ image, imgFocus, badge, eyebrow, title, titleAccent, subtitle, ctaPrimary, onPrimary, ctaSecondary, onSecondary, flat = false, padding = "20px 0 0" }) {
   return (
     <div className="ov-hero-wrapper" style={{ }}>
-      <section style={{ paddingTop: 20, paddingBottom: 0 }}>
+      <section style={{ padding }}>
         <div
           className="ov-hero-card"
           style={{
@@ -22,7 +22,7 @@ export default function PageHero({ image, imgFocus, badge, eyebrow, title, title
               style={{ position: "absolute", inset: 0, zIndex: 1, background: `url("assets/Noise.png") 0 0 / 200px, linear-gradient(85deg, rgba(0,31,84,.82) 0%, rgba(0,31,84,.4) 60%, transparent 100%)` }}
             />
           )}
-          <HeroShaper />
+          {!flat && <HeroShaper />}
             <div className="ov-hero-content">
               {badge && (
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'transparent', border: '1px solid rgba(255,255,255,.55)', borderRadius: 200, padding: '5px 12px', marginBottom: 4, alignSelf: 'flex-start' }}>
