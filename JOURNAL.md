@@ -2,6 +2,14 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (product rate sections) — OpenCode (DeepSeek V4.1 Flash) — HVM + Harbourview FIA
+
+- Added local's **Current rates** section to `harbourview-myga` and `harbourview-fia` product pages, using the existing `CurrentRatesBlock` (term tabs + rate + note) and local's headings/copy:
+  - HVM: "Current Harbourview MYGA Rates / Lock in a guaranteed rate for a defined period." with 2–10 year terms, Standard band values, $70k+ note, effective 2026-11-20.
+  - HFIA: "Current Harbourview FIA Rates" with local's cap explanation, 3/5/7/10-year terms, S&P 500 cap values.
+- Section renders first in the page body, matching local's order; sidebar gains "Current rates" at the top.
+- Verified 1440/390: section present, rates display, no overflow, no console errors.
+
 ## 2026-12-09 (series imagery) — OpenCode (DeepSeek V4.1 Flash) — RRS / Life Events imagery
 
 - Series article images (ArticleTemplatePage `s3.img`) now render **4:3 with object-fit cover**, matching local's crop instead of repo squares. That alone made the four LES pages and RRS Market Risk match local image-for-image.

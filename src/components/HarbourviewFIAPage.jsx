@@ -253,6 +253,16 @@ const PRODUCT = {
 
   sectionOrder: ["creditingStrategies", "rateGuarantee", "simpleExample"],
 
+  currentRates: {
+    eyebrow: "Current rates",
+    heading: "Current Harbourview FIA Rates",
+    sub: "See today’s interest-crediting opportunities. The cap is the maximum indexed interest that may be credited for the applicable strategy and crediting period. It is not a guaranteed rate of return. Indexed interest depends on index performance and contract terms.",
+    terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
+    ratesByTerm: { "3-Year": "7.00%", "5-Year": "8.40%", "7-Year": "8.50%", "10-Year": "8.50%" },
+    detail: "S&P 500 Annual Point-to-Point with Cap Rate, Year 1.",
+    effectiveDate: "Effective 2026-11-20. Eligible states: not confirmed.",
+  },
+
   navLabels: {
     creditingStrategies: "Crediting approaches",
     rateGuarantee: "Choosing a strategy",
