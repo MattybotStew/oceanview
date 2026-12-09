@@ -73,7 +73,7 @@ const POST = {
     "pillB": "View MYGA Options",
     "pillBHash": "harbourview-myga",
     "img": [
-      "assets/family.png",
+      "assets/local/rrs-longevity-risk/hero-family-beach.webp",
       "Family enjoying retirement together"
     ]
   },

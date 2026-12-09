@@ -2,6 +2,12 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (series imagery) — OpenCode (DeepSeek V4.1 Flash) — RRS / Life Events imagery
+
+- Series article images (ArticleTemplatePage `s3.img`) now render **4:3 with object-fit cover**, matching local's crop instead of repo squares. That alone made the four LES pages and RRS Market Risk match local image-for-image.
+- Imported local photography for the remaining five: `life-events` (RV couple), `retirement-risk`, `rrs-inflation-risk` (outdoor walk), `rrs-interest-rate-risk` (lighthouse), `rrs-longevity-risk` (beach family). `retirement-risk` still has an unmatched local banner image (1200×260) that has no slot in the repo layout.
+- Re-audit: 5/5 routes now match local image-for-image (retirement-risk 1 of 2).
+
 ## 2026-12-09 (press release fixes) — OpenCode (DeepSeek V4.1 Flash) — release matches local: video, no sidebar, no CTA
 
 - Removed the **"Questions about this announcement?" sidebar** and the closing CTA from the press-release template render (they were repo additions, not on local).
@@ -199,6 +205,8 @@ Layout: back link → press-release eyebrow → H1 42/40.96/28 (max 860) → dat
 **New text styles:** Post H1 (three sizes), Post H3 (three sizes), Body/Post, Body/Post Bold (Semibold — PP Mori has no Bold), Body/Post Quote, Body/Sidebar.
 
 **Note:** the earlier draft (built from the WP page) was replaced; heights run ~2–6% short of the browser because PP Mori sets tighter in Figma.
+
+**Revision (5173 build):** the localhost:5173 version is newer than the repo-preview build — single column (no sidebar, no date, no CTA), a 16:9 **video** block (`assets/local/press-release-pickleball/Oceanview-16.mp4`) after the third paragraph, and a bold "About Oceanview Life and Annuity Company" line instead of an H3. Frames rebuilt to match: 1440 = 3,383, 1024 = 3,366, 390 = 6,355 (browser: 3,452 / 3,618 / 6,660); the video is represented by a still frame at 16:9 (hash `96a34525…`). Its footer uses four new columns (Individuals / Financial Professionals / About Oceanview / Resources) — the master `Footer` component still has the older Products / Company / Client Resources / Insights sets, so the page uses the master component pending a global footer decision.
 
 ## 2026-12-10 (overlap audit) — OpenCode (DeepSeek V4.1 Flash) — Artboard spacing audit
 

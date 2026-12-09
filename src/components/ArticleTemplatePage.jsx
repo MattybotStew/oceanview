@@ -204,7 +204,9 @@ function SeriesLayout({ post }) {
               </div>
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <img src={post.s3.img[0]} alt={post.s3.img[1]} loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
+              <div style={{ aspectRatio: '4 / 3', borderRadius: 20, overflow: 'hidden' }}>
+                <img src={post.s3.img[0]} alt={post.s3.img[1]} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              </div>
             </div>
           </div>
         </div>

@@ -73,7 +73,7 @@ const POST = {
     "pillB": "View All Products",
     "pillBHash": "products",
     "img": [
-      "assets/older-couple-1.png",
+      "assets/local/rrs-inflation-risk/hero-walk.png",
       "Retirees planning for the future"
     ]
   },

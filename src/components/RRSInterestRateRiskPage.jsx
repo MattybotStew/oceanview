@@ -73,7 +73,7 @@ const POST = {
     "pillB": "View Sky Harbourview MYGA",
     "pillBHash": "sky-harbourview-myga",
     "img": [
-      "assets/lighthouse.jpg",
+      "assets/local/rrs-interest-rate-risk/hero-lighthouse.png",
       "Lighthouse representing stability"
     ]
   },

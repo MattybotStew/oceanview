@@ -158,7 +158,7 @@ export default function RetirementRiskPage() {
               </div>
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <img src="assets/older-couple-1.png" alt="Couple reviewing retirement plan" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
+              <div style={{ aspectRatio: '4 / 3', borderRadius: 20, overflow: 'hidden' }}><img src="assets/local/retirement-risk/hero-image.jpeg" alt="Couple reviewing their retirement plan" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /></div>
             </div>
           </div>
         </div>
