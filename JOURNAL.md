@@ -2,6 +2,21 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+
+## 2026-12-09 (Gemini CLI setup) — Claude Code (Haiku 5.5)
+
+**Ask:** get Gemini CLI running in this repo.
+
+**Done:**
+- Gemini CLI 0.73.0 at `/opt/homebrew/bin/gemini`; API-key auth works.
+- Added `.gemini/settings.json` so Gemini loads `AGENTS.md` (and `GEMINI.md` if present) as project context.
+- Trusted the repo in `~/.gemini/trustedFolders.json` (user-level, not in git).
+- Default model set to `gemini-3-flash-preview` in `~/.gemini/settings.json` (user-level): `gemini-3.1-pro` has zero free-tier quota.
+
+**Decisions:** `.gemini/settings.json` is committed so other agents and machines get the same setup.
+
+**Loose ends:** `AGENTS.md:324` has `@FIGMA.md`, which doesn't exist; Gemini logs a harmless import error on every run. Interactive mode not yet tested (headless only). `gemini-2.5-flash` is retired for new users.
+
 ## 2026-12-10 (Products page + component sweep) — OpenCode (DeepSeek V4.1 Flash) — 1440 / 1024 / 390
 
 **Ask:** build `#products` (localhost:5173) and "make sure all pages are using components when needed".
