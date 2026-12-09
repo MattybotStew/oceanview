@@ -2,6 +2,44 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-10 (Products page + component sweep) — OpenCode (DeepSeek V4.1 Flash) — 1440 / 1024 / 390
+
+**Ask:** build `#products` (localhost:5173) and "make sure all pages are using components when needed".
+
+**New components** (Components page → section `Products Catalog`, y = 11,000):
+| Set | Variants | Text props |
+|---|---|---|
+| `Card / Product Catalog` | Tone=Light/Dark × Count=3/4/5 | Name, Rate, Rate Note, Title, Body, Ideal, Bullet 1–5, Link + `Show Rate` / `Show Ideal` booleans |
+| `List / Check` | Tone=Light/Dark | bullet text (3 rows) |
+| `Nav / Category Chip` | State=Default/Active | Label, Sub |
+| `Nav / Product Tab` | State=Default/Active | Label |
+| `Nav / Category Picker` | single | Value |
+| `Stats / Item Display` | Size=Desktop/Tablet/Mobile | Value, Label (added in the sweep, see below) |
+
+**Products frames** (after Press Release — 390, 200px gaps, x = 26,626 / 28,266 / 29,530):
+| Frame | Figma height | Browser height |
+|---|---|---|
+| Products — 1440 | 5,216 | 5,191 |
+| Products — 1024 | 4,789 | 5,073 |
+| Products — 390 | 8,511 | 9,386 |
+
+Structure: Header (desktop 3:58 / compact 3:640 at 1024 and 390 — matches localhost) → Hero / Page variant with the dock-couple photo → 40px gap → product nav (2 category chips + 3 product tabs; mobile = category picker + scrollable tab strip) → white Fixed Annuities band (480/403/358 photo + copy + 3 checks, then 2-up cards and the full-width Sky card) → navy Fixed Indexed band (photo left, same anatomy, 2 dark cards) → CTA / Banner ("Find the right annuity for your clients." / Contact Sales) → Footer Signup → Footer.
+
+**Gotchas found (record these):**
+- `resize()` resets sizing modes — every helper must re-apply `primaryAxisSizingMode`/`counterAxisSizingMode` *after* resize, or auto-layout frames freeze at the resize height.
+- Frames appended to an auto-layout root need `layoutSizingHorizontal="FILL"`, otherwise they keep their 100px build width and centre off-canvas.
+- `text` nodes have no `padding` — wrap the label in a frame to add spacing.
+- **Mobile Hero / Page renders broken when the instance carries any override** (text, fill, button label): lines compress and overlap. Fix used here: bake the copy + photo into the `Size=Mobile` variant and place a **no-override instance**. The desktop/tablet variants are unaffected. Also fixed the hero `Eyebrow Wrap` height (was 10px, clipping the 16px eyebrow).
+- The capture tool renders multi-line text unreliably at scale < 1 — verify hero type at scale 1.
+
+**Component sweep:** existing pages were checked. CTA sections already wrap a `CTA / Banner` instance; Homepage stats already use `Stats / Item`. The only hand-built repeated block left was **Our Story's 4 stats** (×3 widths) — replaced with the new `Stats / Item Display` instances. Remaining hand-built: Homepage ×5 `Hero`/`Rates CTA` and Our Story `Hero` (text-only, no image) — both are one-off composites with no matching component variant yet; flagged for a `Hero / Home` + `Hero / Text` pair.
+
+## 2026-12-09 (product rate sections 2) — OpenCode (DeepSeek V4.1 Flash) — CapLock + Sky
+
+- Added local **Current rates** sections to `caplock` ("Current CapLock FIA Rates", 5/7-year guaranteed caps 9.60% / 9.55%) and `sky-harbourview-myga` ("Current Sky Harbourview MYGA Rates", 3/5/7/10-year Standard band), with local sub-copy and effective dates.
+- LevelCap has **no** current-rates section on local, so none was added.
+- Verified both at 1440: section renders first, tabs and rates display, no overflow, no console errors.
+
 ## 2026-12-09 (product rate sections) — OpenCode (DeepSeek V4.1 Flash) — HVM + Harbourview FIA
 
 - Added local's **Current rates** section to `harbourview-myga` and `harbourview-fia` product pages, using the existing `CurrentRatesBlock` (term tabs + rate + note) and local's headings/copy:

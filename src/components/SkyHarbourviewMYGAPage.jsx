@@ -16,6 +16,16 @@ const PRODUCT = {
   heroCtaSecondary: "Download Product Brochure",
   heroSecondaryHash: "brochures",
 
+  currentRates: {
+    eyebrow: "Current rates",
+    heading: "Current Sky Harbourview MYGA Rates",
+    sub: "Lock in a guaranteed rate for a defined period.",
+    terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
+    ratesByTerm: { "3-Year": "5.25%", "5-Year": "5.60%", "7-Year": "5.70%", "10-Year": "5.90%" },
+    detail: "Standard band ($20,000–$69,999). $70,000+ band: 5.60%–6.25% by term.",
+    effectiveDate: "Effective 2026-11-20. Eligible states: not confirmed.",
+  },
+
   navLabels: {
     currentRates: "Current rates",
     whatIs: "What is Sky Harbourview MYGA",

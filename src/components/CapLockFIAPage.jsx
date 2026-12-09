@@ -4,6 +4,16 @@ const PRODUCT = {
   heroLocalLayout: true,
   heroMobilePadding: 58,
   hideSidebarCta: true,
+  currentRates: {
+    eyebrow: "Current rates",
+    heading: "Current CapLock FIA Rates",
+    sub: "Declared cap for the S&P 500 Cap Rate Guarantee strategy.",
+    terms: ["5-Year", "7-Year"],
+    ratesByTerm: { "5-Year": "9.60%", "7-Year": "9.55%" },
+    detail: "Guaranteed cap rates for the selected Cap Rate Guarantee Strategy.",
+    effectiveDate: "Effective 2026-11-20. Eligible states: not confirmed.",
+  },
+
   category: "Fixed Indexed Annuity",
   categoryShort: "CapLock™ FIA",
   name: "Oceanview CapLock™ Fixed Indexed Annuity",
