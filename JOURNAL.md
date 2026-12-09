@@ -2,6 +2,106 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (Horizon MYGA + Topsider FIA vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Pass 4 from the product audit — match `#horizon-myga` (`HorizonMYGAPage.jsx`) and `#topsider` (`TopsiderFIAPage.jsx`) to local WP (`/oceanview-horizon/`, `/topsider-fia-landing-page/`).
+
+**Done:**
+- **`ProductDetailPage.jsx`:** guarded `CurrentRatesBlock` dark rate card so empty rate sections (Horizon) render only the heading/sub without an empty card, and rendered optional `keyTerms.footnote` below `keyTerms.download`.
+- **`HorizonMYGAPage.jsx` & `tokens.css` (`.pdt-horizon`):** enabled `heroLocalLayout: true` + 20px desktop hero inset (H1 exact `140,360` matching local), `hideSidebarCta: true`, added `currentRates` header (`Current Horizon MYGA Rates / Rates by contract term and jurisdiction.`), `navLabels.surrenderOptions`, `keyTerms.footnote` (`ICC25 OLA SPDA`), and synced copy verbatim from local (`Continue the Contract`, Free Partial Withdrawal Option, Principal Protection, rate guarantee point, income disclaimer) + `ctaHeadingStyle` (`clamp(30px,3vw,43.2px)`, `-0.025em`).
+- **`TopsiderFIAPage.jsx` & `tokens.css` (`.pdt-topsider`):** enabled `heroLocalLayout: true` + 20px desktop hero inset (H1 exact `140,360` matching local), synced `incomeOptions.disclaimer` verbatim from local, and added `ctaHeadingStyle` (`clamp(30px,3vw,43.2px)`, `-0.025em`).
+
+**Verified:** `npm run build` passes; Playwright vs local at **1440px**: Horizon H `7652` vs `7701` (`Δ=49`), Topsider H `7376` vs `7456` (`Δ=80`), both H1s exact `140,360`, 0 overflow (390px: 0 overflow; only active first-sidebar-pill color differs as on all product detail pages).
+
+## 2026-12-09 (MSCI World FIA vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Pass 3 from the product audit — match `#msci-world-fixed-indexed-annuity` (`MsciWorldPage.jsx`) to local WP (`/products/msci-world-fixed-indexed-annuity/`).
+
+**Done:**
+- **Assets imported:** `public/assets/local/msci-world/Box1-Image.jpg`, `Box2-Image.jpg`, `arrow-right-blue.svg` from local WP.
+- **`MsciWorldPage.jsx` & `tokens.css` (`.msci-hero-match`, `.msci-world-page`):**
+  - Hero: added missing eyebrow (`MSCI World FIA Crediting Strategy`), `Contact Us` primary CTA, `20px 0 0` padding, and `.msci-hero-match` inset (`57.6px` H1 lands at exact `x=140, y=333` matching local).
+  - About the Index & Client Brochure bands: converted from full-bleed navy sections to rounded `#001F54` CTA cards inside `.ov-container`, matching local typography (`43.2/30px` H2, `15px/24px rgba(242,252,255,0.62)` body) and `Download PDF` / `Download` buttons (no `↓`).
+  - Interactive 5-tab specification block: converted the 5 stacked sections (`Contract Features`, `Crediting Strategies`, `Riders`, `Terms`, `Settlement`) into interactive sidebar tabs showing only the active panel, matching local's layout and typography (`32/22px` panel H2, `13px` tab links).
+  - Related-products photo carousel: rebuilt bottom block as local's photo-backed carousel (`Box1-Image.jpg` / `Box2-Image.jpg`, `28/26px` white display H3, `37×37` `arrow-right-blue.svg`, 2-up desktop / 1-up mobile + 6 pagination dots).
+
+**Verified:** `npm run build` passes; Playwright vs local at **1440px** (`0/17` CSS diffs, H1 exact `140,333`, H `3969` vs `4281`, Δ`+312`) and **390px** (`0/16` CSS diffs, H `6433` vs `6586`, Δ`+153`, down from `Δ-2695`), `+rep=0`, 0 overflow. **All 14 of 14 product pages** now have 100% image parity with local WP.
+
+## 2026-12-09 (Index Strategy pages vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Pass 2 from the product audit — finish content + CSS parity for `#sp500-strategy`, `#russell-strategy`, and `#nasdaq-strategy` against local WP.
+
+**Done:**
+- **`SP500StrategyPage.jsx`:** removed 2 extra About paragraphs not on local, added the 7th strategy card (`Equal Weight — Allocation Option`) + local Salesforce `Explore Spec Sheet` links on all 7 cards, added the 3rd `Download Spec Sheet` CTA button under Why This Index.
+- **`RussellStrategyPage.jsx`:** updated Available Strategies heading/intro verbatim from local and matched local's single strategy card (`Annual Point to Point with Cap Rate` + `Explore Spec Sheet` Salesforce link).
+- **`NasdaqStrategyPage.jsx`:** matched local's 4 Key Facts bullets, updated Available Strategies heading/intro verbatim, and matched local's single strategy card (`Annual Point to Point with Cap Rate` + `Explore Spec Sheet` Salesforce link).
+- **Shared typography (`SP500StrategyPage`, `RussellStrategyPage`, `NasdaqStrategyPage`, `tokens.css` `.strategy-page`):** matched back link (`<a>` `13px/29px`), H1 lh `1.16` (mobile `44px`), H3 `20px/23.2px/-0.5px` (mobile `34px`), body `16px/25.6px`, dark intro `16px/25.6px`, card body `14px/22.4px`, and CTA banner H2 `43.2px/-1.08px`.
+
+**Verified:** `npm run build` passes; Playwright vs local at **1440px and 390px**:
+- S&P 500: `0/36` CSS diffs, `+rep=0`, `1/1` exact image, 0 overflow.
+- Russell 2000: `0/19` CSS diffs, `+rep=0`, `1/1` exact image, 0 overflow.
+- Nasdaq-100: `0/19` CSS diffs, `+rep=0`, `1/1` exact image, 0 overflow.
+
+## 2026-12-09 (FIA Overview vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Pass 1 from the product audit — match `#fia-overview` (`FIAOverviewPage.jsx`) to local WP (`/products/fia-overview/`).
+
+**Done:**
+- **`FIAOverviewPage.jsx`:**
+  - Hero: matched local typography (`clamp(35px,4vw,57.6px)`, lh `1.16` / `44px` at ≤600px; lead `18px / 29.7px #374151`, max-width `618px`) and verbatim local lead copy.
+  - How They Work: 56px split gap with `480px` right card column (`.fia-overview-cards-col`), removed card icon tiles, matched `20px / 23.2px` (mobile `34px`) card headings and `14.5px / 21.75px` (mobile `24px`) body copy + verbatim local text.
+  - Compare the line: switched from dark navy + 4 dark cards to local's **light tint (`--ov-surface-tint`) + 2 white product cards** (`Harbourview FIA` and `CapLock™ FIA`, `Cormorant Garamond 22px`, `HIGHLIGHTS` box `rgba(112,186,191,0.12)`, `#1A3070` `13px` links); removed LevelCap™ FIA and Topsider FIA from this overview to match local.
+  - Side-by-Side & CTA: matched H2 (`42px / -0.84px`), body (`15px / 24px #374151`), `15px` buttons, and removed the `GET STARTED` eyebrow from the bottom `CTABanner`.
+- **`tokens.css`:** added scoped `.fia-overview-cards-col` (480px desktop / 100% ≤900px) and ≤600px mobile type rules (`.fia-overview-page h1`, `.fia-overview-card-h3`, `.fia-overview-card-p`, `.fia-overview-bullet`).
+
+**Verified:** `npm run build` passes; Playwright vs local `/products/fia-overview/` shows **0/31 CSS diffs** at both 1440px and 390px, 0 missing/extra real content blocks (4 eyebrow `<p>` vs `<span>` tag diffs only), 0 overflow. Remaining height gap (1440: 3529 vs 3327, Δ202; 390: 7202 vs 6648, Δ554) is primarily the shared footer.
+
+**Flagged local copy quirks (matched verbatim per source-of-truth rule):** hero says `"three products"` while Section 2 eyebrow says `"TWO FIA PRODUCTS, MULTIPLE CREDITING STRATEGIES"`, and the Index-Linked Upside card starts lowercase `"credits are calculated in part..."` with `**`.
+
+## 2026-12-09 (Product pages audit + quick wins vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** review local WP product pages vs repo product pages for images, CSS styles, and content; start fixing repo quick wins against local as source of truth.
+
+**Done:**
+- Full Playwright audit of all 14 product page pairs (`oceanview.local` vs `localhost:5174`) at 1440px and 390px.
+- **`HarbourviewFIAPage.jsx`:** removed leaked raw HTML string (`id="pdt-important-information" style="scroll-margin-top:140px;">`) rendering as visible text at the top of `importantInfo`.
+- **`CurrentRateFIAPage.jsx`:** replaced unreplaced bottom CTA placeholder (`Current First-Year Declared Rate X.XX%. Effective [DATE].`) with local's verbatim copy (`View the current first-year declared rate and effective date for your selected jurisdiction.`).
+- **`CapLockFIAPage.jsx`:** updated `heroSubtitle`/`tagline` to local verbatim copy and added local's 13-paragraph `importantInfo` disclosures (height Δ1440 `2045 → 1069`, Δ390 `4474 → 2374`, matched text blocks `92 → 107`).
+- **`SkyHarbourviewMYGAPage.jsx`:** replaced the `important-information` tailBlock paragraphs with local's 10-paragraph Important Information disclosures (matched blocks `128 → 138`).
+- **`LevelCapFIAPage.jsx`:** updated `incomeOptions.disclaimer` to local's verbatim compliance paragraph (height Δ1440 `655 → 567`).
+- **`tokens.css` (`.prd-hero-match`):** changed desktop `.ov-hero-wrapper` horizontal padding `35px → 20px` so `#products` desktop H1 lands at exact `x=140, y=306` matching local.
+- **Index Strategy pages (`SP500StrategyPage.jsx`, `RussellStrategyPage.jsx`, `NasdaqStrategyPage.jsx`):** imported local `public/assets/local/strategies/Fixed-Interest-Strategy-Hero.jpg` (`1460×1560`, renders at exact local `568×607`) replacing the 3 wrong stock photos, and aligned H1 (`57.6/35px`), H2 (`43.2/30px`), H3 (`20px`), body (`16px #374151`), and dark-card body (`rgba(242,252,255,.72)`). CSS diff blocks dropped: S&P 500 `21→10`, Russell `11→4`, Nasdaq `11→4`. **13 of 14 product pages** now match local images + boxes 100%.
+
+**Verified:** `npm run build` passes; Playwright re-audit at 1440px and 390px confirmed zero horizontal overflow, zero broken images, and exact H1/image parity on updated routes. Local WP (`~/Local Sites/ocean/`) untouched.
+
+**Open (next passes):**
+- **FIA Overview (`FIAOverviewPage.jsx`):** card theme/type mismatch (18/20 blocks) + 4 products in repo vs 2–3 on local.
+- **MSCI World (`MsciWorldPage.jsx`):** 6 missing local card images (`Box1-Image.jpg`, `Box2-Image.jpg`, `arrow-right-blue.svg`), H1/H2/button styling, and expanded extra Crediting Strategies/Riders sections (`+994px` taller at 1440).
+- **Index Strategy pages content:** missing `Explore Spec Sheet` links across all 3, missing `Equal Weight` card on S&P 500, and divergent Russell/Nasdaq strategy copy; minor H3/H1 line-height polish.
+- **Horizon / Topsider:** hero inset (`heroLocalLayout`), missing Current Horizon MYGA Rates section on Horizon, missing Surrender Charges table on Topsider.
+- **Harbourview FIA:** missing `MSCI World Index` tab under Crediting Approaches.
+
+## 2026-12-09 (Products vs local WP, 1440) — Claude Code (Haiku 5.5)
+
+**Ask:** "we are in the process of matching repo to local WP" — pick up the Products task.
+
+**Done:**
+- Live diff of `#products` (localhost:5174) vs `https://oceanview.local/products/` at 1440: text is identical apart from cookie banner and the "→" glyph; images match.
+- Intro bands: text-column gap 72 → 56 (`prd-intro-row`, `tokens.css`). Local text column is 664px wide; repo was 648px. H2 positions now within 2px of local.
+- Hero: H1 max-width 640 (`titleStyle` in `ProductsPage.jsx`), plus a `.prd-hero-match` wrapper that mirrors the product-detail hero inset (card padding 35px, text left 120px, title margin-top 10px). H1 now at y=306 and x=140, same as local.
+
+**Open at 1440:** repo page is 5191px tall vs local 5361px. The whole gap sits in the shared footer: local 1063px vs repo 935px. Local's "Join Our Email List" is larger and its link rows are ~45px apart vs ~38px in the repo. Footer is sitewide, so it is a separate decision.
+
+**Not checked:** 390 (repo 9386 vs local 10312) and 1024. Local's 1024 page scrolls horizontally, which is a local-side issue.
+
+**390 check + CapLock badge fix:** repo 9386px vs local 10312px. Structural gaps: intro photo sits above the text (local: text first); category nav is a dropdown (local: two pills); hero button is 222px (local ~302px full width); cards run ~80px shorter. Fixed the CapLock rate badge overflowing its card: `rateBadge` can shrink (`minWidth 0`, `maxWidth 100%`), `rateBadgeLbl` wraps (no nowrap), and the card heading column is `flex: 1 1 200px` so it drops below the badge on narrow cards. Verified 390 and 1440: all badges inside their cards, 1440 layout unchanged. Not fixed: the badge sub-label on dark cards is `rgb(55,65,81)` on navy, which is nearly invisible.
+
+**Intro photo order (390):** the white band's photo now sits after its text on mobile (`.prd-intro-img-right > .prd-intro-img { order: 2 }` under 900px). The navy band keeps the photo first, as local does. Desktop unchanged: white photo right, navy photo left.
+
+**Category nav + hero CTA (390):** the mobile dropdown picker is gone. Mobile now uses the same category pill row as desktop, as a horizontally scrolling row (`catRowMobile`, `chipMobile`; the picker state, ref and outside-click effect were removed). Pills measure 249 and 237px, matching local. Products hero on mobile: 24px inset and full-width CTA (`.prd-hero-match` rules at ≤480px). CTA now x=44, w=302, matching local. Remaining: H1 sits 13px higher than local (219 vs 232), and the page is still ~1000px shorter than local lower down (cards / CTA / footer).
+
+**Loose ends:** the repo dev server was started on 5174 for the comparison; `docs/parity/content-1440.json` was already modified before this session and was not touched.
+
 
 ## 2026-12-09 (Gemini CLI setup) — Claude Code (Haiku 5.5)
 

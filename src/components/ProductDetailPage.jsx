@@ -209,15 +209,17 @@ function CurrentRatesBlock({ currentRates }) {
           })}
         </div>
       )}
-      <div style={{ ...S.card, background: 'var(--ov-navy-1000)', border: 'none', padding: '28px 32px' }}>
-        <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(40px,5vw,64px)', color: '#70BABF', letterSpacing: '-0.03em', lineHeight: 1 }}>{rate}</div>
-        <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.75)', margin: '12px 0 0' }}>{currentRates.detail}</p>
-        {currentRates.effectiveDate && (
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, fontWeight: 600, color: '#E1C43B', margin: '16px 0 0', letterSpacing: '.01em' }}>
-            {currentRates.effectiveDate}
-          </p>
-        )}
-      </div>
+      {(rate || currentRates.detail || currentRates.effectiveDate) && (
+        <div style={{ ...S.card, background: 'var(--ov-navy-1000)', border: 'none', padding: '28px 32px' }}>
+          {rate && <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(40px,5vw,64px)', color: '#70BABF', letterSpacing: '-0.03em', lineHeight: 1 }}>{rate}</div>}
+          {currentRates.detail && <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.75)', margin: '12px 0 0' }}>{currentRates.detail}</p>}
+          {currentRates.effectiveDate && (
+            <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, fontWeight: 600, color: '#E1C43B', margin: '16px 0 0', letterSpacing: '.01em' }}>
+              {currentRates.effectiveDate}
+            </p>
+          )}
+        </div>
+      )}
     </>
   )
 }
@@ -702,6 +704,7 @@ export default function ProductDetailPage({ product }) {
                   </div>
                 </div>
                 {keyTerms.download && <DownloadRow {...keyTerms.download} />}
+                {keyTerms.footnote && <p style={S.footnote}>{keyTerms.footnote}</p>}
               </section>
 
               {(product.insertAfter?.keyTerms || []).includes('simpleExample') && simpleExample && (

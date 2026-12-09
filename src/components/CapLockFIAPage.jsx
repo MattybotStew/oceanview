@@ -18,8 +18,8 @@ const PRODUCT = {
   categoryShort: "CapLock™ FIA",
   name: "Oceanview CapLock™ Fixed Indexed Annuity",
   heroTitle: "Your cap. Your term. Locked.",
-  heroSubtitle: "CapLock removes the uncertainty of changing caps by guaranteeing your declared cap rate for the entire surrender charge period.",
-  tagline: "Your cap. Your term. Locked. CapLock removes the uncertainty of changing caps by guaranteeing your declared cap rate for the entire surrender charge period.",
+  heroSubtitle: "CapLock provides greater certainty for selected Cap Rate Guarantee strategies by keeping the declared cap rate unchanged for the entire surrender-charge period.",
+  tagline: "Your cap. Your term. Locked. CapLock provides greater certainty for selected Cap Rate Guarantee strategies by keeping the declared cap rate unchanged for the entire surrender-charge period.",
   image: "assets/local/caplock/hero-woman-biking-thailand.webp",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
@@ -242,6 +242,22 @@ const PRODUCT = {
     disclaimer: "*Once annuity payments have begun, no changes can be made. Product features and availability may vary by state. Not available in New York or Vermont. ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY FDIC OR NCUA/NCUSIF. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. NOT INSURED BY ANY FEDERAL GOVERNMENT AGENCY. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM-PAYING ABILITY OF THE ISSUING INSURANCE COMPANY. Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202. © 2026 Oceanview Life and Annuity Company. All Rights Reserved.",
     disclaimerStyle: { fontSize: 12, lineHeight: "19.2px" },
   },
+
+  importantInfo: [
+    "Guarantees are based on the claims-paying ability of the issuing insurance company. The Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], or variations of such are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California). May not be available in all states. Not available in the state of New York or North Carolina. Product features, limitations and availability may vary.",
+    "OCEANVIEW ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF OR ANY OTHER FEDERAL GOVERNMENTAL AGENCY. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM PAYING ABILITY OF THE ISSUING INSURANCE COMPANY.",
+    "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, doing business as Oceanview Life and Annuity Insurance Company www.oceanviewlife.com.",
+    "Annuities are generally designed as long-term retirement solutions and have certain limitations. They are generally not intended to replace emergency funds, serve as income for day-to-day expenses, or support short-term savings goals. Please refer to the contract for complete details, including features, limitations, and charges.",
+    "A.M. Best Rating as of February, 11, 2026, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. The outlook assigned to these Credit Ratings is stable.",
+    "This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is not providing investment advice for any individual or in any individual situation, and therefore nothing in this correspondence should be read as such.",
+    "Neither Oceanview Life and Annuity Company nor any of its representatives may provide tax or legal advice. Clients should consult their own qualified tax or legal advisors.",
+    "Withdrawals in excess of any Free Partial Withdrawal amounts are subject to a Surrender Charge and Market Value Adjustment (MVA). The MVA may have the effect of increasing or decreasing the Surrender Value of the withdrawal depending on the market interest rate changes. The IRS may impose a penalty for withdrawals prior to age 59 ½. Withdrawals may also be subject to ordinary income tax.",
+    "Contracts purchased in an IRA or other tax-qualified plan provide no additional tax-deferral benefit, since they are already afforded tax-deferred status. All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualified retirement plan. For non-qualified annuities, tax deferral is not available to corporations and certain other entities.",
+    "Issue age for all deferred annuities is the age of the last birthday of the Owner. If joint owners, age of oldest determines commission payout.",
+    "Rates, renewal caps, and declared interest rates, will always follow contract provisions relative to minimums and maximums stated. Oceanview determines, at its discretion, the rates, renewal caps and, declared interest rates above the contractual minimums that are guaranteed.",
+    "Interest credited to a FIA is not the same as direct investment performance in any index or the stock market. Interest credits are determined in accordance with the contract provisions and may be limited by caps, participation rates, spreads, or other limitations. Past index performance does not predict future results.",
+    "While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist.",
+  ],
 
   cta: {
     heading: "Ready to explore the CapLock FIA?",

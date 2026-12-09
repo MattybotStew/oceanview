@@ -41,9 +41,9 @@ const PS = {
   cardEyebrow: { fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--ov-teal-600)", marginBottom: 8 },
   cardH3:      { fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(18px, 1.8vw, 22px)", color: "var(--ov-navy-900)", letterSpacing: "-0.015em", lineHeight: 1.2, margin: 0, marginBottom: 8.8 },
   cardBody:    { fontFamily: "var(--ov-ff-sans)", fontSize: 14, color: "var(--ov-grey-600)", lineHeight: 1.65, margin: 0, marginBottom: 14, flex: 1 },
-  rateBadge:   { background: "var(--ov-surface-tint)", border: "1px solid var(--ov-border-soft)", borderRadius: 10, padding: "clamp(6px, 1vw, 10px) clamp(10px, 2vw, 14px)", flexShrink: 0, textAlign: "right", display: "flex", flexDirection: "column", gap: 2 },
+  rateBadge:   { background: "var(--ov-surface-tint)", border: "1px solid var(--ov-border-soft)", borderRadius: 10, padding: "clamp(6px, 1vw, 10px) clamp(10px, 2vw, 14px)", flexShrink: 1, minWidth: 0, maxWidth: "100%", boxSizing: "border-box", textAlign: "right", display: "flex", flexDirection: "column", gap: 2 },
   rateBadgeVal:{ fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: 22, color: "var(--ov-teal-600)", lineHeight: 1 },
-  rateBadgeLbl:{ fontFamily: "var(--ov-ff-sans)", fontSize: "clamp(9px, 1vw, 11px)", color: "var(--ov-grey-600)", whiteSpace: "nowrap" },
+  rateBadgeLbl:{ fontFamily: "var(--ov-ff-sans)", fontSize: "clamp(9px, 1vw, 11px)", color: "var(--ov-grey-600)", lineHeight: 1.35 },
   cardBullets: { background: "rgba(36,148,193,.08)", borderRadius: 10, padding: "14px 18px" },
   cbLabel:     { fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--ov-teal-600)", lineHeight: "16px", marginBottom: 10 },
   cbItem:      { display: "flex", gap: 8, alignItems: "flex-start", padding: "6px 0 8px", borderTop: "1px solid rgba(36,148,193,.10)" },
@@ -82,7 +82,7 @@ function ProductCard({ eyebrow, heading, body, bullets, label, linkText = "Learn
   return (
     <div style={{ ...PS.card, ...cardOverride }}>
       <div style={PS.cardHeader}>
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: "1 1 200px", minWidth: 0 }}>
           <div style={{ ...PS.cardEyebrow, ...(dark && { color: '#71BABF' }) }}>{eyebrow}</div>
           <h3 style={{ ...PS.cardH3, ...(dark && { color: 'var(--ov-surface-tint-2)' }) }}>{heading}</h3>
         </div>
@@ -236,70 +236,28 @@ const FILTER_NAV = {
     background: "rgba(36,148,193,0.12)",
     color: "#001F54",
   },
-  // Mobile: full-width category picker (avoids crushed 3-col labels)
-  pickerWrap: {
-    position: "relative",
+  // Mobile: category pills in one horizontally scrolling row (local WP layout)
+  catRowMobile: {
+    display: "flex",
+    gap: 10,
+    overflowX: "auto",
+    WebkitOverflowScrolling: "touch",
+    scrollbarWidth: "none",
+    padding: "16px 0 12px",
     borderBottom: "1px solid #e8e5e5",
   },
-  pickerBtn: {
-    width: "100%",
+  chipMobile: {
+    flex: "0 0 auto",
     display: "flex",
+    flexDirection: "column",
     alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
-    padding: "14px 4px",
-    border: 0,
-    background: "transparent",
-    cursor: "pointer",
-    textAlign: "left",
-  },
-  pickerLabel: {
-    fontFamily: "var(--ov-ff-sans)",
-    fontWeight: 400,
-    fontSize: 11,
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
-    color: "var(--ov-grey-600)",
-    marginBottom: 2,
-  },
-  pickerValue: {
-    fontFamily: "var(--ov-ff-sans)",
-    fontWeight: 600,
+    minHeight: 55,
+    padding: "9px 20px",
     fontSize: 15,
-    color: "#001F54",
     lineHeight: 1.3,
-  },
-  pickerMenu: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    top: "100%",
-    zIndex: 60,
-    background: "#fff",
-    border: "1px solid var(--ov-border-soft)",
-    borderRadius: 12,
-    boxShadow: "0 8px 24px rgba(13,31,78,.12)",
-    padding: 6,
-    marginTop: 4,
-  },
-  pickerOption: {
-    width: "100%",
-    display: "block",
-    padding: "12px 14px",
-    border: 0,
-    borderRadius: 8,
-    background: "transparent",
-    fontFamily: "var(--ov-ff-sans)",
-    fontWeight: 600,
-    fontSize: 14,
-    color: "var(--ov-navy-1000)",
-    cursor: "pointer",
-    textAlign: "left",
-    lineHeight: 1.35,
-  },
-  pickerOptionOn: {
-    background: "rgba(36,148,193,0.12)",
-    color: "#001F54",
+    whiteSpace: "nowrap",
+    overflow: "visible",
+    textOverflow: "clip",
   },
   // Mobile product row: content-sized tabs that scroll (never crush labels)
   prdRowMobile: {
@@ -350,10 +308,8 @@ export default function ProductsPage({ navVariant = "default" }) {
   const activeCategory = NAV_PRODUCTS.find(p => p.href === `#${activeProduct}`)?.cat ?? "fixed-annuities";
   const [filterCat, setFilterCat] = useState("fixed-annuities");
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 900 : false);
-  const [catMenuOpen, setCatMenuOpen] = useState(false);
   const productTabRefs = useRef({});
   const productRowRef = useRef(null);
-  const pickerRef = useRef(null);
   const spyLockRef = useRef(0);
 
   // Detect mobile viewport
@@ -361,26 +317,10 @@ export default function ProductsPage({ navVariant = "default" }) {
     const handleResize = () => {
       const mobile = window.innerWidth < 900;
       setIsMobile(mobile);
-      if (!mobile) setCatMenuOpen(false);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-
-  // Close category menu on outside tap / Escape
-  useEffect(() => {
-    if (!catMenuOpen) return;
-    const onPointer = (e) => {
-      if (pickerRef.current && !pickerRef.current.contains(e.target)) setCatMenuOpen(false);
-    };
-    const onKey = (e) => { if (e.key === "Escape") setCatMenuOpen(false); };
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [catMenuOpen]);
 
   // Adjust scroll margin based on viewport + sticky nav stack
   const scrollMargin = isMobile
@@ -429,7 +369,6 @@ export default function ProductsPage({ navVariant = "default" }) {
   const handleCategoryClick = (catId) => {
     spyLockRef.current = Date.now();
     setFilterCat(catId);
-    setCatMenuOpen(false);
     const firstProduct = NAV_PRODUCTS.find(p => p.cat === catId);
     if (firstProduct) {
       setActiveProduct(firstProduct.href.slice(1));
@@ -445,6 +384,7 @@ export default function ProductsPage({ navVariant = "default" }) {
 
   return (
     <main>
+      <div className="prd-hero-match">
       <PageHero
         image="assets/products-hero-dock-couple.webp"
         eyebrow="Our Products"
@@ -453,55 +393,15 @@ export default function ProductsPage({ navVariant = "default" }) {
         subtitle="Explore our full lineup of fixed and fixed-indexed annuities — principal protection from market-related losses, competitive rates, and long-term growth potential, subject to contract terms"
         ctaPrimary="Compare Products"
         onPrimary={() => scrollToId('prd-cat-fixed-annuities')}
+        titleStyle={{ maxWidth: 640 }}
       />
+      </div>
 
       {isFilter ? (
         <nav style={PS.navOuter} className="prd-filter-nav" aria-label="Products">
           <div className="ov-container">
-            {isMobile ? (
-              /* Mobile: full-width category picker + scrollable product tabs */
-              <div ref={pickerRef} style={FILTER_NAV.pickerWrap} className="prd-filter-picker">
-                <button
-                  type="button"
-                  style={FILTER_NAV.pickerBtn}
-                  aria-haspopup="listbox"
-                  aria-expanded={catMenuOpen}
-                  aria-label="Product category"
-                  onClick={() => setCatMenuOpen(o => !o)}
-                >
-                  <span>
-                    <div style={FILTER_NAV.pickerLabel}>Category</div>
-                    <div style={FILTER_NAV.pickerValue}>
-                      {CATEGORIES.find(c => c.id === filterCat)?.label}
-                    </div>
-                  </span>
-                  <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true" style={{ flexShrink: 0, transform: catMenuOpen ? "rotate(180deg)" : "none", transition: "transform .15s" }}>
-                    <path d="M1 1.5L6 6.5L11 1.5" stroke="var(--ov-navy-900)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </button>
-                {catMenuOpen && (
-                  <div style={FILTER_NAV.pickerMenu} role="listbox" aria-label="Product categories">
-                    {CATEGORIES.map(cat => {
-                      const on = cat.id === filterCat;
-                      return (
-                        <button
-                          key={cat.id}
-                          type="button"
-                          role="option"
-                          aria-selected={on}
-                          style={{ ...FILTER_NAV.pickerOption, ...(on ? FILTER_NAV.pickerOptionOn : {}) }}
-                          onClick={() => handleCategoryClick(cat.id)}
-                        >
-                          {cat.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            ) : (
-              /* Desktop: full-width pills (equal thirds) */
-              <div style={FILTER_NAV.chipRow} className="prd-filter-chips" role="tablist" aria-label="Product categories">
+            {/* Category pills: equal thirds on desktop, one scrolling row on mobile */}
+              <div style={isMobile ? FILTER_NAV.catRowMobile : FILTER_NAV.chipRow} className={isMobile ? "prd-filter-chips prd-filter-chips--scroll" : "prd-filter-chips"} role="tablist" aria-label="Product categories">
                 {CATEGORIES.map(cat => {
                   const on = cat.id === filterCat;
                   return (
@@ -510,16 +410,15 @@ export default function ProductsPage({ navVariant = "default" }) {
                       type="button"
                       role="tab"
                       aria-selected={on}
-                      style={{ ...FILTER_NAV.chip, ...(on ? FILTER_NAV.chipOn : {}) }}
+                      style={{ ...FILTER_NAV.chip, ...(isMobile ? FILTER_NAV.chipMobile : {}), ...(on ? FILTER_NAV.chipOn : {}) }}
                       onClick={() => handleCategoryClick(cat.id)}
                     >
                       {cat.label}
-                      <span style={FILTER_NAV.chipSub}>{cat.sub}</span>
+                      <span style={isMobile ? { ...FILTER_NAV.chipSub, fontSize: 11 } : FILTER_NAV.chipSub}>{cat.sub}</span>
                     </button>
                   );
                 })}
               </div>
-            )}
 
             {/* Product tabs (filtered) — content-sized on mobile so labels never crush.
                 Fade lives on the non-scrolling wrapper so it stays pinned to the edge. */}

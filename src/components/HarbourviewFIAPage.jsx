@@ -264,7 +264,6 @@ const PRODUCT = {
   },
 
   importantInfo: [
-    "id=\"pdt-important-information\" style=\"scroll-margin-top:140px;\">",
     "Guarantees are based on the claims-paying ability of the issuing insurance company. The Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], or variations of such are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California). May not be available in all states. Not available in the state of New York or North Carolina. Product features, limitations and availability may vary.",
     "OCEANVIEW ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF OR ANY OTHER FEDERAL GOVERNMENTAL AGENCY. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM PAYING ABILITY OF THE ISSUING INSURANCE COMPANY.",
     "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, doing business as Oceanview Life and Annuity Insurance Company www.oceanviewlife.com.",

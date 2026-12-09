@@ -1,6 +1,8 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  heroLocalLayout: true,
+  ctaHeadingStyle: { fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
   category: "Fixed Indexed Annuity",
   categoryShort: "Fixed Indexed",
   name: "Topsider Fixed Indexed Annuity",
@@ -142,7 +144,8 @@ const PRODUCT = {
       { title: "Life with 10-Year Period Certain", body: "Equal monthly payments for the greater of 120 months or the annuitant's remaining lifetime — ensuring at least 10 years of payments regardless of when the annuitant passes." },
       { title: "Joint and Last Survivor",          body: "Payments continue during the lifetime of the annuitant and a designated second person. If both pass within 120 monthly periods of payments beginning, the remaining guaranteed payments continue to the beneficiary." },
     ],
-    disclaimer: "*Once annuity payments have begun, no changes can be made. Product features and availability may vary by state. ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY FDIC OR NCUA/NCUSIF. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. NOT INSURED BY ANY FEDERAL GOVERNMENT AGENCY. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM-PAYING ABILITY OF THE ISSUING INSURANCE COMPANY. Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202. © 2026 Oceanview Life and Annuity Company. All Rights Reserved.",
+    disclaimer: "*Once annuity payments have begun, no changes can be made. Product features and availability may vary by state.",
+    disclaimerStyle: { fontSize: 12, lineHeight: "19.2px" },
   },
 
   cta: {
@@ -153,5 +156,5 @@ const PRODUCT = {
 }
 
 export default function TopsiderFIAPage() {
-  return <ProductDetailPage product={PRODUCT} />
+  return <div className="pdt-topsider"><ProductDetailPage product={PRODUCT} /></div>
 }

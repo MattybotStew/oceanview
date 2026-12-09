@@ -1,6 +1,7 @@
-// MsciWorldPage.jsx — MSCI World FIA crediting strategy, laid out to match local.
+// MsciWorldPage.jsx — MSCI World FIA crediting strategy, laid out to match local WP.
 // Copy is taken from local (see src/data/localPages/products-msci-world-fixed-indexed-annuity.json);
-// the spec rows are the local table. Route: #msci-world-fixed-indexed-annuity.
+// interactive 5-tab detail block + related-products photo carousel match local /products/msci-world-fixed-indexed-annuity/.
+import { useState, useEffect } from 'react'
 import PageHero from './PageHero.jsx'
 import { LOCAL_PAGES } from '../data/localPages/index.js'
 
@@ -19,134 +20,294 @@ const SPEC_ROWS = [
 ]
 
 const PRODUCTS = [
-  { label: 'Harbourview (MYGA)', route: 'harbourview-myga' },
-  { label: 'Sky Harbourview (MYGA)', route: 'sky-harbourview-myga' },
-  { label: 'Harbourview (FIA)', route: 'harbourview-fia' },
-  { label: 'S&P 500 Crediting Strategy (FIA)', route: 'sp500-strategy' },
-  { label: 'Nasdaq-100 Crediting Strategy (FIA)', route: 'nasdaq-strategy' },
-  { label: 'Russell 2000 Crediting Strategy (FIA)', route: 'russell-strategy' },
+  { label: 'Harbourview (MYGA)', route: 'harbourview-myga', img: 'assets/local/msci-world/Box1-Image.jpg' },
+  { label: 'Sky Harbourview (MYGA)', route: 'sky-harbourview-myga', img: 'assets/local/msci-world/Box2-Image.jpg' },
+  { label: 'Harbourview (FIA)', route: 'harbourview-fia', img: 'assets/local/msci-world/Box1-Image.jpg' },
+  { label: 'S&P 500 Crediting Strategy (FIA)', route: 'sp500-strategy', img: 'assets/local/msci-world/Box2-Image.jpg' },
+  { label: 'Nasdaq-100 Crediting Strategy (FIA)', route: 'nasdaq-strategy', img: 'assets/local/msci-world/Box1-Image.jpg' },
+  { label: 'Russell 2000 Crediting Strategy (FIA)', route: 'russell-strategy', img: 'assets/local/msci-world/Box2-Image.jpg' },
 ]
 
 // Paragraphs for a section, dropping the short sidebar labels that local renders as navigation.
 const paras = (i) => DATA.sections[i].items.filter((it) => it.type === 'p' && it.t.length > 40).map((it) => it.t)
 
 const S = {
-  navy: { background: 'var(--ov-navy-1000)', padding: '64px 0' },
-  white: { background: '#fff', padding: '64px 0' },
-  tint: { background: 'var(--ov-surface-tint, #F2FCFF)', padding: '64px 0' },
-  eyebrow: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#70BABF', margin: '0 0 12px' },
-  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.2vw, 42px)', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#F2FCFF', margin: '0 0 18px' },
-  h2Dark: { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(28px, 3.2vw, 42px)', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#0D1F4E', margin: '0 0 18px' },
-  p: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: 1.65, color: 'rgba(242,252,255,.85)', margin: '0 0 14px', maxWidth: '62ch' },
-  pDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: 1.65, color: '#374151', margin: '0 0 14px', maxWidth: '72ch' },
-  btn: { display: 'inline-flex', alignItems: 'center', gap: 10, background: '#70BABF', color: '#001F54', borderRadius: 200, padding: '14px 26px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 15, textDecoration: 'none', whiteSpace: 'nowrap' },
-  card: { background: '#fff', border: '1px solid rgba(13,31,78,.12)', borderRadius: 12, padding: '20px 24px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 15, color: '#0D1F4E', textDecoration: 'none', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginBottom: 12 },
+  ctaCard: {
+    background: '#001F54',
+    borderRadius: 16,
+    padding: 'clamp(36px,4vw,56px) clamp(28px,5vw,72px)',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 40,
+    flexWrap: 'wrap',
+  },
+  eyebrowLight: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, lineHeight: '16px', letterSpacing: '1.4px', textTransform: 'uppercase', color: '#70BABF', margin: '0 0 12px' },
+  eyebrowTeal: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, lineHeight: '16px', letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1', margin: '0 0 12px' },
+  ctaH2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', lineHeight: 1.1, letterSpacing: '-0.025em', color: '#F2FCFF', margin: '0 0 12px' },
+  ctaBody: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, lineHeight: '24px', color: 'rgba(242,252,255,0.62)', margin: 0, maxWidth: 458 },
+  panelH2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(22px, 2.4vw, 32px)', lineHeight: 1.15, letterSpacing: '-0.02em', color: '#0D1F4E', margin: '0 0 24px' },
+  pPanel: { fontFamily: 'var(--ov-ff-sans)', fontSize: 14, lineHeight: '23.8px', color: '#4A5568', margin: '0 0 14px', maxWidth: '72ch' },
+  pStrat: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, lineHeight: '25.5px', color: '#4A5568', margin: '0 0 20px', maxWidth: '72ch' },
+  pFoot: { fontFamily: 'var(--ov-ff-sans)', fontSize: 12, lineHeight: '19.2px', color: '#9CA3AF', margin: '16px 0 0' },
+  linkCard: {
+    background: '#fff',
+    border: '1px solid rgba(13,31,78,.12)',
+    borderRadius: 12,
+    padding: '18px 22px',
+    fontFamily: 'var(--ov-ff-sans)',
+    fontWeight: 400,
+    fontSize: 18,
+    lineHeight: '29px',
+    color: '#2B3A4F',
+    textDecoration: 'none',
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 16,
+  },
 }
 
-function Btn({ href, children }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" style={S.btn}>{children}</a>
-}
-
-function Route({ route, label }) {
-  return (
-    <button type="button" onClick={() => { window.location.hash = route; window.scrollTo({ top: 0, behavior: 'instant' }) }} style={{ ...S.card, width: '100%', textAlign: 'left', cursor: 'pointer' }}>
-      <span>{label}</span><span aria-hidden="true" style={{ color: '#2494C1' }}>→</span>
-    </button>
-  )
-}
+const TABS = ['Contract Features', 'Crediting Strategies', 'Riders', 'Terms', 'Settlement']
 
 export default function MsciWorldPage() {
+  const [activeTab, setActiveTab] = useState(0)
+  const [slideIdx, setSlideIdx] = useState(0)
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' ? window.innerWidth < 768 : false)
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 768)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
   const about = DATA.sections[1]
   const strategy = DATA.sections[3]
   const riders = DATA.sections[4]
   const terms = DATA.sections[5]
   const settlement = DATA.sections[6]
   const brochure = DATA.sections[7]
-  const sideLinks = ['Contract Features', 'Crediting Strategies', 'Riders', 'Terms', 'Settlement']
+
+  const visibleCount = isMobile ? 1 : 2
+  const visibleSlides = Array.from({ length: visibleCount }, (_, k) => PRODUCTS[(slideIdx + k) % PRODUCTS.length])
 
   return (
-    <main>
-      <PageHero
-        image={DATA.hero.image ? import.meta.env.BASE_URL + DATA.hero.image.replace(/^\//, '') : undefined}
-        title={DATA.hero.title}
-        subtitle={DATA.hero.lead}
-        padding="40px 0 0"
-      />
+    <main className="msci-world-page">
+      <div className="msci-hero-match">
+        <PageHero
+          image={DATA.hero.image ? import.meta.env.BASE_URL + DATA.hero.image.replace(/^\//, '') : undefined}
+          eyebrow="MSCI World FIA Crediting Strategy"
+          title={DATA.hero.title}
+          titleStyle={{ fontSize: 'clamp(28px, 4vw, 57.6px)', lineHeight: 1.1, letterSpacing: '-0.025em', maxWidth: 640 }}
+          subtitle={DATA.hero.lead}
+          subtitleStyle={{ maxWidth: 497 }}
+          ctaPrimary="Contact Us"
+          onPrimary={() => { window.location.hash = 'contact'; window.scrollTo({ top: 0, behavior: 'instant' }) }}
+          padding="20px 0 0"
+        />
+      </div>
 
-      <section style={S.navy}>
-        <div className="ov-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 40, flexWrap: 'wrap' }}>
-          <div style={{ maxWidth: 640 }}>
-            <div style={S.eyebrow}>{about.eyebrow}</div>
-            <h2 style={S.h2}>MSCI World <span style={{ color: '#70BABF' }}>FIA Crediting Strategy.</span></h2>
-            <p style={S.p}>{paras(1)[0]}</p>
-          </div>
-          <Btn href={SALESFORCE_PDF}>Download PDF ↓</Btn>
-        </div>
-      </section>
-
-      <section style={S.white}>
-        <div className="ov-container msci-split">
-          <nav style={{ borderLeft: '3px solid rgba(13,31,78,.12)', paddingLeft: 16 }}>
-            {sideLinks.map((l, i) => (
-              <div key={l} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: i === 0 ? 600 : 400, fontSize: 15, color: i === 0 ? '#0D1F4E' : '#6B7280', padding: '10px 0' }}>{l}</div>
-            ))}
-          </nav>
-          <div>
-            <div style={S.eyebrow}>Specifications</div>
-            <h2 style={S.h2Dark}>Contract features of the Fixed Indexed Annuity</h2>
-            <div style={{ border: '1px solid rgba(13,31,78,.12)', borderRadius: 12, overflow: 'hidden', marginBottom: 56 }}>
-              {SPEC_ROWS.map(([k, v], i) => (
-                <div key={k} className="msci-spec-row" style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 24, padding: '18px 24px', borderTop: i === 0 ? 'none' : '1px solid rgba(13,31,78,.08)', fontFamily: 'var(--ov-ff-sans)' }}>
-                  <div style={{ fontWeight: 600, fontSize: 15, color: '#0D1F4E' }}>{k}</div>
-                  <div style={{ fontSize: 15, lineHeight: 1.6, color: '#374151' }}>{v}</div>
-                </div>
-              ))}
-            </div>
-
-            <div id="msci-crediting-strategies" style={{ marginBottom: 56 }}>
-              <h2 style={S.h2Dark}>{strategy.heading}</h2>
-              <p style={S.pDark}>{paras(3)[0]}</p>
-              <a href={SALESFORCE_PDF} target="_blank" rel="noopener noreferrer" style={S.card}>
-                <span>MSCI World Annual Point to Point with Cap Rate</span><span aria-hidden="true" style={{ color: '#2494C1' }}>→</span>
-              </a>
-            </div>
-
-            <div id="msci-riders" style={{ marginBottom: 56 }}>
-              <h2 style={S.h2Dark}>{riders.heading}</h2>
-              {paras(4).map((t, i) => <p key={i} style={S.pDark}>{t}</p>)}
-            </div>
-
-            <div id="msci-terms" style={{ marginBottom: 56 }}>
-              <h2 style={S.h2Dark}>{terms.heading}</h2>
-              {paras(5).map((t, i) => <p key={i} style={S.pDark}>{t}</p>)}
-            </div>
-
-            <div id="msci-settlement">
-              <h2 style={S.h2Dark}>{settlement.heading}</h2>
-              {paras(6).map((t, i) => <p key={i} style={S.pDark}>{t}</p>)}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section style={S.navy}>
-        <div className="ov-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 40, flexWrap: 'wrap' }}>
-          <div style={{ maxWidth: 640 }}>
-            <div style={S.eyebrow}>{brochure.eyebrow}</div>
-            <h2 style={S.h2}>Download our <span style={{ color: '#70BABF' }}>Client Brochure.</span></h2>
-            <p style={S.p}>{paras(7)[0]}</p>
-          </div>
-          <Btn href={SALESFORCE_BROCHURE}>Download ↓</Btn>
-        </div>
-      </section>
-
-      <section style={S.tint}>
+      {/* Band 1: About the Index CTA card */}
+      <section className="ov-section" style={{ background: '#fff' }}>
         <div className="ov-container">
-          <div style={S.eyebrow}>Explore more</div>
-          <h2 style={S.h2Dark}>Other Oceanview strategies</h2>
-          <div className="msci-products">
-            {PRODUCTS.map((p) => <Route key={p.route} route={p.route} label={p.label} />)}
+          <div style={S.ctaCard}>
+            <div>
+              <div style={S.eyebrowLight}>{about.eyebrow}</div>
+              <h2 style={S.ctaH2}>MSCI World <span style={{ color: '#70BABF' }}>FIA Crediting Strategy.</span></h2>
+              <p style={S.ctaBody}>{paras(1)[0]}</p>
+            </div>
+            <a href={SALESFORCE_PDF} target="_blank" rel="noopener noreferrer" className="ov-btn ov-btn--mint ov-btn--lg">
+              Download PDF
+            </a>
           </div>
+        </div>
+      </section>
+
+      {/* Band 2: Interactive 5-tab specification block */}
+      <section className="ov-section" style={{ background: '#fff', paddingTop: 16 }}>
+        <div className="ov-container msci-split">
+          <nav className="msci-tab-nav" aria-label="Product details" style={{ borderLeft: '2px solid rgba(13,31,78,.10)', paddingLeft: 16, display: 'flex', flexDirection: 'column' }}>
+            {TABS.map((label, i) => {
+              const active = i === activeTab
+              return (
+                <a
+                  key={label}
+                  href={`#msci-tab-${i}`}
+                  onClick={(e) => { e.preventDefault(); setActiveTab(i) }}
+                  aria-current={active ? 'page' : undefined}
+                  style={{
+                    fontFamily: 'var(--ov-ff-sans)',
+                    fontWeight: active ? 600 : 400,
+                    fontSize: 13,
+                    lineHeight: '18.2px',
+                    color: active ? '#0D1F4E' : '#6B7280',
+                    padding: '11px 0',
+                    textDecoration: 'none',
+                    borderLeft: active ? '2px solid #2494C1' : '2px solid transparent',
+                    marginLeft: -18,
+                    paddingLeft: 16,
+                  }}
+                >
+                  {label}
+                </a>
+              )
+            })}
+          </nav>
+
+          <div>
+            {activeTab === 0 && (
+              <div>
+                <div style={S.eyebrowTeal}>Specifications</div>
+                <h2 style={S.panelH2}>Contract features of the Fixed Indexed Annuity</h2>
+                <div style={{ border: '1px solid rgba(13,31,78,.12)', borderRadius: 12, overflow: 'hidden' }}>
+                  {SPEC_ROWS.map(([k, v], i) => (
+                    <div key={k} className="msci-spec-row" style={{ display: 'grid', gridTemplateColumns: '220px 1fr', gap: 24, padding: '18px 24px', borderTop: i === 0 ? 'none' : '1px solid rgba(13,31,78,.08)', fontFamily: 'var(--ov-ff-sans)' }}>
+                      <div style={{ fontWeight: 600, fontSize: 15, color: '#0D1F4E' }}>{k}</div>
+                      <div style={{ fontSize: 15, lineHeight: 1.6, color: '#374151' }}>{v}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeTab === 1 && (
+              <div>
+                <div style={S.eyebrowTeal}>Growth Approach</div>
+                <h2 style={S.panelH2}>{strategy.heading}</h2>
+                <p style={S.pStrat}>{paras(3)[0]}</p>
+                <a href={SALESFORCE_PDF} target="_blank" rel="noopener noreferrer" style={S.linkCard}>
+                  <span>MSCI World Annual Point to Point with Cap Rate</span>
+                  <span aria-hidden="true" style={{ color: '#2494C1' }}>→</span>
+                </a>
+              </div>
+            )}
+
+            {activeTab === 2 && (
+              <div>
+                <div style={S.eyebrowTeal}>Included Riders</div>
+                <h2 style={S.panelH2}>{riders.heading}</h2>
+                {paras(4).map((t, i) => <p key={i} style={S.pPanel}>{t}</p>)}
+              </div>
+            )}
+
+            {activeTab === 3 && (
+              <div>
+                <div style={S.eyebrowTeal}>Contract Terms</div>
+                <h2 style={S.panelH2}>{terms.heading}</h2>
+                {paras(5).map((t, i) => (
+                  <p key={i} style={t.startsWith('*') ? S.pFoot : S.pPanel}>{t}</p>
+                ))}
+              </div>
+            )}
+
+            {activeTab === 4 && (
+              <div>
+                <div style={S.eyebrowTeal}>Income Options</div>
+                <h2 style={S.panelH2}>{settlement.heading}</h2>
+                {paras(6).map((t, i) => <p key={i} style={S.pPanel}>{t}</p>)}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 3: Download our Client Brochure CTA card */}
+      <section className="ov-section" style={{ background: '#fff' }}>
+        <div className="ov-container">
+          <div style={S.ctaCard}>
+            <div>
+              <div style={S.eyebrowLight}>{brochure.eyebrow}</div>
+              <h2 style={S.ctaH2}>Download our <span style={{ color: '#70BABF' }}>Client Brochure.</span></h2>
+              <p style={S.ctaBody}>{paras(7)[0]}</p>
+            </div>
+            <a href={SALESFORCE_BROCHURE} target="_blank" rel="noopener noreferrer" className="ov-btn ov-btn--mint ov-btn--lg">
+              Download
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Band 4: Related products photo carousel (matches local WP 2-up desktop / 1-up mobile + 6 dots) */}
+      <section className="ov-section" style={{ background: '#fff', paddingTop: 16 }}>
+        <div className="ov-container">
+          <div className="msci-carousel-grid" style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: 24 }}>
+            {visibleSlides.map((p) => (
+              <a
+                key={p.route}
+                href={`#${p.route}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  window.location.hash = p.route
+                  window.scrollTo({ top: 0, behavior: 'instant' })
+                }}
+                className="msci-carousel-card"
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 20,
+                  height: isMobile ? 309 : 319,
+                  borderRadius: 16,
+                  overflow: 'hidden',
+                  padding: '28px 32px',
+                  backgroundImage: `linear-gradient(90deg, rgba(0,31,84,0.35) 0%, rgba(0,31,84,0.86) 65%), url(${p.img})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  textDecoration: 'none',
+                  boxSizing: 'border-box',
+                }}
+              >
+                <img
+                  src={p.img}
+                  alt={p.label}
+                  loading="lazy"
+                  style={{ width: isMobile ? 145 : '52%', height: isMobile ? 65 : 153, objectFit: 'cover', borderRadius: 10, flexShrink: 0, boxShadow: '0 8px 24px rgba(0,0,0,0.25)' }}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start', flex: 1, minWidth: 0 }}>
+                  <h3 className="msci-carousel-h3" style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 28, lineHeight: '34px', letterSpacing: '-0.7px', color: '#FFFFFF', margin: 0 }}>
+                    {p.label}
+                  </h3>
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      display: 'inline-block',
+                      width: 37,
+                      height: 37,
+                      backgroundImage: 'url(assets/local/msci-world/arrow-right-blue.svg)',
+                      backgroundSize: 'contain',
+                      backgroundRepeat: 'no-repeat',
+                    }}
+                  />
+                </div>
+              </a>
+            ))}
+          </div>
+
+          {/* Pagination dots 1–6 */}
+          <ul style={{ listStyle: 'none', padding: 0, margin: '24px 0 0', display: 'flex', justifyContent: 'center', gap: 14 }}>
+            {PRODUCTS.map((p, i) => (
+              <li key={p.route}>
+                <button
+                  type="button"
+                  onClick={() => setSlideIdx(i)}
+                  aria-label={`View slide ${i + 1}: ${p.label}`}
+                  aria-current={slideIdx === i ? 'true' : undefined}
+                  style={{
+                    width: 11,
+                    height: 11,
+                    minHeight: 11,
+                    padding: 0,
+                    borderRadius: '50%',
+                    border: 0,
+                    background: slideIdx === i ? '#0D1F4E' : 'rgba(13,31,78,0.25)',
+                    cursor: 'pointer',
+                    display: 'block',
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </main>

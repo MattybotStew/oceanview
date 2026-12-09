@@ -766,8 +766,13 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* MSCI World FIA page (local layout) */
-.msci-split { display: grid; grid-template-columns: 240px 1fr; gap: 56px; align-items: start; }
+.msci-split { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: start; }
 .msci-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (min-width: 721px) {
+  .msci-hero-match .ov-hero-wrapper { padding: 0 20px; }
+  .msci-hero-match .ov-hero-content { left: 120px; max-width: 822px; gap: 20px; }
+  .msci-hero-match .ov-hero-title { margin-top: 10px !important; }
+}
 @media (max-width: 900px) {
   .msci-split { grid-template-columns: 1fr; gap: 24px; }
   .msci-products { grid-template-columns: 1fr 1fr; }
@@ -775,6 +780,10 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 600px) {
   .msci-spec-row { grid-template-columns: 1fr !important; gap: 6px !important; }
   .msci-products { grid-template-columns: 1fr; }
+  .msci-world-page .msci-carousel-h3 { font-size: 26px !important; line-height: 40px !important; letter-spacing: -0.65px !important; }
+}
+@media (max-width: 480px) {
+  .msci-hero-match .ov-hero-content { left: 0 !important; transform: translateY(-50%); width: 100%; box-sizing: border-box; padding-left: 24px !important; padding-right: 24px !important; }
 }
 
 /* ─── Blog Article ───────────────────────────────────────────── */
@@ -912,11 +921,18 @@ a { color: inherit; text-decoration: none; }
 
 /* ─── Products catalog page (mobile-first → desktop upgrades) ── */
 
+/* Products hero inset to local WP (desktop; matches local 20px card inset + 120px text left = x 140) */
+@media (min-width: 721px) {
+  .prd-hero-match .ov-hero-wrapper { padding: 0 20px; }
+  .prd-hero-match .ov-hero-content { left: 120px; max-width: 822px; gap: 20px; }
+  .prd-hero-match .ov-hero-title { margin-top: 10px !important; }
+}
+
 /* Intro row: stacked on mobile, side-by-side on desktop */
 @media (min-width: 900px) {
   .prd-intro-row {
     flex-direction: row !important;
-    gap: 72px !important;
+    gap: 56px !important;
     align-items: center !important;
   }
   .prd-intro-img {
@@ -931,6 +947,18 @@ a { color: inherit; text-decoration: none; }
 
   /* Image right: reorder visually so text is left, image is right */
   .prd-intro-img-right { flex-direction: row-reverse !important; }
+}
+
+/* Products hero on mobile: 24px inset, full-width CTA (local WP) */
+@media (max-width: 480px) {
+  .prd-hero-match .ov-hero-content { left: 0 !important; transform: translateY(-50%); width: 100%; box-sizing: border-box; padding-left: 24px !important; padding-right: 24px !important; }
+  .prd-hero-match .ov-hero-content > :last-child > * { width: 100%; justify-content: center; box-sizing: border-box; }
+}
+.prd-filter-chips--scroll::-webkit-scrollbar { display: none; }
+
+/* Mobile: the white band (photo on the right on desktop) reads text first, then photo, as local does. */
+@media (max-width: 899px) {
+  .prd-intro-img-right > .prd-intro-img { order: 2; }
 }
 
 /* Product card grids: 1-col → 2-col → 3-col */
@@ -2176,9 +2204,11 @@ a { color: inherit; text-decoration: none; }
   .pdt-levelcap .pdt-hero-match .ov-hero-title { margin-top: 14px !important; }
 }
 
-/* CurrentRate desktop hero: card inset 20px (local); CapLock desktop title wraps at 622px (local). Page-scoped. */
+/* CurrentRate / Horizon / Topsider desktop hero: card inset 20px (local); CapLock desktop title wraps at 622px (local). Page-scoped. */
 @media (min-width: 721px) {
-  .pdt-currentrate .pdt-hero-match .ov-hero-wrapper { padding: 0 20px; }
+  .pdt-currentrate .pdt-hero-match .ov-hero-wrapper,
+  .pdt-horizon .pdt-hero-match .ov-hero-wrapper,
+  .pdt-topsider .pdt-hero-match .ov-hero-wrapper { padding: 0 20px; }
   .pdt-caplock .pdt-hero-match .ov-hero-title { max-width: 622px !important; }
 }
 
@@ -2224,4 +2254,18 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) {
   .pk-split { grid-template-columns: 1fr !important; gap: 32px !important; }
   .pk-split .pk-media { order: -1; }
+}
+
+/* FIA Overview: 480px right card column on desktop, full width + local mobile line-heights below 900px. */
+.fia-overview-cards-col { flex: 0 0 480px; width: 480px; }
+@media (max-width: 900px) {
+  .fia-overview-cards-col { flex: 1 1 100%; width: 100%; }
+}
+@media (max-width: 600px) {
+  .fia-overview-page h1,
+  .strategy-page h1 { line-height: 44px !important; }
+  .fia-overview-page .fia-overview-card-h3,
+  .strategy-page h3 { line-height: 34px !important; }
+  .fia-overview-page .fia-overview-card-p { line-height: 24px !important; }
+  .fia-overview-page .fia-overview-bullet { font-size: 16px !important; line-height: 24px !important; }
 }

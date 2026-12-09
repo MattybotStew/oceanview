@@ -4,19 +4,19 @@ import CTABanner from './CTABanner.jsx'
 import { Eyebrow } from './common.jsx'
 
 const S = {
-  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  h2Light: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
+  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(30px,3vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h2Light: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(30px,3vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
   accent: { fontStyle: 'normal', color: '#70BABF' },
   accentLight: { fontStyle: 'normal', color: '#2494C1' },
-  body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
-  bodyDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
+  body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: '#374151', lineHeight: '25.6px', margin: 0 },
+  bodyDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: 'rgba(242,252,255,.72)', lineHeight: '25.6px', margin: 0 },
   iconTile: { width: 44, height: 44, borderRadius: 10, background: 'rgba(36,148,193,.12)', border: '1px solid rgba(36,148,193,.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   cardTeal: { background: 'rgba(112,186,191,0.2)', borderRadius: 14, border: '1px solid rgba(112,186,191,.25)', padding: '28px 32px' },
-  cardDark: { background: 'rgba(255,255,255,.05)', borderRadius: 16, border: '1px solid rgba(255,255,255,.08)', padding: '28px 32px' },
-  h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 19, color: '#0D1F4E', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 },
-  h3Dark: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 19, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 },
-  strategyLabel: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#F2FCFF', lineHeight: 1.5, margin: 0 },
-  strategyTerm: { fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: 'rgba(242,252,255,.5)', lineHeight: 1.5, margin: 0 },
+  cardDark: { background: 'rgba(255,255,255,.05)', borderRadius: 16, border: '1px solid rgba(255,255,255,.08)', padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 12 },
+  h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, color: '#0D1F4E', letterSpacing: '-0.5px', lineHeight: '23.2px', margin: 0 },
+  h3Dark: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, color: '#F2FCFF', letterSpacing: '-0.5px', lineHeight: '23.2px', margin: 0 },
+  cardDesc: { fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: 'rgba(242,252,255,.72)', lineHeight: '22.4px', margin: 0 },
+  specLink: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 15, color: '#70BABF', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 'auto', paddingTop: 4 },
 }
 
 function FeatureList({ features, dark }) {
@@ -24,11 +24,11 @@ function FeatureList({ features, dark }) {
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       {features.map((f, i) => (
         <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 0', borderTop: i > 0 ? `1px solid ${dark ? 'rgba(255,255,255,.08)' : 'rgba(36,148,193,.12)'}` : 'none' }}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 3 }}>
             <circle cx="7" cy="7" r="6.5" stroke={dark ? '#70BABF' : '#2494C1'} strokeOpacity={dark ? '0.5' : '0.3'} />
             <path d="M4.5 7L6.5 9L9.5 5" stroke={dark ? '#70BABF' : '#2494C1'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, lineHeight: 1.6, color: dark ? 'rgba(242,252,255,.72)' : '#4A5568' }}>{f}</span>
+          <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, lineHeight: '22.4px', color: dark ? 'rgba(242,252,255,.72)' : '#4A5568' }}>{f}</span>
         </div>
       ))}
     </div>
@@ -36,35 +36,70 @@ function FeatureList({ features, dark }) {
 }
 
 const STRATEGIES = [
-  { name: 'Annual Point to Point with Cap Rate',             term: '1-Year Term',     desc: 'Measures index performance from one anniversary to the next. Growth is credited up to a declared cap rate.' },
-  { name: 'Annual Point to Point with Participation Rate',   term: '1-Year Term',     desc: 'Credits a declared percentage of the index gain each year — no cap ceiling, participation rate applies instead.' },
-  { name: '2-Year Point to Point with Participation Rate',   term: '2-Year Term',     desc: 'Measures index performance over a two-year window, allowing for smoother participation over a longer interval.' },
-  { name: 'Monthly Average with Annual Cap Rate',            term: '1-Year Term',     desc: 'Averages the S&P 500 value across each month of the contract year, then credits gains up to an annual cap.' },
-  { name: 'Daily Risk Control 5% — Participation Rate',      term: 'Risk-Controlled', desc: 'Tracks a volatility-managed version of the index targeting 5% daily volatility. Credits a participation rate on gains.' },
-  { name: 'Daily Risk Control 10% — Participation Rate',     term: 'Risk-Controlled', desc: 'Tracks a volatility-managed version of the index targeting 10% daily volatility. Credits a participation rate on gains.' },
+  {
+    name: 'Annual Point to Point with Cap Rate',
+    term: '1-Year Term',
+    desc: 'Measures index performance from one anniversary to the next. Growth is credited up to a declared cap rate.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/#6g000005gt9s/a/Dm0000004H1W/UkRwUdKFfzxV_VoF.jAT.54.kk0U515yTd4mUyY9ykI',
+  },
+  {
+    name: 'Annual Point to Point with Participation Rate',
+    term: '1-Year Term',
+    desc: 'Credits a declared percentage of the index gain each year — no cap ceiling, participation rate applies instead.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/#6g000005gt9s/a/3p000000SFPm/4G6277sd25sEt4dQS2EkFPRAMl7JN2DTbxj9r928AaQ',
+  },
+  {
+    name: '2-Year Point to Point with Participation Rate',
+    term: '2-Year Term',
+    desc: 'Measures index performance over a two-year window, allowing for smoother participation over a longer interval.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/#6g000005gt9s/a/3p000000SFPm/4G6277sd25sEt4dQS2EkFPRAMl7JN2DTbxj9r928AaQ',
+  },
+  {
+    name: 'Monthly Average with Annual Cap Rate',
+    term: '1-Year Term',
+    desc: 'Averages the S&P 500 value across each month of the contract year, then credits gains up to an annual cap.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/#6g000005gt9s/a/Dm0000004H1W/UkRwUdKFfzxV_VoF.jAT.54.kk0U515yTd4mUyY9ykI',
+  },
+  {
+    name: 'Daily Risk Control 5% — Participation Rate',
+    term: 'Risk-Controlled',
+    desc: 'Tracks a volatility-managed version of the index targeting 5% daily volatility. Credits a participation rate on gains.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000000Biwz/7OOYZhxz5pMxS7Bgu6TJUMGoIsUu8QGJ7nXtn_pT2LA',
+  },
+  {
+    name: 'Daily Risk Control 10% — Participation Rate',
+    term: 'Risk-Controlled',
+    desc: 'Tracks a volatility-managed version of the index targeting 10% daily volatility. Credits a participation rate on gains.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000002VzAv/CGbDg3sy.bhVtyHHMmtYQIqENqPX4CFCyAnmHmrDU7A',
+  },
+  {
+    name: 'Equal Weight — Allocation Option',
+    term: 'Risk-Controlled',
+    desc: 'With Equal Weight, your allocation is divided equally. A simplified approach to diversified allocation within a fixed indexed annuity.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000004Oo1N/bzYmVZfoirSqBIdTqJKU260cs0.X.oGjt2D_hPMXw8E',
+  },
 ]
 
 export default function SP500StrategyPage() {
   return (
-    <main>
+    <main className="strategy-page">
       {/* Hero */}
       <section style={{ background: '#fff', padding: '80px 0 64px', textAlign: 'center' }}>
         <div className="ov-container">
-          <button
-            type="button"
-            onClick={() => { window.location.hash = 'harbourview-fia'; }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 0, padding: 0, marginBottom: 20, fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-600)', cursor: 'pointer' }}
+          <a
+            href="#harbourview-fia"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 20, fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, lineHeight: '29px', color: 'var(--ov-navy-600)', textDecoration: 'none' }}
           >
             ← Back to Harbourview FIA
-          </button>
+          </a>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 20 }}>
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>Crediting Strategies</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(35px,4vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.16, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
             S&P 500 Index Strategy
           </h1>
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '54ch' }}>
+          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 18, lineHeight: '29.7px', color: '#374151', margin: '0 auto', maxWidth: '54ch' }}>
             Six crediting strategies linked to the S&P 500 Index — offering the broadest large-cap U.S. equity exposure available on the Harbourview Fixed Indexed Annuity.
           </p>
         </div>
@@ -82,12 +117,6 @@ export default function SP500StrategyPage() {
               <h2 style={S.h2}>
                 The most widely followed <em style={S.accentLight}>equity benchmark in the world.</em>
               </h2>
-              <p style={S.body}>
-                The S&P 500 tracks the 500 largest publicly traded U.S. companies by market capitalization — representing approximately 80% of the total U.S. equity market. It spans every major sector: technology, healthcare, financials, consumer staples, energy, and more. When most people talk about "the market," they mean the S&P 500.
-              </p>
-              <p style={S.body}>
-                For a Fixed Indexed Annuity, the S&P 500 serves as the external benchmark that determines how interest is credited to the contract. The account does not invest directly in the index — instead, the index's performance is used to calculate a credited rate. When the index rises, the account earns a portion of that gain. When the index falls, the account earns zero — but never loses principal.
-              </p>
             </div>
             <div style={{ flex: '1 1 300px', minWidth: 0 }}>
               <div style={S.cardTeal}>
@@ -116,17 +145,18 @@ export default function SP500StrategyPage() {
               Six ways to participate in <em style={S.accent}>S&P 500 growth.</em>
             </h2>
             <p style={{ ...S.bodyDark, maxWidth: '58ch' }}>
-              Each strategy uses a different method to measure and credit index performance. The right choice depends on the client's timeline, rate environment, and preference for certainty vs. upside potential.
+              Each strategy uses a different method to measure and credit index performance. The right choice depends on the client’s timeline, rate environment, and preference for certainty vs. upside potential.
             </p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }} className="ov-risk-grid">
             {STRATEGIES.map((s, i) => (
               <div key={i} style={S.cardDark}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
                   <h3 style={S.h3Dark}>{s.name}</h3>
-                  <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, fontWeight: 600, color: '#70BABF', background: 'rgba(112,186,191,.12)', border: '1px solid rgba(112,186,191,.2)', borderRadius: 99, padding: '3px 10px', whiteSpace: 'nowrap', flexShrink: 0 }}>{s.term}</span>
+                  <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, fontWeight: 600, lineHeight: '17.6px', color: '#70BABF', background: 'rgba(112,186,191,.12)', border: '1px solid rgba(112,186,191,.2)', borderRadius: 99, padding: '3px 10px', whiteSpace: 'nowrap', flexShrink: 0 }}>{s.term}</span>
                 </div>
-                <p style={{ ...S.bodyDark, fontSize: 14 }}>{s.desc}</p>
+                <p style={S.cardDesc}>{s.desc}</p>
+                <a href={s.specUrl} target="_blank" rel="noopener noreferrer" style={S.specLink}>Explore Spec Sheet</a>
               </div>
             ))}
           </div>
@@ -156,10 +186,18 @@ export default function SP500StrategyPage() {
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', paddingTop: 8 }}>
                 <PillMint onClick={() => { window.location.hash = 'harbourview-fia' }}>Explore Harbourview FIA</PillMint>
                 <PillGhost onClick={() => { window.location.hash = 'contact' }}>Talk to a Specialist</PillGhost>
+                <a
+                  href="https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1h/3JbithH20QxNvUy92dCGZNBGmI4i.KATp2k60dFA4.g"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ov-btn ov-btn--ghost ov-btn--sm"
+                >
+                  Download Spec Sheet
+                </a>
               </div>
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <img src="assets/four.jpg" alt="Couple planning retirement" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
+              <img src="assets/local/strategies/Fixed-Interest-Strategy-Hero.jpg" alt="Couple planning retirement" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
             </div>
           </div>
         </div>
@@ -172,6 +210,8 @@ export default function SP500StrategyPage() {
             eyebrow="Next Step"
             title="See all Harbourview FIA"
             titleAccent="crediting strategies."
+            headingStyle={{ fontSize: 'clamp(30px,3vw,43.2px)', lineHeight: 1.1, letterSpacing: '-1.08px' }}
+            accentStyle={{ letterSpacing: '-1.08px' }}
             body="The Harbourview FIA offers S&P 500, Nasdaq-100, Russell 2000, and Fixed Interest strategies — giving clients the flexibility to build the right index mix for their retirement goals."
             cta="View the Harbourview FIA"
             onClick={() => { window.location.hash = 'harbourview-fia' }}

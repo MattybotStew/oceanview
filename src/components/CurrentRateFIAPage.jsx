@@ -320,7 +320,7 @@ const PRODUCT = {
 
   cta: {
     heading: "See what CurrentRate offers today.",
-    sub: "Current First-Year Declared Rate X.XX%. Effective [DATE].",
+    sub: "View the current first-year declared rate and effective date for your selected jurisdiction.",
     buttonLabel: "View CurrentRate Rate Information",
   },
 }

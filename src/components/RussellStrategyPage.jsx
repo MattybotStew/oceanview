@@ -4,17 +4,19 @@ import CTABanner from './CTABanner.jsx'
 import { Eyebrow } from './common.jsx'
 
 const S = {
-  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  h2Light: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
+  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(30px,3vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h2Light: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(30px,3vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
   accent: { fontStyle: 'normal', color: '#70BABF' },
   accentLight: { fontStyle: 'normal', color: '#2494C1' },
-  body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
-  bodyDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
+  body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: '#374151', lineHeight: '25.6px', margin: 0 },
+  bodyDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: 'rgba(242,252,255,.72)', lineHeight: '25.6px', margin: 0 },
   iconTile: { width: 44, height: 44, borderRadius: 10, background: 'rgba(36,148,193,.12)', border: '1px solid rgba(36,148,193,.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   cardTeal: { background: 'rgba(112,186,191,0.2)', borderRadius: 14, border: '1px solid rgba(112,186,191,.25)', padding: '28px 32px' },
-  cardDark: { background: 'rgba(255,255,255,.05)', borderRadius: 16, border: '1px solid rgba(255,255,255,.08)', padding: '28px 32px' },
-  h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 19, color: '#0D1F4E', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 },
-  h3Dark: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 19, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 },
+  cardDark: { background: 'rgba(255,255,255,.05)', borderRadius: 16, border: '1px solid rgba(255,255,255,.08)', padding: '28px 32px', display: 'flex', flexDirection: 'column', gap: 12 },
+  h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, color: '#0D1F4E', letterSpacing: '-0.5px', lineHeight: '23.2px', margin: 0 },
+  h3Dark: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, color: '#F2FCFF', letterSpacing: '-0.5px', lineHeight: '23.2px', margin: 0 },
+  cardDesc: { fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: 'rgba(242,252,255,.72)', lineHeight: '22.4px', margin: 0 },
+  specLink: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 15, color: '#70BABF', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, marginTop: 'auto', paddingTop: 4 },
 }
 
 function FeatureList({ features, dark }) {
@@ -22,11 +24,11 @@ function FeatureList({ features, dark }) {
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       {features.map((f, i) => (
         <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '10px 0', borderTop: i > 0 ? `1px solid ${dark ? 'rgba(255,255,255,.08)' : 'rgba(36,148,193,.12)'}` : 'none' }}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 3 }}>
             <circle cx="7" cy="7" r="6.5" stroke={dark ? '#70BABF' : '#2494C1'} strokeOpacity={dark ? '0.5' : '0.3'} />
             <path d="M4.5 7L6.5 9L9.5 5" stroke={dark ? '#70BABF' : '#2494C1'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, lineHeight: 1.6, color: dark ? 'rgba(242,252,255,.72)' : '#4A5568' }}>{f}</span>
+          <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, lineHeight: '22.4px', color: dark ? 'rgba(242,252,255,.72)' : '#4A5568' }}>{f}</span>
         </div>
       ))}
     </div>
@@ -34,33 +36,34 @@ function FeatureList({ features, dark }) {
 }
 
 const STRATEGIES = [
-  { name: 'Annual Point to Point with Cap Rate',           term: '1-Year Term',     desc: 'Measures Russell 2000 performance from one anniversary to the next. Growth is credited up to a declared annual cap rate.' },
-  { name: 'Annual Point to Point with Participation Rate', term: '1-Year Term',     desc: 'Credits a declared percentage of the small-cap index gain each year — participation rate applies, no cap ceiling.' },
-  { name: '2-Year Point to Point with Participation Rate', term: '2-Year Term',     desc: 'Captures Russell 2000 performance over two years, smoothing the impact of short-term small-cap volatility.' },
-  { name: 'Daily Risk Control 10% — Participation Rate',   term: 'Risk-Controlled', desc: 'Tracks a volatility-managed version of the Russell 2000 targeting 10% daily volatility, then credits a participation rate on gains.' },
+  {
+    name: 'Annual Point to Point with Cap Rate',
+    term: '1-Year Term',
+    desc: 'Measures Russell 2000 performance from one anniversary to the next. Growth is credited up to a declared annual cap rate.',
+    specUrl: 'https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1g/DqduhZcRb9HUJZhfPYj3D_5_zRcrJtm6RkVJPYYCw5A',
+  },
 ]
 
 export default function RussellStrategyPage() {
   return (
-    <main>
+    <main className="strategy-page">
       {/* Hero */}
       <section style={{ background: '#fff', padding: '80px 0 64px', textAlign: 'center' }}>
         <div className="ov-container">
-          <button
-            type="button"
-            onClick={() => { window.location.hash = 'harbourview-fia'; }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 0, padding: 0, marginBottom: 20, fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-600)', cursor: 'pointer' }}
+          <a
+            href="#harbourview-fia"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, marginBottom: 20, fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, lineHeight: '29px', color: 'var(--ov-navy-600)', textDecoration: 'none' }}
           >
             ← Back to Harbourview FIA
-          </button>
+          </a>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 20 }}>
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>Crediting Strategies</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(35px,4vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.16, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
             Russell 2000 Index Strategy
           </h1>
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '54ch' }}>
+          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 18, lineHeight: '29.7px', color: '#374151', margin: '0 auto', maxWidth: '54ch' }}>
             Four crediting strategies linked to the Russell 2000 Index — the leading benchmark for U.S. small-cap equity performance, available on the Harbourview Fixed Indexed Annuity.
           </p>
         </div>
@@ -82,7 +85,7 @@ export default function RussellStrategyPage() {
                 The Russell 2000 tracks the 2,000 smallest companies in the Russell 3000 Index — the bottom 8% by market capitalization of the total U.S. equity universe. These are smaller, domestically focused businesses that tend to move differently than large-cap counterparts, giving a portfolio exposure to a different segment of the economy.
               </p>
               <p style={S.body}>
-                Small-cap companies historically exhibit higher long-term growth potential than large caps, though with greater short-term volatility. For a Fixed Indexed Annuity, this volatility can work in the client's favor: when the Russell 2000 has strong up years, participation in those gains can be meaningful — and when it has down years, the zero-floor guarantee means the account simply credits zero rather than declining.
+                Small-cap companies historically exhibit higher long-term growth potential than large caps, though with greater short-term volatility. For a Fixed Indexed Annuity, this volatility can work in the client’s favor: when the Russell 2000 has strong up years, participation in those gains can be meaningful — and when it has down years, the zero-floor guarantee means the account simply credits zero rather than declining.
               </p>
             </div>
             <div style={{ flex: '1 1 300px', minWidth: 0 }}>
@@ -109,20 +112,21 @@ export default function RussellStrategyPage() {
           <div style={{ marginBottom: 48 }}>
             <Eyebrow light>Available Strategies</Eyebrow>
             <h2 style={{ ...S.h2Light, marginBottom: 14 }}>
-              Four ways to participate in <em style={S.accent}>small-cap growth.</em>
+              How to participate in the <em style={S.accent}>Russell 2000 Index Crediting Strategy</em>
             </h2>
             <p style={{ ...S.bodyDark, maxWidth: '58ch' }}>
-              Each strategy measures Russell 2000 performance differently. Choose based on the client's preference for certainty vs. upside, and their comfort with a 1-year vs. 2-year crediting window.
+              The Russell 2000 index is one of the most recognized benchmarks for small-cap U.S. stocks, tracking the performance of approximately 2,000 smaller, domestically-focused companies listed on the U.S. stock exchanges.
             </p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 24 }} className="ov-risk-grid">
             {STRATEGIES.map((s, i) => (
               <div key={i} style={S.cardDark}>
-                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
                   <h3 style={S.h3Dark}>{s.name}</h3>
-                  <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, fontWeight: 600, color: '#70BABF', background: 'rgba(112,186,191,.12)', border: '1px solid rgba(112,186,191,.2)', borderRadius: 99, padding: '3px 10px', whiteSpace: 'nowrap', flexShrink: 0 }}>{s.term}</span>
+                  <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, fontWeight: 600, lineHeight: '17.6px', color: '#70BABF', background: 'rgba(112,186,191,.12)', border: '1px solid rgba(112,186,191,.2)', borderRadius: 99, padding: '3px 10px', whiteSpace: 'nowrap', flexShrink: 0 }}>{s.term}</span>
                 </div>
-                <p style={{ ...S.bodyDark, fontSize: 14 }}>{s.desc}</p>
+                <p style={S.cardDesc}>{s.desc}</p>
+                <a href={s.specUrl} target="_blank" rel="noopener noreferrer" style={S.specLink}>Explore Spec Sheet</a>
               </div>
             ))}
           </div>
@@ -155,7 +159,7 @@ export default function RussellStrategyPage() {
               </div>
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <img src="assets/couple-walking.png" alt="Couple planning retirement" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
+              <img src="assets/local/strategies/Fixed-Interest-Strategy-Hero.jpg" alt="Couple planning retirement" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
             </div>
           </div>
         </div>
@@ -168,6 +172,8 @@ export default function RussellStrategyPage() {
             eyebrow="Next Step"
             title="See all Harbourview FIA"
             titleAccent="crediting strategies."
+            headingStyle={{ fontSize: 'clamp(30px,3vw,43.2px)', lineHeight: 1.1, letterSpacing: '-1.08px' }}
+            accentStyle={{ letterSpacing: '-1.08px' }}
             body="The Harbourview FIA offers Russell 2000, S&P 500, Nasdaq-100, and Fixed Interest strategies — giving clients the flexibility to build the right index mix for their retirement goals."
             cta="View the Harbourview FIA"
             onClick={() => { window.location.hash = 'harbourview-fia' }}
