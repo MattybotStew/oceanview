@@ -2,6 +2,12 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (rates cards + sales tools) — OpenCode (DeepSeek V4.1 Flash)
+
+- **Individuals + Professionals** no longer show `X.XX%` / `Effective [DATE]` placeholders. Both render the published tables (Harbourview, CurrentRate, Sky, Harbourview FIA, CapLock) via `BandTable` / `StrategyTable`, exported from `RatesPage.jsx`. Individuals total-assets stat set to local's **$14.0 Billion**.
+- **Sales Tools**: the nav target is local `/fia-sales-tools/`, which is **FIA-only**. Reverted the route to the designed `SalesToolsPage`, removed the MYGA section, and set local's eyebrow/title ("For Professionals" / "FIA Sales Tools and Resources"). The earlier switch to `fia-myga-sales-tools` was the wrong local page.
+- Still open on that page: local shows **17 preview-image thumbnails**; the repo design uses icons (no images). Text still differs by ~18 blocks.
+
 ## 2026-12-09 (rates) — OpenCode (DeepSeek V4.1 Flash) — rates moved to local's published schedule
 
 - **`src/data/ratesPage.js` rewritten to local `/rates/`** (effective 2026-11-20; CurrentRate 2026-12-07):
