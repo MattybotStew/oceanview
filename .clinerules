@@ -849,3 +849,8 @@ Created 8 new detail page components in `src/components/`:
 - **Per-page:** `heroMobilePadding` (CapLock = 58; its local eyebrow sits 58px from the card top). `heroMobileHeight` is removed.
 - **Measured at 390px against local:** Harbourview MYGA, LevelCap, Sky Harbourview MYGA, CurrentRate FIA and Harbourview FIA match exactly for card height, title and buttons. CapLock is within 1px.
 - Desktop (1440px) unchanged.
+
+## LevelCap desktop hero 2px offset closed (2026-12-08, Claude Code)
+
+- Local has a 4px larger eyebrow-to-title gap on LevelCap. Scoped `.pdt-levelcap .pdt-hero-match .ov-hero-title { margin-top: 14px !important }` at ≥721px. The shared 10px margin is kept for every other product page, which already match.
+- Measured at 1440px: LevelCap title and buttons match local exactly. Harbourview MYGA unchanged.
