@@ -2,6 +2,22 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (Campaign landings vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Keep going on repo-to-local parity — matched `#national-senior-games`, `#protection-for-whats-next`, and `#alzheimers-awareness`.
+
+**Done:**
+- **Assets imported (12 local WP photos):**
+  - `public/assets/local/nsg/`: golfing hero + pickleball player + swimmer + sailboat couple (replacing all 4 stock placeholders).
+  - `public/assets/local/pwn/`: `AdobeStock_245746498-scaled.jpeg` hero + beach couple + biking couple + RV couple (replacing all 4 Unsplash placeholders).
+  - `public/assets/local/alz/`: `Image.jpg` hero + family + planning advisor couple + older couple finances (4/4 exact match to local).
+- **`NationalSeniorGamesPage.jsx`:** wired local photography, `57.6px` H1 + `.campaign-hero-match` (`x=140`), updated closing CTA to `Learn More About Oceanview` (`+rep=0`).
+- **`ProtectionForWhatsNextPage.jsx`:** wired local photography, `57.6px` H1 + `.campaign-hero-match` (`x=140`), and synced hero lead, Conversation Guide goal, Continue the Conversation cards, CTA banner, and all 5 compliance disclosure paragraphs verbatim from local (`+rep=0`).
+- **`AlzheimersAwarenessPage.jsx`:** wired local photography, `57.6px` H1 + `.campaign-hero-match` (`x=140, y=290` vs local `296`), and matched citation `(1)`.
+- **`tokens.css`:** added `.campaign-hero-match` (`padding: 0 20px`, `.ov-hero-content { left: 120px }`) at `≥721px`.
+
+**Verified:** `npm run build` passes; Playwright vs local at **1440px & 390px**: `4/4` exact images on all 3 pages (0 broken), 0 horizontal overflow, NSG `+rep=0`, PWN `+rep=0` (`Δ=11px` at 1440, `Δ=16px` at 390), ALZ `4/4` images & H1 within 6px.
+
 ## 2026-12-09 (Comparison pages vs local WP, 1440 / 390) — Antigravity (Gemini)
 
 **Ask:** Keep going on repo-to-local parity — tackled `#harbourview-currentrate-myga-comparison` and `#caplock-harbourview-fia-comparison`.

@@ -9,9 +9,10 @@ const S = {
   h1: {
     fontFamily: 'var(--ov-ff-display)',
     fontWeight: 400,
-    fontSize: 'clamp(28px, 5.5vw, 63px)',
+    fontSize: 'clamp(28px, 4vw, 57.6px)',
     color: '#F2FCFF',
     lineHeight: 1.1,
+    letterSpacing: '-0.025em',
     margin: 0,
   },
   h2: {
@@ -212,14 +213,14 @@ export default function NationalSeniorGamesPage() {
   return (
     <main>
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <div className="ov-hero-wrapper" style={{ marginBottom: 40 }}>
+      <div className="ov-hero-wrapper campaign-hero-match" style={{ marginBottom: 40 }}>
         <section style={{ paddingTop: 20, paddingBottom: 0 }}>
           <div className="ov-hero-card" style={{ background: 'var(--ov-navy-1000)' }}>
             <div
               style={{
                 position: 'absolute',
                 inset: 0,
-                backgroundImage: `url(${assetUrl('assets/hero-beach-couple.jpg')})`,
+                backgroundImage: `url(${assetUrl('assets/local/nsg/retired-caucasian-woman-golfing-in-the-mountains-fixed-index-annuity2.webp')})`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 zIndex: 0,
@@ -334,7 +335,7 @@ export default function NationalSeniorGamesPage() {
               </div>
             </div>
             <img
-              src={assetUrl('assets/couple-walking.png')}
+              src={assetUrl('assets/local/nsg/oceanview_seniorgames_pickleball_player-768x507.webp')}
               alt="Active adults enjoying an outdoor walk"
               style={{
                 width: '100%',
@@ -361,7 +362,7 @@ export default function NationalSeniorGamesPage() {
             className="nsg-split nsg-split-reverse"
           >
             <img
-              src={assetUrl('assets/family.png')}
+              src={assetUrl('assets/local/nsg/oceanview_senior-games_swimmer-768x576.webp')}
               alt="Family celebrating together"
               style={{
                 width: '100%',
@@ -436,7 +437,7 @@ export default function NationalSeniorGamesPage() {
             {/* Placeholder brand image (shared with About page) — swap for NSG-specific or
                 client-approved photography when assets arrive. */}
             <img
-              src={assetUrl('assets/lighthouse.jpg')}
+              src={assetUrl('assets/local/nsg/retired-couples-enjoying-time-on-sailboat-retirement-solutions-FIA-sm2-768x511.webp')}
               alt="Lighthouse on the coastline"
               style={{
                 width: '100%',
@@ -515,8 +516,8 @@ export default function NationalSeniorGamesPage() {
                 on the track and throughout the road ahead.
               </p>
             </div>
-            <PillMint onClick={() => { window.location.hash = 'individuals' }}>
-              Explore Retirement Resources
+            <PillMint onClick={() => { window.location.hash = 'about' }}>
+              Learn More About Oceanview
             </PillMint>
           </div>
         </div>

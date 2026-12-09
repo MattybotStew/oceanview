@@ -20,8 +20,8 @@ import { Download, Check } from 'lucide-react'
 
 const S = {
   h1: {
-    fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 5.5vw, 63px)',
-    color: '#F2FCFF', lineHeight: 1.08, margin: 0,
+    fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 4vw, 57.6px)',
+    color: '#F2FCFF', lineHeight: 1.1, letterSpacing: '-0.025em', margin: 0,
   },
   h2: {
     fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)',
@@ -179,14 +179,14 @@ export default function AlzheimersAwarenessPage() {
   return (
     <main>
       {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <div className="ov-hero-wrapper" style={{ marginBottom: 40 }}>
+      <div className="ov-hero-wrapper campaign-hero-match" style={{ marginBottom: 40 }}>
         <section style={{ paddingTop: 20, paddingBottom: 0 }}>
           <div className="ov-hero-card pwn-hero" style={{ background: 'var(--ov-navy-1000)' }}>
             <div
               className="pwn-hero-bg"
               style={{
                 position: 'absolute', inset: 0,
-                backgroundImage: `url(${assetUrl('assets/ova-hero.jpg')})`,
+                backgroundImage: `url(${assetUrl('assets/local/alz/Image.jpg')})`,
                 backgroundSize: 'cover', backgroundPosition: '68% 42%', zIndex: 0,
               }}
             />
@@ -276,7 +276,7 @@ export default function AlzheimersAwarenessPage() {
         <div className="ov-container">
           <div style={SPLIT} className="nsg-split nsg-split-reverse">
             {/* Image on the left of the split — approved Unsplash photo, see header note. */}
-            <img src={assetUrl('assets/ova-family.jpg')} alt="A family sharing a relaxed, warm moment together at home" style={IMG} />
+            <img src={assetUrl('assets/local/alz/A-family-sharing-a-relaxed-warm-moment-together-at-home.jpg')} alt="A family sharing a relaxed, warm moment together at home" style={IMG} />
             <div>
               <Eyebrow>Why Planning Matters</Eyebrow>
               <h2 style={{ ...S.h2, marginBottom: 18 }}>
@@ -334,7 +334,7 @@ export default function AlzheimersAwarenessPage() {
             ))}
           </div>
           <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: '#6B7280', margin: '20px 0 0' }}>
-            Source: Alzheimer&rsquo;s Association. [1]
+            Source: Alzheimer&rsquo;s Association. (1)
           </p>
         </div>
       </section>
@@ -373,7 +373,7 @@ export default function AlzheimersAwarenessPage() {
                 <PillGhost onClick={() => { window.location.hash = 'contact' }}>Talk with a Licensed Professional</PillGhost>
               </div>
             </div>
-            <img src={assetUrl('assets/ova-planning.jpg')} alt="A hand writing and signing planning documents" style={IMG} />
+            <img src={assetUrl('assets/local/alz/mixedracecouplelookingoverpaperswithwhiteman-vintage-copy-1536x1024.jpg')} alt="Couple reviewing planning documents with an advisor" style={IMG} />
           </div>
         </div>
       </section>
@@ -382,7 +382,7 @@ export default function AlzheimersAwarenessPage() {
       <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
         <div className="ov-container">
           <div style={SPLIT} className="nsg-split nsg-split-reverse">
-            <img src={assetUrl('assets/ova-finances.jpg')} alt="An older couple reviewing their finances together at a table" style={IMG} />
+            <img src={assetUrl('assets/local/alz/An-older-couple-reviewing-their-finances-together-at-a-table.jpg')} alt="An older couple reviewing their finances together at a table" style={IMG} />
             <div>
               <Eyebrow>About Oceanview</Eyebrow>
               <h2 style={{ ...S.h2, marginBottom: 18 }}>
