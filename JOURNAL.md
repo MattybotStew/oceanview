@@ -2,6 +2,19 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-08 — Claude Code (Haiku 5.5) — Product detail pages: shared styles to local
+
+**Request:** match the six product detail pages (HVM, Sky HVM, CurrentRate, HFIA, CapLock, LevelCap) to local WP, starting with shared styles, then the 390px check, then the Harbourview FIA breakdown and page-specific fixes.
+
+**Done:**
+- `ProductDetailPage.jsx`: shared-style pass (stats, badges, tabs, links, download rows, table headers).
+- `tokens.css`: product-only mobile fixes for sidebar pills, stat values and strategy tabs; new classes `pdt-stat-value`, `pdt-strategy-tab`.
+- Mismatched text groups, 1440: HVM 20, Sky 14, CR 24, HFIA 32, CapLock 14, LevelCap 23. 390: HVM 21, Sky 15, CR 27, HFIA 33, CapLock 19, LevelCap 27.
+
+**Decisions:** kept rate values as local and unverified; left shared components (PageHero, CTABanner, strategy link renderer) untouched pending a decision.
+
+**Loose ends:** strategy link line-height 29px (shared renderer); rate-tab default term (repo first, local "7-Year"); LevelCap 30px line-height; disclaimer and MVA copy (compliance).
+
 ## 2026-12-08 — Claude Code (Haiku 5.5) — Local WP + prototype health check
 
 **Request:** get the local WP site and the React prototype into a known-good state without breaking anything.

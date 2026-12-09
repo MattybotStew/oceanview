@@ -63,10 +63,10 @@ function TermRow({ label, value, first }) {
 
 function StrategyRow({ name, term, last }) {
   const termColors = {
-    '1-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#1A7FAA' },
-    '2-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#1A7FAA' },
-    'Risk-Controlled':{ bg: 'rgba(112,186,191,.15)',  color: '#1A8B8F' },
-    'Annual':         { bg: 'rgba(36,148,193,.08)',   color: '#1A7FAA' },
+    '1-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
+    '2-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
+    'Risk-Controlled':{ bg: 'rgba(112,186,191,.15)',  color: '#2494C1' },
+    'Annual':         { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
     'Guaranteed Cap': { bg: 'rgba(225,196,59,.15)',   color: '#8B6F00' },
   }
   const tc = termColors[term] || { bg: 'rgba(13,31,78,.06)', color: '#4A5568' }
@@ -74,7 +74,7 @@ function StrategyRow({ name, term, last }) {
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: '#fff', borderBottom: last ? 'none' : '1px solid rgba(13,31,78,.07)', gap: 16 }}>
       <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#0D1F4E' }}>{name}</span>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-        <span style={{ background: tc.bg, color: tc.color, borderRadius: 200, padding: '4px 12px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.02em', whiteSpace: 'nowrap' }}>{term}</span>
+        <span style={{ background: tc.bg, color: tc.color, borderRadius: 200, padding: '4px 12px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 12, lineHeight: '19.2px', letterSpacing: 'normal', whiteSpace: 'nowrap' }}>{term}</span>
         <ChevronRight size={14} color="#9CA3AF" />
       </div>
     </div>
@@ -88,9 +88,9 @@ function SurrenderScheduleTable({ terms, rows }) {
       <div style={{ minWidth: `${60 + terms.length * colW + 48}px` }}>
         {/* Header row */}
         <div style={{ display: 'grid', gridTemplateColumns: `60px ${terms.map(() => `${colW}px`).join(' ')}`, background: 'var(--ov-navy-1000)', padding: '0 24px', borderRadius: '12px 12px 0 0' }}>
-          <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', padding: '14px 0' }}>Year</div>
+          <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', padding: '14px 0' }}>Year</div>
           {terms.map(t => (
-            <div key={t} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.75)', padding: '14px 0', textAlign: 'center' }}>{t}</div>
+            <div key={t} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.75)', padding: '14px 0', textAlign: 'center' }}>{t}</div>
           ))}
         </div>
         {/* Data rows */}
@@ -125,10 +125,10 @@ function DownloadRow({ title, sub }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, padding: '20px 24px', background: '#fff', border: '1px solid rgba(13,31,78,.09)', borderRadius: 10, marginTop: 16 }}>
       <div>
-        <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, color: '#0D1F4E', marginBottom: 3 }}>{title}</div>
-        {sub && <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: '#6B7280' }}>{sub}</div>}
+        <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, lineHeight: '22.4px', color: '#0D1F4E', marginBottom: 3 }}>{title}</div>
+        {sub && <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, lineHeight: '20.8px', color: '#4A5568' }}>{sub}</div>}
       </div>
-      <button style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: '1.5px solid rgba(36,148,193,.3)', borderRadius: 8, padding: '8px 16px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#2494C1', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'border-color .15s, background .15s' }}
+      <button style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: '1.5px solid rgba(36,148,193,.3)', borderRadius: 8, padding: '8px 16px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, lineHeight: '29px', color: '#2494C1', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'border-color .15s, background .15s' }}
         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(36,148,193,.06)'; e.currentTarget.style.borderColor = '#2494C1' }}
         onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.borderColor = 'rgba(36,148,193,.3)' }}
       >
@@ -167,6 +167,7 @@ function CurrentRatesBlock({ currentRates }) {
                   fontFamily: 'var(--ov-ff-sans)',
                   fontWeight: 600,
                   fontSize: 13,
+                  lineHeight: '20.8px',
                   cursor: 'pointer',
                 }}
               >{t}</button>
@@ -211,11 +212,12 @@ function CreditingStrategiesBlock({ creditingStrategies, activeTab, setActiveTab
         {creditingStrategies.tabs.map((tab, i) => (
           <button
             key={tab.label}
+            className="pdt-strategy-tab"
             onClick={() => setActiveTab(i)}
             style={{
               flex: 1, padding: '14px 8px', border: 'none', borderBottom: `2px solid ${activeTab === i ? '#2494C1' : 'transparent'}`,
               background: activeTab === i ? 'rgba(36,148,193,.05)' : 'none',
-              fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13,
+              fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, lineHeight: '22.4px',
               color: activeTab === i ? '#2494C1' : '#6B7280', cursor: 'pointer',
               transition: 'all .15s', whiteSpace: 'nowrap',
             }}
@@ -230,7 +232,7 @@ function CreditingStrategiesBlock({ creditingStrategies, activeTab, setActiveTab
       {creditingStrategies.strategyLinks && creditingStrategies.strategyLinks.length > 0 && (
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 20 }}>
           {creditingStrategies.strategyLinks.map((link, i) => (
-            <TextLink key={i} onClick={() => { window.location.hash = link.href.replace('#', ''); window.scrollTo({ top: 0, behavior: 'instant' }) }}>
+            <TextLink key={i} style={{ lineHeight: '29px' }} onClick={() => { window.location.hash = link.href.replace('#', ''); window.scrollTo({ top: 0, behavior: 'instant' }) }}>
               {link.label}
             </TextLink>
           ))}
@@ -465,8 +467,8 @@ export default function ProductDetailPage({ product }) {
                   textAlign: 'left',
                 }}
               >
-                <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(16px,1.8vw,24px)', color: '#70BABF', letterSpacing: '-0.02em', lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 10, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.55)', marginTop: 5 }}>{s.label}</div>
+                <div className="pdt-stat-value" style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 22, color: '#71BABF', letterSpacing: '-0.44px', lineHeight: '22px' }}>{s.value}</div>
+                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 10, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.55)', marginTop: 5, lineHeight: '16px' }}>{s.label}</div>
               </button>
             ))}
           </div>
@@ -493,7 +495,7 @@ export default function ProductDetailPage({ product }) {
                   <SectionHead eyebrow={whatIs.eyebrow} heading={whatIs.heading} sub={whatIs.sub} />
                   <div style={{ ...S.card, padding: '8px 28px 16px' }}>
                     {whatIs.paragraphs.map((p, i) => (
-                      <p key={i} style={{ ...S.itemBody, margin: '14px 0' }}>{p}</p>
+                      <p key={i} style={{ ...S.itemBody, margin: '14px 0', lineHeight: 1.7 }}>{p}</p>
                     ))}
                   </div>
                 </section>
@@ -728,7 +730,7 @@ export default function ProductDetailPage({ product }) {
                   {block.paragraphs && (
                     <div style={{ ...S.card, padding: '8px 28px 16px', marginBottom: block.items || block.columns ? 16 : 0 }}>
                       {block.paragraphs.map((p, i) => (
-                        <p key={i} style={{ ...S.itemBody, margin: '14px 0' }}>{p}</p>
+                        <p key={i} style={{ ...S.itemBody, margin: '14px 0', lineHeight: 1.7 }}>{p}</p>
                       ))}
                     </div>
                   )}
