@@ -26,9 +26,6 @@ export const LOCAL_PAGES = {
   'cetera-advisor-resources': cetera,
   'conversion': conversion,
   'fia-myga-sales-tools': fiaMygaTools,
-  // The nav's "Sales Tools" points at local's /fia-sales-tools/; use the ported local page
-  // so the content matches local (the old custom SalesToolsPage is left in the tree unused).
-  'sales-tools': fiaMygaTools,
   'get-appointed-now': getAppointed,
   'harbourview-myga-or-currentrate-myga': mygaCompare,
   'join-our-email-list': joinList,
