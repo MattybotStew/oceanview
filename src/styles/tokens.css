@@ -2134,3 +2134,13 @@ a { color: inherit; text-decoration: none; }
   .pdt-cap-flag-cr { line-height: 28px !important; }
   .pdt-mva-heading-hfia { line-height: 34px !important; letter-spacing: -0.6px !important; }
 }
+
+/* Product heroes matched to local WP inset (only pages with heroLocalLayout) */
+@media (min-width: 721px) {
+  .pdt-hero-match .ov-hero-wrapper { padding: 0 35px; }
+  .pdt-hero-match .ov-hero-content { left: 120px; max-width: 822px; }
+  .pdt-hero-match .ov-hero-title { max-width: 640px; }
+}
+@media (max-width: 480px) {
+  .pdt-hero-match .ov-hero-content { left: 0; transform: translateY(-50%); width: 100%; padding: 28px 24px !important; }
+}

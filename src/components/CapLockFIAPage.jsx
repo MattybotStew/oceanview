@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  heroLocalLayout: true,
   hideSidebarCta: true,
   category: "Fixed Indexed Annuity",
   categoryShort: "CapLock™ FIA",

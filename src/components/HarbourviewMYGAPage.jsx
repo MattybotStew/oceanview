@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  heroLocalLayout: true,
   ctaHeadingStyle: { fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
   hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",

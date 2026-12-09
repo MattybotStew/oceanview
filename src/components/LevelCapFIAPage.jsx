@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  heroLocalLayout: true,
   hideSidebarCta: true,
   ctaHeadingStyle: { fontWeight: 400 },
   category: "Fixed Indexed Annuity",

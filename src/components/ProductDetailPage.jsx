@@ -440,6 +440,7 @@ export default function ProductDetailPage({ product }) {
     <main>
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
+      <div className={product.heroLocalLayout ? "pdt-hero-match" : undefined}>
       <PageHero
         image={product.image}
         imgFocus={product.imgFocus}
@@ -454,6 +455,7 @@ export default function ProductDetailPage({ product }) {
         ctaSecondary={product.heroCtaSecondary}
         onSecondary={() => { if (product.heroSecondaryHash) window.location.hash = product.heroSecondaryHash }}
       />
+      </div>
 
       {/* ── Stats bar ─────────────────────────────────────────────────── */}
       <div style={{ background: '#fff', padding: '12px 0 40px' }}>
