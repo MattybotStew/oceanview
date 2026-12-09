@@ -2,6 +2,19 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (Partner microsites vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Match `#cetera-landing` and `#lpl-landing` to local WP (`/cetera-landing-page/`, `/lpl-landing-page/`).
+
+**Done:**
+- **Assets imported (8 local WP photos):**
+  - `public/assets/local/cetera/`: multi-generational cooking hero + Harbourview MYGA harbour couple + Harbourview FIA sailboat couple + CapLock FIA three women (`4/4` replacing stock placeholders).
+  - `public/assets/local/lpl/`: sailboat couple hero + LevelCap ocean couple + Harbourview FIA harbour couple + Horizon MYGA multi-generational cooking (`4/4` exact).
+- **`PartnerMicrosite.jsx`:** removed inline `fontSize` from `#pm-hero-title` (`S.h2` had overridden `.pm-hero__title`), fixing Cetera desktop H1 from `36px` → `44px / 50.16px` matching local (`44px / 50.2px`).
+- **`LPLLandingPage.jsx`:** synced rate-sheet CTA labels to local (`View LevelCap FIA National Rate Sheet`, `View Harbourview FIA National Rate Sheet`, `View California FIA Rate Sheet`, `View Horizon MYGA National Rate Sheet`, `View California Horizon Rate Sheet`) and capitalized `Consider when:` sentences. Kept the 2026-12-07 `.pm-page--lpl` typography/hero pass and withheld numeric rate tables intact.
+
+**Verified:** `npm run build` passes; Playwright vs local at **1440px & 390px**: `4/4` exact images on both Cetera & LPL (0 broken), Cetera H1 exact `44px/50.16px` (`x=120`), 0 horizontal overflow.
+
 ## 2026-12-09 (Campaign landings vs local WP, 1440 / 390) — Antigravity (Gemini)
 
 **Ask:** Keep going on repo-to-local parity — matched `#national-senior-games`, `#protection-for-whats-next`, and `#alzheimers-awareness`.

@@ -50,7 +50,7 @@ const data = {
     ctaSecondaryHref: 'mailto:annuityquotes@nfgbrokerage.com?subject=Cetera%20%7C%20Oceanview%20annuity%20question',
     contactLine: 'For Cetera platform or sales questions, contact Cetera Annuity Solutions.',
     contactEmail: 'annuitysolutions@cetera.com',
-    image: 'assets/hero-couple.jpg',
+    image: 'assets/local/cetera/oceanview-retirement-solutions-african-american-family-multi-generational-cooking-dinner-copy-1536x1025.webp',
     imageAlt: 'Financial professional reviewing retirement options with a client',
     ratesAnchor: 'cetera-rates',
   },
@@ -118,7 +118,7 @@ const data = {
         headline: 'A known rate for a defined period.',
         description: 'Harbourview MYGA provides a guaranteed interest rate for a selected initial guarantee period, with no direct exposure to stock-market fluctuations. The decision is about matching the guarantee period and withdrawal provisions to the client’s time horizon and need for certainty.',
         consider: 'A portion of retirement savings has a defined time horizon, and the client values predictable interest while understanding the applicable withdrawal limitations.',
-        image: 'assets/family.png',
+        image: 'assets/local/cetera/hispanic-couple-enjoying-a-day-out-on-the-harbour-retirement-solutions-1536x864.webp',
         imageAlt: 'Family planning their retirement together',
         imageRight: false,
         links: [
@@ -133,7 +133,7 @@ const data = {
         headline: 'A compelling first year. More choices beyond it.',
         description: 'Harbourview FIA offers a special fixed interest strategy for Contract Year 1 alongside multiple indexed interest-crediting approaches. The client can evaluate caps, participation rates and other strategies while remaining protected from losses caused by negative index performance, subject to the contract. Future crediting terms may change.',
         consider: 'The client wants to evaluate principal protection from negative index performance and several ways of crediting interest, with clear expectations about caps, participation limits and renewals.',
-        image: 'assets/older-couple-1.png',
+        image: 'assets/local/cetera/gen-x-cacuasian-couple-sitting-on-sail-boat-retirement-options-FIA-sm.webp',
         imageAlt: 'Couple reviewing a retirement plan',
         imageRight: true,
         links: [
@@ -150,7 +150,7 @@ const data = {
         stays: 'The selected guaranteed cap, subject to the contract and continued allocation.',
         changes: 'Index performance, credited interest and terms for non-guaranteed strategies.',
         consider: 'The client wants to know more about the cap that will apply to an eligible indexed strategy over time, and understands that interest credits and access remain subject to the contract.',
-        image: 'assets/couple-walking.png',
+        image: 'assets/local/cetera/three-caucasian-women-laughing-retirement-investment-vintage-768x512.webp',
         imageAlt: 'Couple walking and planning ahead',
         imageRight: false,
         links: [

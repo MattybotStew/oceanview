@@ -118,7 +118,7 @@ function CompactHero({ hero }) {
         <div className="pm-hero__grid">
           <div className="pm-hero__copy">
             <Eyebrow>{hero.eyebrow}</Eyebrow>
-            <h1 id="pm-hero-title" className="pm-hero__title" style={{ ...S.h2, marginTop: 10 }}>
+            <h1 id="pm-hero-title" className="pm-hero__title" style={{ ...S.h2, fontSize: undefined, marginTop: 10 }}>
               {hero.title}{' '}
               <em style={{ ...S.accentDark, fontStyle: 'normal' }}>{hero.titleAccent}</em>
             </h1>

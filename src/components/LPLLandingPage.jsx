@@ -75,7 +75,7 @@ const data = {
     ctaPrimary: 'View Current LPL Rates',
     ctaSecondary: 'Contact the Simplicity Sales Desk',
     ctaSecondaryHref: 'tel:+18558057684',
-    image: 'assets/lpl-hero-couple.webp',
+    image: 'assets/local/lpl/gen-x-cacuasian-couple-sitting-on-sail-boat-retirement-options-FIA-sm.webp',
     imageAlt: 'Couple relaxing on a sailboat',
     ratesAnchor: 'lpl-rates',
   },
@@ -106,7 +106,7 @@ const data = {
         emptyNote: 'Review current guaranteed caps, additional crediting strategies and available surrender charge periods.',
         qualifier: 'Guaranteed caps are established at issue and remain level while funds remain in the selected strategy for the surrender charge period. Other rates may change.',
         links: [
-          { label: 'View National LevelCap Rate Sheet', href: LEVELCAP_RATE_SHEET },
+          { label: 'View LevelCap FIA National Rate Sheet', href: LEVELCAP_RATE_SHEET },
           { label: 'View California LevelCap Rate Sheet', href: LEVELCAP_RATE_SHEET },
         ],
       },
@@ -119,8 +119,8 @@ const data = {
         emptyNote: 'Current LPL-approved FIA term rates are published in the linked rate sheet, with the effective date and "Contract Year 1 only" noted beside every displayed value. Terms shown in the supplied analysis (5, 7 and 10 years) require live availability confirmation.',
         qualifier: 'The special fixed strategy rates apply to Contract Year 1 only. Subsequent fixed rates are market-based and will likely be much lower. Index strategy caps and participation rates are crediting terms, not guaranteed returns.',
         links: [
-          { label: 'View Full Harbourview FIA Rate Sheet', href: FIA_RATE_NATIONAL },
-          { label: 'View California FIA Rates', href: FIA_RATE_CA },
+          { label: 'View Harbourview FIA National Rate Sheet', href: FIA_RATE_NATIONAL },
+          { label: 'View California FIA Rate Sheet', href: FIA_RATE_CA },
         ],
       },
       {
@@ -134,8 +134,8 @@ const data = {
         emptyNote: 'Current LPL-approved Horizon rates by premium band and rider election are published in the linked rate sheet, with the Horizon effective date. A band rate is never shown without identifying the band and rider selection. Approved 3-, 5-, 7- and 10-year terms require live availability confirmation.',
         qualifier: 'The applicable rate is guaranteed for the selected initial guarantee period when the policy is issued, subject to the contract and applicable rate provisions. The base contract does not include free partial withdrawals; the optional rider provides defined access and reduces the credited interest rate.',
         links: [
-          { label: 'View Full Horizon MYGA Rate Sheet', href: HORIZON_RATE_NATIONAL },
-          { label: 'View California Horizon Rates', href: HORIZON_RATE_CA },
+          { label: 'View Horizon MYGA National Rate Sheet', href: HORIZON_RATE_NATIONAL },
+          { label: 'View California Horizon Rate Sheet', href: HORIZON_RATE_CA },
         ],
       },
     ],
@@ -161,7 +161,7 @@ const data = {
           note: 'The cap is guaranteed. Indexed interest is not.',
         },
         consider: 'A client values index-linked growth potential and greater certainty around the crediting parameters of their annuity.',
-        image: 'assets/levelcap-hero.png',
+        image: 'assets/local/lpl/asain-couple-holding-hands-in-the-ocean-with-duckie-floaties-laughing-life-annuity-retirement-plan-1-1536x1025.webp',
         imageAlt: 'LevelCap fixed indexed annuity',
         imageRight: true,
         links: [
@@ -177,8 +177,8 @@ const data = {
         paragraphs: [
           'Harbourview FIA protects against losses caused by negative index performance, subject to contract terms, while offering fixed and index-linked interest-crediting strategies. The special Contract Year 1 fixed rate offers a clear starting point; an informed decision also considers cap and participation options, the limits on interest crediting and how future rates can change.',
         ],
-        consider: 'a client values protection from negative index performance and wants to evaluate several interest-crediting approaches, understanding the tradeoffs and limits.',
-        image: 'assets/older-couple-1.png',
+        consider: 'A client values protection from negative index performance and wants to evaluate several interest-crediting approaches, understanding the tradeoffs and limits.',
+        image: 'assets/local/lpl/hispanic-couple-enjoying-a-day-out-on-the-harbour-retirement-solutions-1536x864.webp',
         imageAlt: 'Couple reviewing a retirement plan',
         imageRight: false,
         links: [
@@ -195,8 +195,8 @@ const data = {
           'Horizon MYGA provides an interest rate guaranteed for the selected 3-, 5-, 7- or 10-year initial guarantee period. The base contract does not include free partial withdrawals. An optional rider, elected at application, permits qualifying withdrawals of up to 10% of contract value each calendar year, including Year 1, without surrender charges or an MVA. Selecting the rider lowers the credited interest rate; contract limits apply.',
           'After the initial guarantee period, the contract continues at interest rates declared annually by Oceanview, unless the owner takes another permitted action. It does not renew into another multi-year guarantee period. Withdrawals after the initial guarantee period are not subject to surrender charges or an MVA, subject to contract terms.',
         ],
-        consider: 'a client values a known initial multi-year interest rate and can evaluate the tradeoff between a higher base rate and optional withdrawal access.',
-        image: 'assets/family.png',
+        consider: 'A client values a known initial multi-year interest rate and can evaluate the tradeoff between a higher base rate and optional withdrawal access.',
+        image: 'assets/local/lpl/three-generations-african-american-women-cooking-dinner-life-annuities-retirement-solutions-web-768x512.jpg',
         imageAlt: 'Family planning for the future',
         imageRight: true,
         links: [
