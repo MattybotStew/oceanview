@@ -99,7 +99,7 @@ export default function BoardPage() {
   return (
     <div style={{ background: "#fff" }}>
       <PageHero
-        image="assets/lighthouse.jpg"
+        image="assets/local/board/hero-sunset-beach.webp"
         eyebrow="Board of Directors"
         title="Independent oversight. Proven expertise."
         subtitle="Our independent Board brings together decades of financial services expertise to provide rigorous governance and strategic oversight of Oceanview Life and Annuity Company."
@@ -123,7 +123,9 @@ export default function BoardPage() {
             eyebrow="Work With Us"
             title="Backed by experienced leadership"
             titleAccent="built for the long term."
+            headingStyle={{ fontWeight: 400 }}
             body="Our board brings decades of insurance, finance, and regulatory expertise — giving advisors and clients the confidence of a well-governed company."
+            headingStyle={{ fontWeight: 400 }}
             cta="Contact Us"
             onClick={() => { window.location.hash = 'contact'; }}
           />

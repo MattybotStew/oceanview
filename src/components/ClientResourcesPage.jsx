@@ -558,7 +558,7 @@ export default function ClientResourcesPage({ tab }) {
   return (
     <main>
       <PageHero
-        image="assets/AdobeStock_1231908414@0.3x.jpg"
+        image="assets/local/client-resources/hero-two-women-contract.webp"
         eyebrow="Client Resources"
         title="Everything you need"
         titleAccent="to serve clients well."

@@ -14,6 +14,7 @@ const S = {
   accent: { fontStyle: 'normal', color: '#70BABF' },
   body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: 1.7, color: '#4A5568', margin: 0 },
   label: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.1px', textTransform: 'uppercase', color: '#2494C1', margin: 0 },
+  categoryHeading: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 22, letterSpacing: '-0.01em', color: '#0D1F4E', margin: 0 },
 }
 
 const QUICK = [
@@ -170,11 +171,11 @@ export default function ProfessionalsPage() {
           <p style={{ ...S.body, maxWidth: '68ch', marginBottom: 36 }}>
             Start with the role the money needs to play, then evaluate the product structure, guarantees, tradeoffs and access provisions that may fit that need.
           </p>
-          <h3 style={{ ...S.label, marginBottom: 16 }}>Fixed Annuities</h3>
+          <h3 style={{ ...S.categoryHeading, marginBottom: 16 }}>Fixed Annuities</h3>
           <div className="ov-portal-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 36 }}>
             {FIXED.map((p) => <ProductCard key={p.name} {...p} />)}
           </div>
-          <h3 style={{ ...S.label, marginBottom: 16 }}>Fixed Indexed Annuities</h3>
+          <h3 style={{ ...S.categoryHeading, marginBottom: 16 }}>Fixed Indexed Annuities</h3>
           <div className="ov-portal-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16, maxWidth: 860 }}>
             {INDEXED.map((p) => <ProductCard key={p.name} {...p} />)}
           </div>

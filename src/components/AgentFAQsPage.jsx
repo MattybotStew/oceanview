@@ -198,7 +198,7 @@ export default function AgentFAQsPage() {
   return (
     <main>
       <PageHero
-        image="assets/lighthouse.jpg"
+        image="assets/local/agent-faqs/hero-sailboat.jpg"
         eyebrow="For Professionals"
         title="Agent" titleAccent="FAQs."
         subtitle="Answers to the most common questions about contracting, commissions, products, and new business."

@@ -819,7 +819,7 @@ export default function ProductDetailPage({ product }) {
                           style={{ ...S.card, padding: '18px 22px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, textAlign: 'left', cursor: 'pointer', width: '100%' }}
                         >
                           <span>
-                            <span style={{ display: 'block', ...S.itemTitle, ...(block.linkTitleWeight && { fontWeight: block.linkTitleWeight }), ...(block.linkTitleLineHeight && { lineHeight: block.linkTitleLineHeight }) }}>{link.label}</span>
+                            <span style={{ display: 'block', ...S.itemTitle, fontSize: 18, lineHeight: '29px', color: '#2B3A4F', ...(block.linkTitleWeight && { fontWeight: block.linkTitleWeight }), ...(block.linkTitleLineHeight && { lineHeight: block.linkTitleLineHeight }) }}>{link.label}</span>
                             {link.detail && <span style={{ display: 'block', ...S.itemBody, marginTop: 4, ...(block.linkDetailLineHeight && { lineHeight: block.linkDetailLineHeight }) }}>{link.detail}</span>}
                           </span>
                           <ChevronRight size={16} color="#2494C1" />
@@ -841,7 +841,7 @@ export default function ProductDetailPage({ product }) {
           <div className="ov-container">
             <h2 style={S.sectionH2}>Important Information</h2>
             {product.importantInfo.map((p, i) => (
-              <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: '#4A5568', lineHeight: 1.6, margin: '0 0 12px' }}>{p}</p>
+              <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#4A5568', lineHeight: 1.65, margin: '0 0 12px' }}>{p}</p>
             ))}
           </div>
         </section>

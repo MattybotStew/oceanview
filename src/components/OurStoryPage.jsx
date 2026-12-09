@@ -16,7 +16,7 @@ const MILESTONES = [
     year: '1987',
     heading: 'Founded in Phoenix',
     body: 'Oceanview Life and Annuity Company is established with a focused mandate: offer straightforward, guaranteed annuity products to Americans planning for retirement. From the start, the company commits to financial strength over growth-at-any-cost.',
-    img: 'assets/lighthouse.jpg',
+    img: 'assets/local/our-story/lighthouse-1987.png',
   },
   {
     year: '1990s',
@@ -185,7 +185,7 @@ export default function OurStoryPage() {
               </p>
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <img src="assets/AdobeStock_1231908414@0.3x.jpg" alt="Oceanview headquarters" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
+              <img src="assets/local/our-story/bayview-beach-couple.png" alt="Oceanview headquarters" loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 20, display: 'block' }} />
             </div>
           </div>
         </div>

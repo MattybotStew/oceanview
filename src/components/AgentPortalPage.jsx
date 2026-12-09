@@ -87,7 +87,7 @@ export default function AgentPortalPage() {
         eyebrow="For Professionals"
         title="Agent Portal"
         titleAccent="Secure access for licensed agents."
-        image="assets/lighthouse.jpg"
+        image="assets/local/agent-portal/hero-woman-on-phone.webp"
       />
 
       <section style={S.section}>

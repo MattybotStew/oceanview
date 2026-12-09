@@ -2,17 +2,17 @@ import PageHero from './PageHero.jsx'
 import CTABanner from './CTABanner.jsx'
 
 const leadS = {
-  introSection: { padding: "100px 0 60px" },
-  gridSection:  { padding: "60px 0 120px", background: 'var(--ov-surface-tint)' },
+  introSection: { padding: "var(--ov-section-py) 0" },
+  gridSection:  { padding: "var(--ov-section-py) 0", background: 'var(--ov-surface-tint)' },
 
-  eyebrowRow:  { display: "flex", alignItems: "center", gap: 6, marginBottom: 9 },
+  eyebrowRow:  { display: "flex", alignItems: "center", gap: 6, marginBottom: 10 },
   eyebrowLine: { width: 18, height: 1, background: "#2494C1", flexShrink: 0 },
   eyebrow:     { fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.2px", textTransform: "uppercase", color: "#2494C1" },
 
-  h2:      { fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(28px, 3.4vw, 42px)", color: "#233D7C", letterSpacing: "-0.027em", lineHeight: 1.2, margin: "0 0 24px" },
-  bodyLg:  { fontFamily: "var(--ov-ff-sans)", fontSize: 17, color: "#4A5568", lineHeight: 1.65, margin: 0, maxWidth: "800px" },
+  h2:      { fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(28px, 3.4vw, 42px)", color: "#233D7C", letterSpacing: "-0.027em", lineHeight: 1.2, margin: "0 0 16.8px" },
+  bodyLg:  { fontFamily: "var(--ov-ff-sans)", fontSize: 17, color: "#4A5568", lineHeight: 1.65, margin: "0 0 17px", maxWidth: "800px" },
 
-   grid:    { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 40 },
+   grid:    { display: "grid", gap: 40 },
    card:    { display: "flex", flexDirection: "column", background: "#fff", borderRadius: 14, border: "1px solid rgba(13,31,78,.08)", overflow: "hidden" },
    imgWrap: { width: "100%", aspectRatio: "3 / 4", overflow: "hidden", background: "linear-gradient(135deg, #E9EBF5 0%, #D0D6EC 100%)", display: "flex", alignItems: "center", justifyContent: "center" },
   img:     { width: "100%", height: "100%", objectFit: "cover" },
@@ -88,6 +88,12 @@ const executiveTeam = [
     bio: "Troy Glover brings over a decade of expertise in global third-party governance, risk management, and procurement within the financial services and insurance sectors. His leadership spans teams of over 1,000 and includes P&L responsibility for a $200 million business unit.",
     img: null
   },
+  {
+    name: "Matthew Baker",
+    role: "Chief Marketing Officer",
+    bio: "Matthew brings more than 20 years of experience across financial services, investments, insurance, and payments. Before joining Oceanview in 2024, he served as Vice President of Marketing, Head of Americas Digital, and Head of Go-to-Market Strategy at Western Union.",
+    img: null
+  },
 ];
 
 export default function LeadershipPage() {
@@ -97,6 +103,8 @@ export default function LeadershipPage() {
         image="assets/local/leadership/hero-older-couple-agent.webp"
         eyebrow="Leadership"
         title="The people behind the promise."
+        titleStyle={{ maxWidth: 640 }}
+        contentStyle={{ paddingLeft: 40 }}
         subtitle="The experienced team driving every product decision, rating, and promise we make to our policyholders."
         ctaPrimary="Board of Directors"
         onPrimary={() => { window.location.hash = 'board'; }}
@@ -110,7 +118,7 @@ export default function LeadershipPage() {
           <p style={leadS.bodyLg}>
             At Oceanview Life and Annuity Company, our executive leadership team brings together decades of deep insurance industry
             expertise, specialized asset management capability, and a clear vision for sustainable, low-risk growth. We operate with
-            structural efficiency—ensuring your long-term retirement promises are completely secure.
+            structural efficiency—supporting our ability to meet long-term obligations to policyholders.
           </p>
         </div>
       </section>
@@ -118,7 +126,7 @@ export default function LeadershipPage() {
       {/* 3. TEAM GRID */}
       <section style={leadS.gridSection}>
         <div className="ov-container">
-        <div style={leadS.grid}>
+        <div className="lead-team-grid" style={leadS.grid}>
           {executiveTeam.map((member, idx) => {
             const initials = member.name.split(" ").map(w => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("");
             return (
@@ -148,6 +156,7 @@ export default function LeadershipPage() {
             eyebrow="Partner With Us"
             title="Decades of expertise behind"
             titleAccent="every decision."
+            headingStyle={{ fontWeight: 400 }}
             body="Our leadership's commitment to conservative growth and rigorous risk management protects every policyholder we serve."
             cta="Compare Products"
             onClick={() => { window.location.hash = 'products' }}

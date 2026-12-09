@@ -202,7 +202,7 @@ export default function IndividualsPage() {
           body: 'Explore Oceanview fixed and fixed indexed annuities designed to provide different approaches to predictability, protection and interest-crediting potential.',
           ctaPrimary: 'View Current Rates',
           ctaSecondary: 'Explore Annuities',
-          image: 'assets/hero-couple.jpg',
+          image: 'assets/local/individuals/hero-elder-woman.webp',
         }}
         onPrimary={() => go('client-resources?tab=rates')}
         onSecondary={() => go('products')}

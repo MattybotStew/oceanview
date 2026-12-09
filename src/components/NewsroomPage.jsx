@@ -169,7 +169,7 @@ export default function NewsroomPage() {
   return (
     <div style={{ background: "#fff" }}>
       <PageHero
-        image="assets/two.jpg"
+        image="assets/local/newsroom/hero-newsroom.jpg"
         eyebrow="Newsroom"
         title="News Room"
         subtitle="The latest rate updates, press releases, compliance guidance, and product announcements from Oceanview Life and Annuity Company."

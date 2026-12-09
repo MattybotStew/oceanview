@@ -160,7 +160,7 @@ function HomeV2EmailSignup() {
           onChange={(e) => setConsent(e.target.checked)}
           style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0, accentColor: '#2494C1' }}
         />
-        <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, color: 'var(--ov-grey-600)', lineHeight: 1.55, textTransform: 'uppercase' }}>
+        <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, color: '#4A5568', letterSpacing: '0.08em', lineHeight: 1.55, textTransform: 'uppercase' }}>
           By submitting this form, you agree to receive communications from Oceanview Life and Annuity Company. You may unsubscribe at any time.
         </span>
       </label>

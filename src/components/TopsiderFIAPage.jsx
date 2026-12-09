@@ -5,7 +5,7 @@ const PRODUCT = {
   categoryShort: "Fixed Indexed",
   name: "Topsider Fixed Indexed Annuity",
   tagline: "Upside-focused growth potential within a structured, protected framework — index-linked interest crediting with a zero-percent floor on every strategy.",
-  image: "assets/AdobeStock_1231908414@0.3x.jpg",
+  image: "assets/local/topsider/hero-sailboat.jpg",
   heroCtaLabel: "View Strategies",
 
   stats: [

@@ -52,7 +52,7 @@ export default function ComplianceCornerPage() {
   return (
     <main>
       <PageHero
-        image="assets/faq-hero.jpg"
+        image="assets/local/compliance-corner/hero-compliance.jpg"
         imgFocus="center"
         badge={HERO.badge}
         title={HERO.title}
