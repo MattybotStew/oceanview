@@ -4,9 +4,9 @@ import CTABanner from './CTABanner.jsx'
 import { Eyebrow } from './common.jsx'
 
 const S = {
-  h2:              { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  h2Light:         { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  accent:          { fontStyle: 'italic', color: '#70BABF' },
+  h2:              { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h2Light:         { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  accent:          { fontStyle: 'normal', color: '#70BABF' },
   body:            { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
   bodyDark:        { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
   iconTile:        { width: 44, height: 44, borderRadius: 10, background: 'rgba(36,148,193,.12)', border: '1px solid rgba(36,148,193,.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
@@ -49,7 +49,7 @@ const EVENTS = [
     title: 'Market Volatility',
     route: 'les-market-volatility',
     subtitle: 'When markets move sharply',
-    body: 'Market downturns trigger anxiety — and often panic-driven decisions that lock in losses. Clients who move into a zero-floor FIA stop the bleeding and stay positioned for recovery.',
+    body: 'Market downturns trigger anxiety — and often panic-driven decisions that lock in losses. Clients who move into a zero-floor FIA can help protect their savings from further market-related losses while maintaining the potential for index-linked growth.',
     features: [
       'Zero-floor protection eliminates downside market participation',
       'Indexed crediting captures gains without locking in losses',
@@ -63,7 +63,7 @@ const EVENTS = [
     title: 'Financial Windfall',
     route: 'les-financial-windfall',
     subtitle: 'Inheritance, sale proceeds, or settlement funds',
-    body: 'Sudden wealth requires thoughtful management. A MYGA locks in today\'s rates immediately, while an FIA provides growth potential and principal safety for clients who need time to plan.',
+    body: 'Sudden wealth requires thoughtful management. A MYGA offers a guaranteed rate for a selected period, while an FIA provides index-linked growth potential and protection against losses caused by negative index performance for clients who need time to plan with long-term financial objective.',
     features: [
       'Immediate principal protection from day one',
       'Tax-deferred growth preserves the full windfall value',
@@ -77,7 +77,7 @@ const EVENTS = [
     title: 'Career Transitions',
     route: 'les-career-transitions',
     subtitle: 'Job changes, retirement, and 401(k) rollovers',
-    body: '401(k) rollovers represent one of the largest single-event asset movements in a client\'s financial life. A direct rollover to an IRA-held annuity provides continuity and eliminates reinvestment risk.',
+    body: '401(k) rollovers represent one of the largest single-event asset movements in a client\'s financial life. A direct rollover to an IRA-held annuity may allow continued tax-deferred treatment while providing contractual interest rate guarantees and other potential benefits',
     features: [
       'Direct IRA rollover — no tax consequences if handled correctly',
       'Competitive rates vs. employer plan money market or stable value',
@@ -97,7 +97,7 @@ export default function LifeEventsPage() {
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>Insights</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
             Life Events Series
           </h1>
           <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '54ch' }}>
@@ -127,7 +127,7 @@ export default function LifeEventsPage() {
                   </div>
                   <div>
                     <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#70BABF', marginBottom: 4 }}>{e.eyebrow}</div>
-                    <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 22, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.2, margin: 0 }}>{e.title}</h3>
+                    <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.2, margin: 0 }}>{e.title}</h3>
                   </div>
                 </div>
                 <p style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.06em', textTransform: 'uppercase', color: '#70BABF', margin: 0 }}>{e.subtitle}</p>
@@ -149,13 +149,13 @@ export default function LifeEventsPage() {
         <div className="ov-container">
           <div style={{ display: 'flex', gap: 64, alignItems: 'center', flexWrap: 'wrap' }} className="ov-split-row">
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <img src="assets/family.png" alt="Family planning for the future" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
+              <div style={{ aspectRatio: '4 / 3', borderRadius: 20, overflow: 'hidden' }}><img src="assets/local/life-events/hero-rv-couple.webp" alt="A couple outside their RV in the woods" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /></div>
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div>
                 <Eyebrow>Advisor Guidance</Eyebrow>
                 <h2 style={{ ...S.h2, marginBottom: 14 }}>
-                  Five principles for <em style={{ fontStyle: 'italic', color: '#2494C1' }}>navigating life events.</em>
+                  Five principles for <em style={{ fontStyle: 'normal', color: '#2494C1' }}>navigating life events.</em>
                 </h2>
               </div>
               <FeatureList features={[
@@ -183,6 +183,7 @@ export default function LifeEventsPage() {
             titleAccent="to the right product."
             body="From pre-retirement rollovers to financial windfalls, Oceanview FIAs and MYGAs are built to meet clients where they are — with principal protection and competitive guaranteed rates."
             cta="Explore Products"
+            headingStyle={{ fontSize: 'clamp(28px,3vw,43.2px)', lineHeight: 1.1 }}
             onClick={() => { window.location.hash = 'products'; }}
           />
         </div>

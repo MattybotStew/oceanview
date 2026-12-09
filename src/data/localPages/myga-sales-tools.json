@@ -1,0 +1,137 @@
+{
+ "slug": "myga-sales-tools",
+ "id": "myga-sales-tools",
+ "title": "MYGA Sales Tools for Insurance Agents",
+ "hero": {
+  "title": "MYGA Sales Tools and Resources",
+  "lead": null,
+  "image": "/assets/local/myga-sales-tools/hero-myga-hero-scaled-1.jpeg"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "sub",
+     "t": "Unlocking the Power of Multi-Year Guaranteed Annuities"
+    },
+    {
+     "type": "p",
+     "t": "Explore the potential opportunities with the Harbourview Multi-Year Guaranteed Annuities"
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewstg.wpengine.com/wp-content/uploads/2024/03/Sales-Tool-Unlocking-the-potential-of-MYGAs.pdf"
+    },
+    {
+     "type": "sub",
+     "t": "Laddering MYGAs"
+    },
+    {
+     "type": "p",
+     "t": "Learn the benefits of distributing premium across multiple durations."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYu7/lxIMPdd06_jwBeWAhAURSrNdNAGwwmfqZ1t37KKlKvs"
+    },
+    {
+     "type": "sub",
+     "t": "Interest Rate Accumulation"
+    },
+    {
+     "type": "p",
+     "t": "Explore growth potential with fixed rate opportunities."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYu4/sACBA7UXpcpUK4AaULaxA0bHU4iihaXjK0ZtCJiShNo"
+    },
+    {
+     "type": "sub",
+     "t": "Higher Returns on Your \"Safe Money\""
+    },
+    {
+     "type": "p",
+     "t": "Discover the difference between a multi-year guaranteed annuity and other fixed rate options."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYu3/UbmQg0ITannDLwRw8U1ZHk2LBBIoB3fD6e8_M9HBYxI"
+    },
+    {
+     "type": "sub",
+     "t": "CDs vs. MYGAs"
+    },
+    {
+     "type": "p",
+     "t": "Learn more about CDs vs. MYGAs by downloading the PDF."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYuD/.cQejKNNQ1qxTl5FIKhrZ1Lae.u0kcAW8PiFBuVp7j0"
+    },
+    {
+     "type": "sub",
+     "t": "MYGA Client Scenario: Income + Principal Protection"
+    },
+    {
+     "type": "p",
+     "t": "Explore with your clients how a MYGA can be a safe money alternative while providing additional income in retirement."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYts/3.noyz7qO9a2ww.iyPFVqJW7O9lsoJAO73zzjPawNhw"
+    },
+    {
+     "type": "sub",
+     "t": "MYGA Client Scenario: Leaving a Legacy"
+    },
+    {
+     "type": "p",
+     "t": "Provide insight on how a MYGA can provide your clients with ways to leave a legacy for loved ones."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYtq/ocJC9.U2pmSgwoq6_6v21KdYURjX90SmXX13yoLU_h0"
+    },
+    {
+     "type": "sub",
+     "t": "MYGA Client Scenario: Principal Protection + Guaranteed Return"
+    },
+    {
+     "type": "p",
+     "t": "Whether your clients have a low-yielding CD or MYGA or are looking to avoid market volatility, explore how a Harbourview MYGA can be strategically positioned."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYu2/sUK5Wnd24qir9mGL.klYPlMMbbMbLv6z2bAeLGd4piY"
+    },
+    {
+     "type": "eyebrow",
+     "t": "FOR PROFESSIONALS"
+    }
+   ]
+  }
+ ],
+ "images": [
+  "/assets/local/myga-sales-tools/01-Sales-Tool-Unlocking-the-potential-of-MYGAs-pdf.jpg",
+  "/assets/local/myga-sales-tools/02-Laddering-Web-Image-.jpeg",
+  "/assets/local/myga-sales-tools/03-Interest-Rate-Web-Image-.jpeg",
+  "/assets/local/myga-sales-tools/04-Higher-Returns-Web-Image.jpeg",
+  "/assets/local/myga-sales-tools/05-myga.jpeg",
+  "/assets/local/myga-sales-tools/06-Income-Principal-Protection-pdf.jpeg",
+  "/assets/local/myga-sales-tools/07-Legacy-pdf.jpeg",
+  "/assets/local/myga-sales-tools/08-Principal-Protection-Guaranteed-Return-pdf.jpeg"
+ ],
+ "blocksIn": 26
+}

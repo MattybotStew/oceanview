@@ -1,0 +1,95 @@
+{
+ "slug": "webinar-karen-hao",
+ "id": "webinar-karen-hao",
+ "title": "Webinar Karen Hao",
+ "hero": {
+  "title": "AI, Trust, And The Future Of Advice",
+  "lead": "An Exclusive Live Webinar with Karen Hao, Author of Empire of AI",
+  "image": null
+ },
+ "sections": [
+  {
+   "heading": null,
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "sub",
+     "t": "Hosted By Oceanview Life And Annuity Company Tuesday, October 14, 2025 | 11:00 AM EST | Approximately 45 Minutes"
+    },
+    {
+     "type": "p",
+     "t": "Join Oceanview Life and Annuity Company for an exclusive conversation with award-winning journalist and author Karen Hao. Drawing on over 300 insider interviews—including voices from inside OpenAI—Karen will explore how artificial intelligence is reshaping trust, transparency, and the future of professional advice."
+    },
+    {
+     "type": "p",
+     "t": "This live event is designed for independent financial professionals who want to understand what’s coming next—and how to position their practice for the future."
+    },
+    {
+     "type": "link",
+     "t": "Don't Wait! Register Now!",
+     "href": "https://bayview.zoom.us/webinar/register/WN_U3c73jKNQcqU5YOSJf25mw"
+    },
+    {
+     "type": "p",
+     "t": "Why Attend?"
+    },
+    {
+     "type": "list",
+     "items": [
+      "🔍 See behind the curtain of one of the most powerful AI companies in the world",
+      "🧠 Understand the impact AI could have on client expectations, trust, and advice delivery",
+      "🤝 Learn how to strengthen your role as a trusted advisor in an age of automation"
+     ]
+    },
+    {
+     "type": "sub",
+     "t": "About The Speaker"
+    },
+    {
+     "type": "p",
+     "t": "Karen Hao is a globally recognized tech journalist and former AI reporter at The Wall Street Journal and MIT Technology Review. She has reported from inside OpenAI and across the AI industry, documenting the opportunities, challenges, and consequences of this rapidly evolving technology. Her new book, Empire of AI, is one of the most talked-about technology books of 2025."
+    },
+    {
+     "type": "p",
+     "t": "Learn more about Karen: https://karendhao.com/"
+    },
+    {
+     "type": "link",
+     "t": "https://karendhao.com/",
+     "href": "https://karendhao.com/"
+    },
+    {
+     "type": "p",
+     "t": "About Oceanview"
+    },
+    {
+     "type": "p",
+     "t": "Oceanview Life and Annuity Company partners with financial professionals to help clients prepare for retirement with confidence. Through competitive annuity products and forward-thinking insights, we equip advisors with the tools and knowledge they need to succeed in a changing world."
+    },
+    {
+     "type": "p",
+     "t": "Disclosures:"
+    },
+    {
+     "type": "link",
+     "t": "Disclosures:",
+     "href": "https://oceanview.local/disclaimers/"
+    },
+    {
+     "type": "p",
+     "t": "The Harbourview FIA (Policy Form ICC19 OLA FIA), and any variations is a single premium deferred annuity, and may not be available in all states. Annuities issued by Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202. www.oceanviewstg.wpengine.com. A.M. Best Rating as of November 1, 2023, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. This material is a general description intended for general public, educational use. Refer to the product disclosure and related documents for more information or"
+    },
+    {
+     "type": "p",
+     "t": "HARBOURVIEW ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF OR ANY OTHER FEDERAL GOVERNMENTAL AGENCY. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM PAYING ABILITY OF THE ISSUING INSURANCE COMPANY."
+    }
+   ]
+  }
+ ],
+ "images": [
+  "/assets/local/webinar-karen-hao/01-KarenHao_LiveWebinar_Oceanview_KarenHao_Webinar_Email-Web-hero.png",
+  "/assets/local/webinar-karen-hao/02-Book_Cover_3-200x300.jpg",
+  "/assets/local/webinar-karen-hao/03-headshot-shoko-19-240x300.jpg"
+ ],
+ "blocksIn": 20
+}

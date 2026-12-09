@@ -1,0 +1,51 @@
+{
+ "slug": "products/fixed-interest-strategy-fia-oceanview",
+ "id": "products-fixed-interest-strategy-fia-oceanview",
+ "title": "FIA Fixed Interest Strategy",
+ "hero": {
+  "title": "Fixed Interest Strategy",
+  "lead": "The Fixed Interest Strategy from Oceanview Life is created for individuals seeking to enhance their return potential while also protecting against market volatility.",
+  "image": "/assets/local/products-fixed-interest-strategy-fia-oceanview/hero-Fixed-Interest-Strategy-Hero.jpg"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "link",
+     "t": "Contact Us",
+     "href": "/contact/"
+    }
+   ]
+  },
+  {
+   "heading": "Build a solid foundation in your retirement savings.",
+   "eyebrow": "FIXED INTEREST STRATEGY",
+   "items": [
+    {
+     "type": "p",
+     "t": "With the Fixed Interest Strategy from Oceanview Life and Annuity, you are building a solid foundation in your retirement savings. This strategy offers lower market volatility and stable returns."
+    },
+    {
+     "type": "link",
+     "t": "Download Spec Sheet",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H17/wuFLbTaYR8E4UBwFfBRHwgk9fxrDmAS.r9T7ln9E_1w"
+    }
+   ]
+  },
+  {
+   "heading": "Interested in learning more? Download our PDF.",
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000005NleT/ISTBE3iEZCusPX0Kw2yhO0orYuaQ2vRFL4H_kKn1EYc"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "blocksIn": 10
+}

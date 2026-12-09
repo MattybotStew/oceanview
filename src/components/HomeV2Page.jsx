@@ -9,8 +9,8 @@ import { PillMint, PillGhost, TextLink } from './Buttons.jsx'
 
 // ── Trust / proof bar (draft §2) ──────────────────────────────────────────────
 const TRUST_STATS = [
-  { value: 'A (Excellent)', label: 'Rated by A.M. Best*' },
-  { value: '$XX.X Billion', label: 'Total Assets*' },
+  { value: 'A (Excellent)', label: 'Rated by AM Best*' },
+  { value: '$14.0 Billion', label: 'Total Assets as of 12/31/2025' },
   { value: 'Focused on Annuities', label: 'Fixed & Fixed Indexed Solutions' },
   { value: 'Broad Distribution', label: 'Through Agents, Advisors, Banks & Broker-Dealers' },
 ]
@@ -21,14 +21,14 @@ const PRODUCTS = [
     title: 'Fixed Annuities',
     subhead: 'Predictable interest for a defined period.',
     body: 'A fixed annuity can provide a declared interest rate and predictable accumulation without direct exposure to stock-market fluctuations.',
-    cta: 'Explore Fixed Annuities',
+    cta: 'View Fixed Annuities',
     hash: 'products',
   },
   {
     title: 'Fixed Indexed Annuities',
     subhead: 'Protection with index-linked interest potential.',
     body: 'A fixed indexed annuity protects principal from direct market loss while offering interest-crediting potential based in part on the performance of a market index, subject to contract terms. You are not invested directly in the index.',
-    cta: 'Explore Fixed Indexed Annuities',
+    cta: 'View Fixed Indexed Annuities',
     hash: 'fia-overview',
   },
 ]
@@ -45,7 +45,7 @@ const PILLARS = [
   },
   {
     title: 'Financial Strength',
-    body: 'An annuity is a long-term commitment. Oceanview\u2019s financial strength provides an important foundation for the guarantees and obligations behind our products.',
+    body: 'An annuity is a long-term commitment. Oceanview\'s financial strength provides an important foundation for the guarantees and obligations behind our products.',
   },
   {
     title: 'A Long-Term View',
@@ -96,7 +96,8 @@ const signupInput = {
 }
 
 function HomeV2EmailSignup() {
-  const [name, setName] = useState('')
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [consent, setConsent] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -111,20 +112,31 @@ function HomeV2EmailSignup() {
 
   return (
     <form
-      onSubmit={(e) => { e.preventDefault(); if (name && email && consent) setSubmitted(true) }}
+      onSubmit={(e) => { e.preventDefault(); if (firstName && lastName && email && consent) setSubmitted(true) }}
       style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
       aria-label="Newsletter signup"
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }} className="home-v2-signup-form">
-        <label htmlFor="home-v2-name" className="sr-only">Name</label>
+        <label htmlFor="home-v2-first" className="sr-only">First Name</label>
         <input
-          id="home-v2-name"
+          id="home-v2-first"
           type="text"
           required
-          autoComplete="name"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="Name"
+          autoComplete="given-name"
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          placeholder="First Name"
+          style={signupInput}
+        />
+        <label htmlFor="home-v2-last" className="sr-only">Last Name</label>
+        <input
+          id="home-v2-last"
+          type="text"
+          required
+          autoComplete="family-name"
+          value={lastName}
+          onChange={(e) => setLastName(e.target.value)}
+          placeholder="Last Name"
           style={signupInput}
         />
         <label htmlFor="home-v2-email" className="sr-only">Email</label>
@@ -148,8 +160,8 @@ function HomeV2EmailSignup() {
           onChange={(e) => setConsent(e.target.checked)}
           style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0, accentColor: '#2494C1' }}
         />
-        <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: 'var(--ov-grey-600)', lineHeight: 1.55 }}>
-          I agree to receive communications from Oceanview Life and Annuity. I understand I can unsubscribe at any time. We respect your privacy. Your information will never be shared.
+        <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, color: '#4A5568', letterSpacing: '0.08em', lineHeight: 1.55, textTransform: 'uppercase' }}>
+          By submitting this form, you agree to receive communications from Oceanview Life and Annuity Company. You may unsubscribe at any time.
         </span>
       </label>
     </form>
@@ -176,7 +188,7 @@ export default function HomeV2Page({ goto }) {
           body: 'Oceanview offers fixed and fixed indexed annuities built around straightforward features, competitive value and a disciplined approach to long-term retirement solutions.',
           ctaPrimary: 'Explore Annuity Options',
           ctaSecondary: 'View Rates',
-          image: 'assets/home-v2-hero.jpg',
+          image: 'assets/home-v2-hero-sailboat.webp',
         }}
         onPrimary={() => go('products')}
         onSecondary={() => go('client-resources?tab=rates')}
@@ -187,6 +199,7 @@ export default function HomeV2Page({ goto }) {
         variant="light"
         stats={TRUST_STATS}
         footnoteId="home-rating-disclosure"
+        footnoteBottomPad={0}
         footnote="*A.M. Best Rating as of February, 11, 2026, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. The outlook assigned to these Credit Ratings is stable."
       />
 
@@ -224,17 +237,17 @@ export default function HomeV2Page({ goto }) {
       {/* §4 Products / rates */}
       <section style={{ background: 'var(--ov-navy-1000)' }} className="ov-section">
         <div className="ov-container">
-          <Eyebrow light style={{ marginBottom: 12 }}>Annuity Options</Eyebrow>
+          <Eyebrow compact light style={{ marginBottom: 12 }}>Annuity Options</Eyebrow>
           <div className="home-v2-intro">
             <h2 className="home-v2-h2 home-v2-h2--dark">
               Different goals call for{' '}
-              <em className="home-v2-accent--dark">different approaches.</em>
+              <em className="home-v2-accent--dark">different<br />approaches.</em>
             </h2>
             <p className="home-v2-lead home-v2-lead--dark">
               Oceanview offers fixed and fixed indexed annuities designed to provide different approaches to predictability, protection and interest-crediting potential.
             </p>
           </div>
-          <div className="home-v2-product-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+          <div className="home-v2-product-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginTop: 49 }}>
             {PRODUCTS.map(({ title, subhead, body, cta, hash }) => (
               <div key={title} className="home-v2-card home-v2-card--dark">
                 <h3 className="home-v2-card-title home-v2-card-title--dark">{title}</h3>
@@ -248,9 +261,9 @@ export default function HomeV2Page({ goto }) {
       </section>
 
       {/* §5 Why Oceanview — editorial pillar grid */}
-      <section style={{ background: '#fff' }} className="ov-section">
+      <section style={{ background: '#fff', paddingBottom: 48 }} className="ov-section">
         <div className="ov-container">
-          <Eyebrow style={{ marginBottom: 12 }}>Why Oceanview</Eyebrow>
+          <Eyebrow compact style={{ marginBottom: 12 }}>Why Oceanview</Eyebrow>
           <div className="home-v2-intro">
             <h2 className="home-v2-h2">
               A <em className="home-v2-accent--light">focused</em> approach to retirement.
@@ -259,7 +272,7 @@ export default function HomeV2Page({ goto }) {
               We focus on fixed and fixed indexed annuities&mdash;solutions designed to support long-term retirement goals with greater clarity and confidence. That focus shapes how we approach our products, our financial commitments and the people who rely on them.
             </p>
           </div>
-          <div className="lpl-pillars-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20, marginBottom: 28 }}>
+          <div className="lpl-pillars-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20, marginTop: 58, marginBottom: 84 }}>
             {PILLARS.map(({ title, body }) => (
               <div key={title} className="home-v2-pillar">
                 <h3 className="home-v2-card-title home-v2-card-title--pillar">{title}</h3>
@@ -267,14 +280,14 @@ export default function HomeV2Page({ goto }) {
               </div>
             ))}
           </div>
-          <TextLink onClick={() => go('about')}>Discover the Oceanview Difference</TextLink>
+          <TextLink chevron onClick={() => go('about')}>Discover the Oceanview Difference</TextLink>
         </div>
       </section>
 
       {/* §6 Retirement resources */}
       <section style={{ background: 'var(--ov-navy-1000)' }} className="ov-section">
         <div className="ov-container">
-          <Eyebrow light style={{ marginBottom: 12 }}>Retirement Resources</Eyebrow>
+          <Eyebrow compact light style={{ marginBottom: 12 }}>Retirement Resources</Eyebrow>
           <div className="home-v2-intro">
             <h2 className="home-v2-h2 home-v2-h2--dark">
               Make a <em className="home-v2-accent--dark">more informed</em> annuity decision.
@@ -283,12 +296,12 @@ export default function HomeV2Page({ goto }) {
               Explore straightforward resources designed to help you understand annuity options, potential benefits, tradeoffs and questions worth asking.
             </p>
           </div>
-          <div className="home-v2-resource-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, marginBottom: 28 }}>
+          <div className="home-v2-resource-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, marginTop: 72, marginBottom: 36 }}>
             {RESOURCES.map(({ title, body, cta, hash }) => (
               <div key={title} className="home-v2-card home-v2-card--white">
                 <h3 className="home-v2-card-title home-v2-card-title--resource">{title}</h3>
                 <p className="home-v2-card-body home-v2-card-body--sm">{body}</p>
-                <TextLink onClick={() => go(hash)}>{cta}</TextLink>
+                <TextLink chevron onClick={() => go(hash)}>{cta}</TextLink>
               </div>
             ))}
           </div>
@@ -305,26 +318,27 @@ export default function HomeV2Page({ goto }) {
             titleAccent="current."
             body="Explore current Oceanview fixed and fixed indexed annuity rates."
             cta="View Current Rates"
+            headingStyle={{ fontWeight: 400, fontSize: 43.2, letterSpacing: '-0.025em' }}
+            accentStyle={{ fontStyle: 'normal' }}
             onClick={() => go('client-resources?tab=rates')}
           />
         </div>
       </section>
 
       {/* §8 Newsletter signup */}
-      <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
+      <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section ov-section--tight">
         <div className="ov-container">
           <div
             style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.1fr)', gap: 48, alignItems: 'center' }}
             className="nsg-split home-v2-signup"
           >
             <div>
-              <Eyebrow style={{ marginBottom: 12 }}>Stay Informed</Eyebrow>
               <div className="home-v2-intro">
                 <h2 className="home-v2-display home-v2-display--signup">
                   Retirement insights,{' '}
-                  <em className="home-v2-accent--light">made clearer.</em>
+                  <em className="home-v2-accent--light" style={{ color: 'var(--ov-teal-300)' }}>made clearer.</em>
                 </h2>
-                <p className="home-v2-lead home-v2-lead--flush">
+                <p className="home-v2-lead home-v2-lead--flush" style={{ maxWidth: 552, textAlign: 'center', fontSize: 17, lineHeight: 1.75 }}>
                   Get educational resources and perspectives from Oceanview to help you better understand annuities and retirement planning.
                 </p>
               </div>

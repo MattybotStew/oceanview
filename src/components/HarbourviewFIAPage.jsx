@@ -1,28 +1,21 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  heroLocalLayout: true,
+  ctaHeadingStyle: { fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
+  hideSidebarCta: true,
   category: "Fixed Indexed Annuity",
   categoryShort: "Harbourview FIA",
   name: "Harbourview Fixed Indexed Annuity",
   heroTitle: "Protection with broader interest-crediting strategy choice.",
   heroSubtitle: "Harbourview Fixed Indexed Annuity is designed for clients who want to protect a portion of retirement savings from losses caused by negative index performance while maintaining the opportunity to earn interest through a range of index-linked and fixed-interest strategies. With multiple contract terms, indexes and crediting approaches, Harbourview provides greater choice in how an indexed allocation can be structured.",
   tagline: "Protection with broader interest-crediting strategy choice.",
-  image: "assets/harbourview-fia-hero.jpg",
+  image: "assets/local/harbourview-fia/hero-couple-harbourview-doc.webp",
   imgFocus: "38% 40%",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
   heroCtaSecondary: "Download Product Brochure",
   heroSecondaryHash: "brochures",
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current Harbourview FIA Rates",
-    sub: "See today’s interest-crediting opportunities. The cap is the maximum indexed interest that may be credited for the applicable strategy and crediting period. It is not a guaranteed rate of return. Indexed interest depends on index performance and contract terms.",
-    terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
-    rate: "X.XX%",
-    detail: "Current S&P 500® Annual Point-to-Point Cap Rate",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -87,6 +80,7 @@ const PRODUCT = {
     sub: "Harbourview may be worth discussing if you find yourself saying: “I want protection from market downturns, but I still want some opportunity to earn interest based on market-index performance.” Harbourview is designed as a long-term retirement solution. The fit depends on your goals, time horizon, liquidity needs and broader financial situation.",
     worthExploring: {
       heading: "You may value",
+      headingStyle: { fontSize: 10, lineHeight: "16px", letterSpacing: "1.2px", textTransform: "uppercase", color: "#2494C1" },
       bullets: [
         "Protection from losses caused by negative index performance",
         "Index-linked interest potential",
@@ -161,11 +155,41 @@ const PRODUCT = {
         ],
       },
       {
+        label: "MSCI World Index",
+        strategies: [
+          { name: "Annual Point-to-Point With Cap", term: "1-Year Term" },
+          { name: "Annual Point-to-Point With Participation Rate", term: "1-Year Term" },
+          { name: "Two-Year Point-to-Point With Participation Rate", term: "2-Year Term" },
+          { name: "Monthly Average With Cap", term: "1-Year Term" },
+          { name: "Risk-Control Index Strategies", term: "Risk-Controlled" },
+        ],
+      },
+      {
         label: "Fixed Interest",
         strategies: [
           { name: "Fixed Interest Strategy", term: "Annual" },
         ],
       },
+      {
+        label: "Equal Weight",
+        strategies: [
+          { name: "Equal Weight Allocation", term: "Equal Weight" },
+        ],
+      },
+    ],
+  },
+
+  allocationOptions: {
+    eyebrow: "Allocation options",
+    heading: "Allocation Options Available",
+    sub: "Premium can be allocated across the following crediting strategies.",
+    items: [
+      { title: "S&P 500®", detail: "Crediting strategies linked to the S&P 500® Index", hash: "sp500-strategy" },
+      { title: "Nasdaq-100®", detail: "Crediting strategies linked to the Nasdaq-100® Index", hash: "nasdaq-strategy" },
+      { title: "Russell 2000®", detail: "Crediting strategies linked to the Russell 2000® Index", hash: "russell-strategy" },
+      { title: "MSCI World Index", detail: "Crediting strategies linked to the MSCI World Index", hash: "msci-world" },
+      { title: "Fixed Interest", detail: "A fixed rate declared by Oceanview, not tied to index performance", hash: "harbourview-fia" },
+      { title: "Equal Weight Allocation", detail: "Automatically allocates evenly across four index-linked strategies", hash: "sp500-strategy" },
     ],
   },
 
@@ -212,6 +236,7 @@ const PRODUCT = {
     ],
     footnote: "Surrender-charge percentages may vary by state.",
     mva: {
+      headingClass: "pdt-mva-heading-hfia",
       heading: "What is an MVA?",
       body: "A Market Value Adjustment may apply to withdrawals that are subject to surrender charges. The MVA can increase or decrease the surrender value of an applicable withdrawal depending on changes in market interest rates and the formula described in the contract.",
       note: "The MVA does not apply in California.",
@@ -253,12 +278,40 @@ const PRODUCT = {
       { title: "Joint and Last Survivor with 10-Year Period Certain", body: "Payments based on two lives, with a 10-year period certain." },
     ],
     disclaimer: "This material is intended for general educational purposes and does not provide individualized investment, tax or legal advice or recommend the purchase or replacement of any financial product. Harbourview Fixed Indexed Annuity is a single-premium deferred fixed indexed annuity designed for long-term retirement purposes. Product features, crediting strategies, rates, caps, participation rates, guarantees, surrender provisions, form numbers and availability may vary by state. Funds allocated to an index-linked strategy do not directly participate in or invest in the stock market or any index. Index performance does not include dividends that may be paid on securities comprising an index. Indexed interest depends on the performance of the selected index, applicable crediting strategy and contract terms and may be zero. Caps, participation rates and other crediting terms may limit the amount of indexed interest credited. Positive index performance does not guarantee that interest will be credited. Protection from negative index performance applies to the applicable indexed-interest calculation and should not be interpreted to mean that every withdrawal or surrender will return the full contract value. Withdrawals, surrender charges, a Market Value Adjustment and other contract provisions can affect the amount received. Certain caps, participation rates and other crediting terms may change according to the contract and are subject to applicable contractual minimums and maximums. Guarantees are subject to the claims-paying ability of Oceanview Life and Annuity Company. Withdrawals in excess of applicable free-withdrawal amounts may be subject to surrender charges and a Market Value Adjustment. An MVA may increase or decrease the amount received depending on market interest-rate changes and the contract formula. MVA provisions do not apply in California. The Terminal Illness and Nursing Home Confinement Waivers are subject to the eligibility requirements, definitions, timing provisions, documentation requirements and claim approval stated in the contract. Withdrawals reduce contract value and may affect future interest and other benefits. Taxable distributions may be subject to ordinary income tax. Certain taxable distributions before age 59½ may also be subject to an additional federal tax unless an exception applies. Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently. Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding individual circumstances. Annuities are products of the insurance industry. They are not guaranteed by a bank or credit union, are not insured by the FDIC, NCUA/NCUSIF or any other federal government agency, are not deposits and may lose value. Harbourview Fixed Indexed Annuity contracts, including generic policy form ICC19 OLA FIA and state variations, are issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.",
+    disclaimerStyle: { fontSize: 12, lineHeight: "19.2px" },
   },
 
-  sectionOrder: ["creditingStrategies", "rateGuarantee", "simpleExample"],
+  sectionOrder: ["creditingStrategies", "allocationOptions", "rateGuarantee", "simpleExample"],
+
+  currentRates: {
+    eyebrow: "Current rates",
+    heading: "Current Harbourview FIA Rates",
+    sub: "See today’s interest-crediting opportunities. The cap is the maximum indexed interest that may be credited for the applicable strategy and crediting period. It is not a guaranteed rate of return. Indexed interest depends on index performance and contract terms.",
+    terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
+    ratesByTerm: { "3-Year": "7.00%", "5-Year": "8.40%", "7-Year": "8.50%", "10-Year": "8.50%" },
+    detail: "S&P 500 Annual Point-to-Point with Cap Rate, Year 1.",
+    effectiveDate: "Effective 2026-11-20. Eligible states: not confirmed.",
+  },
+
+  importantInfo: [
+    "Guarantees are based on the claims-paying ability of the issuing insurance company. The Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], or variations of such are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California). May not be available in all states. Not available in the state of New York or North Carolina. Product features, limitations and availability may vary.",
+    "OCEANVIEW ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF OR ANY OTHER FEDERAL GOVERNMENTAL AGENCY. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM PAYING ABILITY OF THE ISSUING INSURANCE COMPANY.",
+    "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, doing business as Oceanview Life and Annuity Insurance Company www.oceanviewlife.com.",
+    "Annuities are generally designed as long-term retirement solutions and have certain limitations. They are generally not intended to replace emergency funds, serve as income for day-to-day expenses, or support short-term savings goals. Please refer to the contract for complete details, including features, limitations, and charges.",
+    "A.M. Best Rating as of February, 11, 2026, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. The outlook assigned to these Credit Ratings is stable.",
+    "This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is not providing investment advice for any individual or in any individual situation, and therefore nothing in this correspondence should be read as such.",
+    "Neither Oceanview Life and Annuity Company nor any of its representatives may provide tax or legal advice. Clients should consult their own qualified tax or legal advisors.",
+    "Withdrawals in excess of any Free Partial Withdrawal amounts are subject to a Surrender Charge and Market Value Adjustment (MVA). The MVA may have the effect of increasing or decreasing the Surrender Value of the withdrawal depending on the market interest rate changes. The IRS may impose a penalty for withdrawals prior to age 59 ½. Withdrawals may also be subject to ordinary income tax.",
+    "Contracts purchased in an IRA or other tax-qualified plan provide no additional tax-deferral benefit, since they are already afforded tax-deferred status. All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualified retirement plan. For non-qualified annuities, tax deferral is not available to corporations and certain other entities.",
+    "Issue age for all deferred annuities is the age of the last birthday of the Owner. If joint owners, age of oldest determines commission payout.",
+    "Rates, renewal caps, and declared interest rates, will always follow contract provisions relative to minimums and maximums stated. Oceanview determines, at its discretion, the rates, renewal caps and, declared interest rates above the contractual minimums that are guaranteed.",
+    "Interest credited to a FIA is not the same as direct investment performance in any index or the stock market. Interest credits are determined in accordance with the contract provisions and may be limited by caps, participation rates, spreads, or other limitations. Past index performance does not predict future results.",
+    "While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist.",
+  ],
 
   navLabels: {
     creditingStrategies: "Crediting approaches",
+    allocationOptions: "Allocation Options Available",
     rateGuarantee: "Choosing a strategy",
     simpleExample: "Understand the cap",
   },
@@ -270,6 +323,9 @@ const PRODUCT = {
       eyebrow: "Annuities, Explained",
       heading: "Want to Understand FIAs First?",
       sub: "Learn how FIAs use market indexes as part of an interest-crediting calculation, how caps and participation rates work, what protection means and what to understand before choosing a strategy.",
+      subStyle: { fontSize: 14, lineHeight: "23.8px" },
+      linkTitleLineHeight: '29px',
+      linkDetailLineHeight: '29px',
       links: [
         { label: "How Fixed Indexed Annuities Work", detail: "Learn How Fixed Indexed Annuities Work", hash: "fia-overview" },
       ],
@@ -300,6 +356,8 @@ const PRODUCT = {
       eyebrow: "For Financial Professionals",
       heading: "Harbourview FIA Resources",
       sub: "Access materials to support product evaluation and the client conversation.",
+      linkTitleLineHeight: '29px',
+      linkDetailLineHeight: '29px',
       links: [
         { label: "Current Rate Sheet", detail: "Current caps, participation rates, and fixed rates", hash: "client-resources?tab=rates" },
         { label: "Product Spec Sheet", detail: "Contract specifications and state availability", hash: "brochures" },

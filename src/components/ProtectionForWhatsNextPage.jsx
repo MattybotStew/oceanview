@@ -12,11 +12,11 @@ import {
 } from 'lucide-react'
 
 const S = {
-  h1:        { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(28px, 5.5vw, 63px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
+  h1:        { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 4vw, 57.6px)', color: '#F2FCFF', lineHeight: 1.1, letterSpacing: '-0.025em', margin: 0 },
   h2:        { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   h2Light:   { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  accent:    { fontStyle: 'italic', color: '#70BABF' },
-  accentBlue:{ fontStyle: 'italic', color: '#2494C1' },
+  accent:    { fontStyle: 'normal', color: '#70BABF' },
+  accentBlue:{ fontStyle: 'normal', color: '#2494C1' },
   body:      { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
   bodyDark:  { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
   whiteCard: { background: '#fff', border: '1px solid rgba(13,31,78,.07)', borderRadius: 14, padding: '28px 28px 26px', display: 'flex', flexDirection: 'column', gap: 14, boxShadow: '0 2px 8px rgba(13,31,78,.04)', height: '100%', boxSizing: 'border-box' },
@@ -32,12 +32,12 @@ const DOWNLOADS = {
   toolkit: assetUrl('assets/downloads/retirement-protection-toolkit.pdf'),
 }
 
-// Free Unsplash photography: Fa1znL9snyY, DQdilc0v6u8, bCdAVooTNm0, and XIdcEnBVHfI.
+// Local WP campaign photography imported from oceanview.local/protection-for-whats-next/.
 const CAMPAIGN_IMAGES = {
-  hero:       assetUrl('assets/pwn-hero-beach.jpg'),
-  planning:   assetUrl('assets/pwn-retirement-planning.jpg'),
-  advisor:    assetUrl('assets/pwn-advisor-conversation.jpg'),
-  transition: assetUrl('assets/pwn-client-conversation.jpg'),
+  hero:       assetUrl('assets/local/pwn/AdobeStock_245746498-scaled.jpeg'),
+  planning:   assetUrl('assets/local/pwn/oceanview-life-annuities_couple-sitting-by-the-beach_fixed-indexed-annuities-1-768x512.webp'),
+  advisor:    assetUrl('assets/local/pwn/oceanview-life-annuity_couple-biking-by-the-sea_multi-year-guaranteed-annuity-1.webp'),
+  transition: assetUrl('assets/local/pwn/oceaview_life_annuities_couple-in-front-of-rv_retirement-solutions-1.webp'),
 }
 
 const handleDownload = (key) => {
@@ -93,7 +93,7 @@ export default function ProtectionForWhatsNextPage() {
   return (
     <main>
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <div className="ov-hero-wrapper" style={{ marginBottom: 40 }}>
+      <div className="ov-hero-wrapper campaign-hero-match" style={{ marginBottom: 40 }}>
         <section style={{ paddingTop: 20, paddingBottom: 0 }}>
           <div className="ov-hero-card pwn-hero" style={{ background: 'var(--ov-navy-1000)' }}>
             <div
@@ -123,14 +123,14 @@ export default function ProtectionForWhatsNextPage() {
               <Eyebrow light>Protection for What&rsquo;s Next</Eyebrow>
               <h1 className="ov-hero-title" style={S.h1}>
                 Better retirement conversations begin with{' '}
-                <em style={S.accent}>better questions.</em>
+                <em style={{ ...S.accent, fontStyle: 'normal' }}>better questions.</em>
               </h1>
               <div className="pwn-hero-body" style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: '58ch' }}>
                 <p style={{ ...S.bodyDark, fontSize: 'clamp(14px,1.4vw,17px)' }}>
                   Retirement planning often focuses on how savings can grow. Protection matters, too.
                 </p>
                 <p style={{ ...S.bodyDark, fontSize: 'clamp(14px,1.4vw,17px)' }}>
-                  This September, use Oceanview&rsquo;s Retirement Protection Conversation Guide and
+                  Use Oceanview&rsquo;s Retirement Protection Conversation Guide and
                   Retirement Protection Checkup to help clients consider what they understand clearly,
                   what they can rely on and what may deserve a closer look.
                 </p>
@@ -183,7 +183,7 @@ export default function ProtectionForWhatsNextPage() {
               </div>
               <p style={S.body}>
                 The goal is not to score the client or rush to a product. It is to uncover priorities,
-                clarify tradeoffs and earn permission for a deeper planning discussion.
+                clarify tradeoffs and obtain the client&rsquo;s agreement to explore their retirement needs further.
               </p>
               <div style={{ marginTop: 'auto', paddingTop: 8 }}>
                 <PillGhost onClick={() => handleDownload('guide')}>Download the Guide</PillGhost>
@@ -443,7 +443,7 @@ export default function ProtectionForWhatsNextPage() {
             <h2 style={{ ...S.h2Light, marginBottom: 12 }}>
               Keep the momentum <em style={S.accent}>going.</em>
             </h2>
-            <p style={S.bodyDark}>Go deeper with a short article &mdash; one for professionals, one to share with clients.</p>
+            <p style={S.bodyDark}>Go deeper with a short article &mdash; then continue the conversation one-to-one with clients.</p>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, alignItems: 'stretch' }} className="pwn-articles-grid">
@@ -460,7 +460,7 @@ export default function ProtectionForWhatsNextPage() {
               </div>
               <p style={S.bodyDark}>
                 Learn how to use the Conversation Guide and Checkup to uncover priorities, clarify
-                tradeoffs and move toward a more meaningful retirement-planning discussion.
+                tradeoffs and earn permission for a deeper retirement planning discussion.
               </p>
               <div style={{ marginTop: 'auto', paddingTop: 8 }}>
                 <PillWhite onClick={() => { window.location.hash = 'blog-retirement-protection-agent' }}>
@@ -481,8 +481,8 @@ export default function ProtectionForWhatsNextPage() {
                 </h3>
               </div>
               <p style={S.body}>
-                Help clients consider predictable income, market uncertainty, changing interest rates,
-                longevity and the role of different portions of their savings.
+                Help clients see where predictable income, market uncertainty, interest rates,
+                longevity and the role of different portions of their savings deserve a closer look.
               </p>
               <div style={{ marginTop: 'auto', paddingTop: 8 }}>
                 <PillGhost onClick={() => { window.location.hash = 'blog-retirement-protection-client' }}>
@@ -498,10 +498,10 @@ export default function ProtectionForWhatsNextPage() {
       <section style={{ background: '#fff' }} className="ov-section">
         <div className="ov-container">
           <CTABanner
-            eyebrow="Protection for What's Next"
+            eyebrow="Start the Conversation"
             title="Start with one client."
             titleAccent="Start with one question."
-            body="Download the Conversation Guide, share the Checkup and use the question most relevant to your next client conversation. Guide for you. Checkup for your clients."
+            body="Download the Conversation Guide and the Checkup, then use the question most relevant to your next client conversation."
             cta="Download the Toolkit"
             onClick={() => handleDownload('toolkit')}
           />
@@ -516,26 +516,38 @@ export default function ProtectionForWhatsNextPage() {
               Important disclosures
             </p>
             <p style={{ margin: 0 }}>
-              For financial professional use only. This page and the Retirement Protection Conversation
-              Guide are intended as general educational and conversation-planning resources and do not
-              replace a complete fact-finding, suitability or best-interest review.
+              For financial professional use only. This page, the Retirement Protection Conversation
+              Guide and the Retirement Protection Checkup are intended for general educational and
+              conversation-planning purposes and do not replace a complete fact-finding, suitability
+              or best-interest review.
             </p>
             <p style={{ margin: 0 }}>
-              The Retirement Protection Checkup is intended for general educational purposes only and
-              does not constitute a recommendation to purchase or replace any financial product.
+              The Retirement Protection Checkup is intended for general educational purposes only. It
+              is not a recommendation to buy, surrender or replace any financial product, and it does
+              not evaluate whether any product is suitable for a particular client.
             </p>
             <p style={{ margin: 0 }}>
-              Annuities are long-term insurance contracts and may not be appropriate for all clients.
-              Product features, availability, surrender charges, possible market value adjustments,
-              crediting terms, rider charges, income options and other limitations vary by contract.
-              Guarantees are subject to the claims-paying ability of the issuing insurance company.
-              Annuities are not bank deposits, not guaranteed by any bank and not insured by the FDIC,
-              NCUA/NCUSIF or any other federal government agency. Annuities may only be offered by a
-              licensed insurance agent.
+              This material is intended for general educational and informational purposes only and
+              should not be considered investment, tax or legal advice. Oceanview Life and Annuity
+              Company and its representatives do not provide tax or legal advice. Please consult your
+              financial, tax or legal professional regarding your individual situation.
             </p>
             <p style={{ margin: 0 }}>
-              Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202.
-              In California, doing business as Oceanview Life and Annuity Insurance Company.
+              Annuities are long-term insurance products designed for retirement purposes and have
+              certain limitations. Product features, availability, surrender charges, market value
+              adjustments, crediting terms, rider availability and income options vary by contract and
+              by state. Guarantees are subject to the claims-paying ability of the issuing insurance
+              company. Annuities are products of the insurance industry and are not guaranteed by any
+              bank or credit union, not insured by the FDIC, NCUA/NCUSIF or any other federal
+              government agency, not a deposit and may lose value. May only be offered by a licensed
+              insurance agent.
+            </p>
+            <p style={{ margin: 0 }}>
+              Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050,
+              Denver, CO 80202. In California, doing business as Oceanview Life and Annuity Insurance
+              Company. As each client and prospective client&rsquo;s financial needs differ, care
+              should be taken in making any recommendation to purchase an annuity. Therefore, nothing
+              in this document should be read as investment advice.
             </p>
           </div>
         </div>

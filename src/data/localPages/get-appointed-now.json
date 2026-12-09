@@ -1,0 +1,28 @@
+{
+ "slug": "get-appointed-now",
+ "id": "get-appointed-now",
+ "title": "Get Appointed Now",
+ "hero": {
+  "title": "Get Appointed Now",
+  "lead": null,
+  "image": "/assets/local/get-appointed-now/hero-Hero-FAQs.jpg"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "sub",
+     "t": "Thank you for your interest in becoming appointed with Oceanview Life and Annuity. We look forward to welcoming you aboard."
+    },
+    {
+     "type": "p",
+     "t": "Please complete the following contact information to help us connect with you."
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "blocksIn": 3
+}

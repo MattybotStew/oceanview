@@ -1,0 +1,24 @@
+{
+ "slug": "topsider-fia-illustration-page",
+ "id": "topsider-fia-illustration-page",
+ "title": "Topsider FIA Illustration Page",
+ "hero": {
+  "title": "Topsider FIA Illustration Page",
+  "lead": null,
+  "image": "/assets/local/topsider-fia-illustration-page/hero-Enhance-Your-Growth-Potential-Sailboat-e1717695748128.jpg"
+ },
+ "sections": [
+  {
+   "heading": "Need a Custom Illustration?",
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "p",
+     "t": "Please complete the form below and one of our committed sales representatives will provide you with your customized illustration and additional product information."
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "blocksIn": 2
+}

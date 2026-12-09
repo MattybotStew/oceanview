@@ -4,9 +4,9 @@ import CTABanner from './CTABanner.jsx'
 import { Eyebrow } from './common.jsx'
 
 const S = {
-  h2:              { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  h2Light:         { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  accent:          { fontStyle: 'italic', color: '#70BABF' },
+  h2:              { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h2Light:         { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  accent:          { fontStyle: 'normal', color: '#70BABF' },
   body:            { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
   bodyDark:        { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
   iconTile:        { width: 44, height: 44, borderRadius: 10, background: 'rgba(36,148,193,.12)', border: '1px solid rgba(36,148,193,.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
@@ -89,7 +89,7 @@ export default function RetirementRiskPage() {
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>Insights</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
             Retirement Risk Series
           </h1>
           <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '54ch' }}>
@@ -119,7 +119,7 @@ export default function RetirementRiskPage() {
                   </div>
                   <div>
                     <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#70BABF', marginBottom: 4 }}>{r.eyebrow}</div>
-                    <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 22, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.2, margin: 0 }}>{r.title}</h3>
+                    <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.2, margin: 0 }}>{r.title}</h3>
                   </div>
                 </div>
                 <p style={{ ...S.bodyDark, fontSize: 14, flex: 1 }}>{r.body}</p>
@@ -139,7 +139,7 @@ export default function RetirementRiskPage() {
               <div>
                 <Eyebrow>The Oceanview Solution</Eyebrow>
                 <h2 style={{ ...S.h2, marginBottom: 14 }}>
-                  One product. <em style={{ fontStyle: 'italic', color: '#2494C1' }}>Four protections.</em>
+                  One product. <em style={{ fontStyle: 'normal', color: '#2494C1' }}>Four protections.</em>
                 </h2>
               </div>
               <p style={S.body}>
@@ -158,7 +158,7 @@ export default function RetirementRiskPage() {
               </div>
             </div>
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <img src="assets/older-couple-1.png" alt="Couple reviewing retirement plan" loading="lazy" style={{ width: '100%', borderRadius: 20, display: 'block' }} />
+              <div style={{ aspectRatio: '4 / 3', borderRadius: 20, overflow: 'hidden' }}><img src="assets/local/retirement-risk/three-women-laughing.webp" alt="Three retirees enjoying a conversation outdoors in a city setting, representing retirement security, financial confidence, and income-planning strategies including fixed annuities, fixed indexed annuities, and multi-year guaranteed annuities." loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /></div>
             </div>
           </div>
         </div>
@@ -169,10 +169,11 @@ export default function RetirementRiskPage() {
         <div className="ov-container">
           <CTABanner
             eyebrow="Put It Into Practice"
-            title="Address every retirement risk"
+            title="Help manage retirement risks"
             titleAccent="with one solution."
             body="The Harbourview FIA provides principal protection, index-linked growth, and guaranteed income options — all in a single contract backed by an A (Excellent) A.M. Best rating."
             cta="Explore Products"
+            headingStyle={{ fontSize: 'clamp(28px, 3vw, 43.2px)', lineHeight: 1.1 }}
             onClick={() => { window.location.hash = 'products'; }}
           />
         </div>

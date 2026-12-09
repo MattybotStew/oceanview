@@ -24,6 +24,7 @@ These are **real pages** with hash routes, but they are **not** in header/footer
 | `#products-filter-test` | `ProductsPage` (`navVariant="parent-filter"`) | Full products page test with option 5 nav (parent filter + product tabs) |
 | `#cetera-landing` | `CeteraLandingPage.jsx` | Partner landing |
 | `#lpl-landing` | `LPLLandingPage.jsx` | Partner landing |
+| `#professional-blog` | `BlogPage` (`heading="Financial Professional Blog"`) | Professional audience blog — approved `#blog` design, own title/description |
 | `#national-senior-games` | `NationalSeniorGamesPage.jsx` | Sponsorship landing |
 | `#protection-for-whats-next` | `ProtectionForWhatsNextPage.jsx` | September 2026 advisor campaign (Guide + Checkup) |
 | `#alzheimers-awareness` | `AlzheimersAwarenessPage.jsx` | Consumer "Planning Ahead for Alzheimer's and Dementia" guide landing (download PDF + email capture; content from docx web copy) |
@@ -86,8 +87,8 @@ it wins on source order. **No PHP, no mu-plugin, no new stylesheet, no DB change
 | Audience pills | outline, **21.92px** label in the 44px control |
 | Section intros | **630px** measure, deck **18px**, 40px dead gap gone |
 | Section eyebrow | **11px** @ `0.1em` / 17.6px line — **hero** eyebrow stays **10px** @ 1.4px |
-| Hero H1 | **800**; `clamp(28px, 8vw, 63px)` home, `clamp(28px, 5.5vw, 63px)` inner pages |
-| Accent italics | restored — headings + `.ov-accent` only; `<em>` in body copy stays upright |
+| Hero H1 | **400** (sitewide decision 2026-12-08, repo + local; was 800); `clamp(28px, 8vw, 63px)` home, `clamp(28px, 5.5vw, 63px)` inner pages |
+| Accent italics | **none** — hero accents are upright (`fontStyle: normal`), sitewide decision 2026-12-08; `<em>` in body copy also stays upright |
 | Hero stack rhythm | gap **40** → 28 (≤1100) → 20 (≤720) → 16 (≤480); card padding 28/20 ≤480 |
 | Footer | **37.6px** link step; signup = Name + Email + Sign Up on one row |
 | Buttons | already at parity — 43.8/61px vs prototype 44.5/61.5px (0.7px, **left alone**, see G7) |
@@ -226,6 +227,26 @@ Compare to npm run dev (hash routes). Ticker stays on WP (104px stack). UI only,
 **White inline signup pages + client request:** `docs/WHITE_FORM_PAGES.md`
 
 ---
+
+## Recent work (2026-10-31 — opencode)
+
+### Figma — revised pages are now native artboards on the `new pages` board
+
+Page **`new pages`** (`9001:32`) is the live inventory. Section ① `9383:14970` **REVISED 2026-10-29** sits above the page row and holds the three rebuilt artboards (review these first):
+
+| Artboard | Node | Size |
+|---|---|---|
+| `Cetera — 2026-10-29` | `9388:20285` | 1440×6557 |
+| `LPL — REV2 2026-10-29` | `9388:20717` | 1440×6398 |
+| `Professional Blog — 2026-10-29` | `9388:21057` | 1440×4184 |
+
+The two superseded June artboards (`LPL`, `blog`) were pulled out of the row and moved to **`SUPERSEDED — June 2026 LPL + blog artboards`** (`9388:21258`) below it; Renewal Rates closed the freed slot. `✅ DEV New` (`8014:2`) keeps sections ②–⑥ (page artboards, 2026 sections, imported captures, superseded June partner frames) and carries a pointer note to the new location.
+
+Two more groups were added under it: **② `9389:21261` NEW 2026-10-31** — `Products — 2026-10-31` `9389:22445` (1440×6810, option-5 pills + product tabs) and `Home — 2026-10-31` `9389:22838` (1440×5428), both previously missing from the board; and **③ `9390:23036` MOBILE 390** — Cetera `9390:23037`, LPL `9390:23465`, Professional Blog `9390:23797`.
+
+The board's layer tree is now just **six top-level sections**, panel order = canvas order (① top → ⑥ bottom, 500px gaps, zero overlaps): ① REVISED desktop partners · ② Products + Home · ③ MOBILE 390 · ④ `9390:23982` PAGE ARTBOARDS (all 14 June captures inside one section as a two-row grid: 6 product pages, then 8 resources/audience) · ⑤ `9390:23986` 2026 SECTIONS (comparison + Compliance nested inside) · ⑥ SUPERSEDED. Nothing floats loose on the page any more.
+
+The frames are built from the live React DOM (editable text, rects, SVGs, image fills — no screenshots) and match `npm run dev` at 1440 band-for-band. Numeric rate tables stay withheld; LPL carries no newsletter block, the blog keeps it. Rebuild recipe and the extractor gotchas are recorded in `.clinerules` / `JOURNAL.md` (2026-10-31 entries).
 
 ## Recent work (2026-10-21 — Big Pickle)
 

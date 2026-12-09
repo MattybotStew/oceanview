@@ -1,25 +1,18 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  heroLocalLayout: true,
+  hideSidebarCta: true,
+  ctaHeadingStyle: { fontWeight: 400 },
   category: "Fixed Indexed Annuity",
   categoryShort: "LevelCap™ FIA",
   name: "Oceanview LevelCap™ Fixed Indexed Annuity",
   heroTitle: "Steady cap. Full term.",
   heroSubtitle: "LevelCap Fixed Indexed Annuity is designed for clients who want principal protection and index-linked interest potential—with greater predictability around an important part of the interest-crediting formula. With selected Cap Rate Guarantee Strategies, the applicable cap rate is established at policy issue and remains unchanged for the full 5- or 7-year surrender-charge period. No annual cap re-declarations. No mid-term cap adjustments. The index can still perform differently from year to year. The amount of indexed interest credited is not guaranteed. The cap stays level.",
   tagline: "Steady cap. Full term. With selected Cap Rate Guarantee Strategies, the applicable cap rate is established at policy issue and remains unchanged for the full 5- or 7-year surrender-charge period.",
-  image: "assets/levelcap-hero.png",
+  image: "assets/local/levelcap/hero-asian-couple-ocean.webp",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current LevelCap FIA Rates",
-    sub: "Know an important crediting term from the start. For a selected Cap Rate Guarantee Strategy, the applicable cap is established at policy issue and remains unchanged for the full surrender-charge period. The cap establishes the maximum indexed interest that may be credited under the applicable strategy for a crediting period. It is not a guaranteed rate of return. Whether interest is credited depends on index performance and the terms of the strategy.",
-    terms: ["5-Year", "7-Year"],
-    rate: "X.XX%",
-    detail: "Current Guaranteed S&P 500® Annual Point-to-Point Cap Rate · placeholder, not a live rate",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -251,7 +244,7 @@ const PRODUCT = {
       { title: "Life with 10-Year Period Certain", body: "Life income with a 10-year period certain." },
       { title: "Joint and Last Survivor with 10-Year Period Certain", body: "Joint and last survivor income with a 10-year period certain." },
     ],
-    disclaimer: "This material is intended for general educational purposes and does not provide individualized investment, tax, or legal advice or recommend the purchase or replacement of any financial product. A guaranteed cap is not a guaranteed rate of return and does not guarantee that interest will be credited. Funds allocated to an index-linked strategy do not directly participate in or invest in the stock market or any index. Index performance used for the Cap Rate Guarantee Strategies excludes dividends. Annuities are products of the insurance industry. They are not guaranteed by a bank or credit union, are not insured by the FDIC, NCUA/NCUSIF, or any other federal government agency, are not deposits, and may lose value. Oceanview Life and Annuity Company is rated A (Excellent) by AM Best with a Stable outlook. The A rating is the third highest of AM Best’s 15 financial strength rating categories.",
+    disclaimer: "Oceanview LevelCap FIA is a single-premium deferred fixed indexed annuity. Generic policy form ICC19 OLA FIA, or state variations, is issued by Oceanview Life and Annuity Company (doing business as Oceanview Life and Annuity Insurance Company in California; NAIC #68446). Product features, strategies, rider availability and distribution eligibility vary by state and platform. Rates, caps and participation rates are subject to the applicable contract and declared rates. Guaranteed caps do not guarantee interest or index performance. Credited interest may be zero but will never be less than zero. Index strategies exclude direct investment in the underlying indices, and calculations may exclude dividends and therefore may not reflect the total return of the underlying stocks. Annuities are insurance products, not bank deposits, are not insured by the FDIC, NCUA/NCUSIF or other federal agency, and are not bank- or credit-union-guaranteed. Guarantees depend on the issuing insurance company’s claims-paying ability. Early withdrawals may incur surrender charges, an MVA (where applicable), ordinary income taxes and a federal tax penalty before age 59 1/2. Tax-qualified annuities provide no additional tax-deferral benefit beyond that already provided by the qualified retirement plan or IRA. Review the applicable contract, Product Disclosure, state forms and current index-licensor notices for full terms. Oceanview does not provide individual tax, legal or investment advice. The Company reserves the right to correct typographical errors. Oceanview Life and Annuity Company | 1331 17th Street, Suite 1050, Denver, CO 80202 | oceanviewlife.com.",
   },
 
   cta: {
@@ -262,5 +255,5 @@ const PRODUCT = {
 }
 
 export default function LevelCapFIAPage() {
-  return <ProductDetailPage product={PRODUCT} />
+  return <div className="pdt-levelcap"><ProductDetailPage product={PRODUCT} /></div>
 }

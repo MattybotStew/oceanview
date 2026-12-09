@@ -8,11 +8,11 @@ import HeroShaper from './HeroShaper.jsx'
 import { Activity, ClipboardCheck, SlidersHorizontal, Check } from 'lucide-react'
 
 const S = {
-  h1:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(28px, 5.5vw, 63px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
-  h2:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  h2Light:  { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  accent:   { fontStyle: 'italic', color: '#70BABF' },
-  accentBlue: { fontStyle: 'italic', color: '#2494C1' },
+  h1:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 5.5vw, 57.6px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
+  h2:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h2Light:  { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  accent:   { fontStyle: 'normal', color: '#70BABF' },
+  accentBlue: { fontStyle: 'normal', color: '#2494C1' },
   body:     { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
   bodyDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
   whiteCard:{ background: '#fff', border: '1px solid rgba(13,31,78,.07)', borderRadius: 14, padding: '28px 28px 26px', display: 'flex', flexDirection: 'column', gap: 12, boxShadow: '0 2px 8px rgba(13,31,78,.04)', height: '100%', boxSizing: 'border-box' },
@@ -44,7 +44,7 @@ export default function RenewalRatesPage() {
               className="pwn-hero-bg"
               style={{
                 position: 'absolute', inset: 0,
-                backgroundImage: `url(${assetUrl('assets/renewal-rates-hero.png')})`,
+                backgroundImage: `url(${assetUrl('assets/local/renewal-rates/renewal-hero.png')})`,
                 backgroundSize: 'cover', backgroundPosition: '58% 28%', zIndex: 0,
               }}
             />
@@ -66,7 +66,7 @@ export default function RenewalRatesPage() {
             <div className="ov-hero-content" style={{ zIndex: 3 }}>
               <Eyebrow light>Harbourview FIA Renewal Experience</Eyebrow>
               <h1 className="ov-hero-title" style={S.h1}>
-                A Different Way to <em style={S.accent}>Compete</em>
+                A Different Way to <em style={{ ...S.accent, fontStyle: 'normal' }}>Compete</em>
               </h1>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: '58ch' }}>
                 <p style={{ ...S.bodyDark, fontSize: 'clamp(16px,1.5vw,18px)', fontWeight: 600, color: '#F2FCFF' }}>
@@ -111,6 +111,7 @@ export default function RenewalRatesPage() {
           <div style={{ background: 'var(--ov-surface-tint)', borderRadius: 14, padding: '22px 24px', display: 'flex', flexDirection: 'column', gap: 10 }}>
             <p style={{ ...S.body, fontWeight: 600, color: '#0D1F4E' }}>Important context:</p>
             <p style={S.body}>Past anniversary cap-rate experience is not a guarantee of future results. Renewal cap rates may be higher or lower than original rates depending on market conditions and applicable contract terms.</p>
+            <p style={S.body}>Cap rates represent the maximum indexed interest that may be credited under the applicable strategy. They are not guaranteed rates of return, and actual indexed interest may be zero.</p>
             <p style={S.body}>The statistics above reflect aggregate historical experience and are not intended to represent the experience of any individual contract.</p>
           </div>
         </div>
@@ -158,8 +159,7 @@ export default function RenewalRatesPage() {
           <div className="lpl-pillars-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 24 }}>
             <div style={S.whiteCard}>
               <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 22, color: '#0D1F4E', margin: 0 }}>What It Shows</h3>
-              <p style={S.body}>Actual historical Harbourview FIA renewal cap-rate experience across the contracts and strategies included in the measured population.</p>
-              <p style={S.body}>It provides another data point for evaluating Oceanview&rsquo;s historical approach to renewal rate setting.</p>
+              <p style={S.body}>Actual historical Harbourview FIA renewal cap-rate experience across the contracts and strategies included in the measured population. It provides another data point for evaluating Oceanview&rsquo;s historical approach to renewal rate setting.</p>
             </div>
             <div style={S.whiteCard}>
               <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 22, color: '#0D1F4E', margin: 0 }}>What It Doesn&rsquo;t Show</h3>
@@ -209,8 +209,8 @@ export default function RenewalRatesPage() {
             }}
           >
             <img
-              src={assetUrl('assets/harbourview-myga-hero.jpg')}
-              alt="Couple preparing a meal together in the kitchen"
+              src={assetUrl('assets/local/renewal-rates/renewal-resource.png')}
+              alt="Rates That Keep Pace resource preview"
               style={{
                 width: '100%',
                 minHeight: 280,

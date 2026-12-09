@@ -24,7 +24,7 @@ const S = {
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
-function SectionHead({ eyebrow, heading, sub }) {
+function SectionHead({ eyebrow, heading, sub, subStyle }) {
   return (
     <div style={{ marginBottom: 28 }}>
       <div style={S.eyebrowRow}>
@@ -32,7 +32,7 @@ function SectionHead({ eyebrow, heading, sub }) {
         <span style={S.eyebrow}>{eyebrow}</span>
       </div>
       <h2 style={S.sectionH2}>{heading}</h2>
-      {sub && <p style={S.sectionSub}>{sub}</p>}
+      {sub && <p style={{ ...S.sectionSub, ...subStyle }}>{sub}</p>}
     </div>
   )
 }
@@ -63,18 +63,18 @@ function TermRow({ label, value, first }) {
 
 function StrategyRow({ name, term, last }) {
   const termColors = {
-    '1-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#1A7FAA' },
-    '2-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#1A7FAA' },
-    'Risk-Controlled':{ bg: 'rgba(112,186,191,.15)',  color: '#1A8B8F' },
-    'Annual':         { bg: 'rgba(36,148,193,.08)',   color: '#1A7FAA' },
-    'Guaranteed Cap': { bg: 'rgba(225,196,59,.15)',   color: '#8B6F00' },
+    '1-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
+    '2-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
+    'Risk-Controlled':{ bg: 'rgba(112,186,191,.15)',  color: '#2494C1' },
+    'Annual':         { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
+    'Guaranteed Cap': { bg: 'rgba(225,196,59,.15)',   color: '#8A6D00' },
   }
   const tc = termColors[term] || { bg: 'rgba(13,31,78,.06)', color: '#4A5568' }
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: '#fff', borderBottom: last ? 'none' : '1px solid rgba(13,31,78,.07)', gap: 16 }}>
-      <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#0D1F4E' }}>{name}</span>
+      <span className="pdt-strategy-name" style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#0D1F4E' }}>{name}</span>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-        <span style={{ background: tc.bg, color: tc.color, borderRadius: 200, padding: '4px 12px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.02em', whiteSpace: 'nowrap' }}>{term}</span>
+        <span className="pdt-strategy-badge" style={{ background: tc.bg, color: tc.color, borderRadius: 200, padding: '4px 12px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 12, lineHeight: '19.2px', letterSpacing: 'normal', whiteSpace: 'nowrap' }}>{term}</span>
         <ChevronRight size={14} color="#9CA3AF" />
       </div>
     </div>
@@ -88,9 +88,9 @@ function SurrenderScheduleTable({ terms, rows }) {
       <div style={{ minWidth: `${60 + terms.length * colW + 48}px` }}>
         {/* Header row */}
         <div style={{ display: 'grid', gridTemplateColumns: `60px ${terms.map(() => `${colW}px`).join(' ')}`, background: 'var(--ov-navy-1000)', padding: '0 24px', borderRadius: '12px 12px 0 0' }}>
-          <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', padding: '14px 0' }}>Year</div>
+          <div className="pdt-table-year" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', padding: '14px 0' }}>Year</div>
           {terms.map(t => (
-            <div key={t} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.75)', padding: '14px 0', textAlign: 'center' }}>{t}</div>
+            <div key={t} className="pdt-table-year" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.75)', padding: '14px 0', textAlign: 'center' }}>{t}</div>
           ))}
         </div>
         {/* Data rows */}
@@ -112,10 +112,44 @@ function SurrenderScheduleTable({ terms, rows }) {
   )
 }
 
-function DefinitionItem({ title, body, last }) {
+function ProductNewsletter({ eyebrow, heading, sub, consent, button }) {
+  const [first, setFirst] = useState('')
+  const [last, setLast] = useState('')
+  const [email, setEmail] = useState('')
+  const [agree, setAgree] = useState(false)
+  const [done, setDone] = useState(false)
+  const field = { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, padding: '12px 14px', border: '1px solid rgba(13,31,78,.2)', borderRadius: 8, background: '#fff', color: '#0D1F4E', width: '100%', boxSizing: 'border-box' }
+  return (
+    <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section ov-section--tight">
+      <div className="ov-container" style={{ maxWidth: 720 }}>
+        <div style={S.eyebrowRow}><div style={S.eyebrowLine} /><span style={S.eyebrow}>{eyebrow}</span></div>
+        <h2 style={S.sectionH2}>{heading}</h2>
+        <p style={{ ...S.sectionSub, marginBottom: 20 }}>{sub}</p>
+        {done ? (
+          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'var(--ov-navy-800)', margin: 0 }}>Thanks&mdash;you&apos;re signed up.</p>
+        ) : (
+          <form onSubmit={(e) => { e.preventDefault(); if (first && last && email && agree) setDone(true) }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }} aria-label="Email list signup">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+              <input type="text" required placeholder="First Name" aria-label="First Name" autoComplete="given-name" value={first} onChange={(e) => setFirst(e.target.value)} style={field} />
+              <input type="text" required placeholder="Last Name" aria-label="Last Name" autoComplete="family-name" value={last} onChange={(e) => setLast(e.target.value)} style={field} />
+            </div>
+            <input type="email" required placeholder="Email" aria-label="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} style={field} />
+            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontFamily: 'var(--ov-ff-sans)', fontSize: 13, lineHeight: 1.5, color: '#4A5568' }}>
+              <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 3, flexShrink: 0, accentColor: '#2494C1' }} />
+              <span>{consent}</span>
+            </label>
+            <button type="submit" style={{ alignSelf: 'flex-start', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 15, background: '#70BABF', color: '#0D1F4E', border: 'none', borderRadius: 200, padding: '12px 28px', cursor: 'pointer' }}>{button}</button>
+          </form>
+        )}
+      </div>
+    </section>
+  )
+}
+
+function DefinitionItem({ title, body, last, titleStyle }) {
   return (
     <div style={{ padding: '16px 0', borderBottom: last ? 'none' : '1px solid rgba(13,31,78,.07)' }}>
-      <div style={{ ...S.itemTitle, marginBottom: 6 }}>{title}</div>
+      <div className="pdt-item-title" style={{ ...S.itemTitle, marginBottom: 6, ...titleStyle }}>{title}</div>
       <p style={{ ...S.itemBody, margin: 0 }}>{body}</p>
     </div>
   )
@@ -125,10 +159,10 @@ function DownloadRow({ title, sub }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16, padding: '20px 24px', background: '#fff', border: '1px solid rgba(13,31,78,.09)', borderRadius: 10, marginTop: 16 }}>
       <div>
-        <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, color: '#0D1F4E', marginBottom: 3 }}>{title}</div>
-        {sub && <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: '#6B7280' }}>{sub}</div>}
+        <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, lineHeight: '22.4px', color: '#0D1F4E', marginBottom: 3 }}>{title}</div>
+        {sub && <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, lineHeight: '20.8px', color: '#4A5568' }}>{sub}</div>}
       </div>
-      <button style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: '1.5px solid rgba(36,148,193,.3)', borderRadius: 8, padding: '8px 16px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#2494C1', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'border-color .15s, background .15s' }}
+      <button style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'none', border: '1.5px solid rgba(36,148,193,.3)', borderRadius: 8, padding: '8px 16px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, lineHeight: '29px', color: '#2494C1', cursor: 'pointer', whiteSpace: 'nowrap', transition: 'border-color .15s, background .15s' }}
         onMouseEnter={e => { e.currentTarget.style.background = 'rgba(36,148,193,.06)'; e.currentTarget.style.borderColor = '#2494C1' }}
         onMouseLeave={e => { e.currentTarget.style.background = 'none'; e.currentTarget.style.borderColor = 'rgba(36,148,193,.3)' }}
       >
@@ -142,7 +176,7 @@ function DownloadRow({ title, sub }) {
 // ── Rate Guarantee (MYGA) ─────────────────────────────────────────────────────
 function CurrentRatesBlock({ currentRates }) {
   const terms = currentRates.terms || []
-  const [term, setTerm] = useState(terms[0] || '')
+  const [term, setTerm] = useState(currentRates.defaultTerm || terms[0] || '')
   const rate = (currentRates.ratesByTerm && currentRates.ratesByTerm[term]) || currentRates.rate
   return (
     <>
@@ -167,6 +201,7 @@ function CurrentRatesBlock({ currentRates }) {
                   fontFamily: 'var(--ov-ff-sans)',
                   fontWeight: 600,
                   fontSize: 13,
+                  lineHeight: '20.8px',
                   cursor: 'pointer',
                 }}
               >{t}</button>
@@ -174,15 +209,17 @@ function CurrentRatesBlock({ currentRates }) {
           })}
         </div>
       )}
-      <div style={{ ...S.card, background: 'var(--ov-navy-1000)', border: 'none', padding: '28px 32px' }}>
-        <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(40px,5vw,64px)', color: '#70BABF', letterSpacing: '-0.03em', lineHeight: 1 }}>{rate}</div>
-        <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.75)', margin: '12px 0 0' }}>{currentRates.detail}</p>
-        {currentRates.effectiveDate && (
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, fontWeight: 600, color: '#E1C43B', margin: '16px 0 0', letterSpacing: '.01em' }}>
-            {currentRates.effectiveDate}
-          </p>
-        )}
-      </div>
+      {(rate || currentRates.detail || currentRates.effectiveDate) && (
+        <div style={{ ...S.card, background: 'var(--ov-navy-1000)', border: 'none', padding: '28px 32px' }}>
+          {rate && <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(40px,5vw,64px)', color: '#70BABF', letterSpacing: '-0.03em', lineHeight: 1 }}>{rate}</div>}
+          {currentRates.detail && <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.75)', margin: '12px 0 0' }}>{currentRates.detail}</p>}
+          {currentRates.effectiveDate && (
+            <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, fontWeight: 600, color: '#E1C43B', margin: '16px 0 0', letterSpacing: '.01em' }}>
+              {currentRates.effectiveDate}
+            </p>
+          )}
+        </div>
+      )}
     </>
   )
 }
@@ -194,7 +231,7 @@ function ExampleSection({ simpleExample }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} className="lpl-pillars-grid">
         {simpleExample.scenarios.map(s => (
           <div key={s.title} style={{ ...S.card, padding: '20px 22px' }}>
-            <div style={{ ...S.itemTitle, marginBottom: 8 }}>{s.title}</div>
+            <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 8 }}>{s.title}</div>
             <p style={S.itemBody}>{s.body}</p>
           </div>
         ))}
@@ -211,11 +248,12 @@ function CreditingStrategiesBlock({ creditingStrategies, activeTab, setActiveTab
         {creditingStrategies.tabs.map((tab, i) => (
           <button
             key={tab.label}
+            className="pdt-strategy-tab"
             onClick={() => setActiveTab(i)}
             style={{
               flex: 1, padding: '14px 8px', border: 'none', borderBottom: `2px solid ${activeTab === i ? '#2494C1' : 'transparent'}`,
               background: activeTab === i ? 'rgba(36,148,193,.05)' : 'none',
-              fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13,
+              fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, lineHeight: '22.4px',
               color: activeTab === i ? '#2494C1' : '#6B7280', cursor: 'pointer',
               transition: 'all .15s', whiteSpace: 'nowrap',
             }}
@@ -230,12 +268,43 @@ function CreditingStrategiesBlock({ creditingStrategies, activeTab, setActiveTab
       {creditingStrategies.strategyLinks && creditingStrategies.strategyLinks.length > 0 && (
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 20 }}>
           {creditingStrategies.strategyLinks.map((link, i) => (
-            <TextLink key={i} onClick={() => { window.location.hash = link.href.replace('#', ''); window.scrollTo({ top: 0, behavior: 'instant' }) }}>
+            <TextLink key={i} style={{ lineHeight: '29px' }} onClick={() => { window.location.hash = link.href.replace('#', ''); window.scrollTo({ top: 0, behavior: 'instant' }) }}>
               {link.label}
             </TextLink>
           ))}
         </div>
       )}
+    </>
+  )
+}
+
+function AllocationOptionsSection({ allocationOptions }) {
+  return (
+    <>
+      <SectionHead {...allocationOptions} />
+      <div style={{ ...S.card }}>
+        <div style={{ padding: '4px 28px' }}>
+          {allocationOptions.items.map((item, i) => (
+            <button
+              key={item.title}
+              type="button"
+              onClick={() => item.hash && goHash(item.hash)}
+              style={{
+                width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                gap: 16, padding: '18px 0', background: 'none', border: 'none',
+                borderTop: i === 0 ? 'none' : '1px solid rgba(13,31,78,.07)',
+                textAlign: 'left', cursor: item.hash ? 'pointer' : 'default',
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 18, color: '#0D1F4E', lineHeight: 1.3 }}>{item.title}</div>
+                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 2 }}>{item.detail}</div>
+              </div>
+              <span aria-hidden="true" style={{ fontSize: 20, color: '#2494C1', flexShrink: 0 }}>›</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </>
   )
 }
@@ -263,7 +332,7 @@ function RateGuaranteeSection({ rateGuarantee }) {
             <circle cx="8" cy="8" r="7" stroke="#2494C1" strokeOpacity="0.5"/>
             <path d="M8 5v4M8 11v.5" stroke="#2494C1" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: '#1A7FAA', lineHeight: 1.6, margin: 0 }}>{rateGuarantee.rateNote}</p>
+          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: '#1A7FAA', lineHeight: 1.6, margin: 0, ...rateGuarantee.rateNoteStyle }}>{rateGuarantee.rateNote}</p>
         </div>
       )}
     </>
@@ -283,6 +352,7 @@ const ALL_NAV_SECTIONS = [
   { id: 'allocation-warning',  label: 'Allocation warning',          key: 'allocationWarning'   },
   { id: 'rate-guarantee',      label: 'Guaranteed rate details',     key: 'rateGuarantee'       },
   { id: 'crediting-strategies',label: 'Choose your growth approach', key: 'creditingStrategies' },
+  { id: 'allocation-options',  label: 'Allocation Options Available', key: 'allocationOptions'  },
   { id: 'key-terms',           label: 'Key terms and specifications', key: 'keyTerms'            },
   { id: 'surrender-schedule',  label: 'Surrender charge schedule',   key: 'surrenderSchedule'   },
   { id: 'riders',              label: 'Built-in benefit provisions',  key: 'riders'              },
@@ -350,7 +420,7 @@ function RidersSection({ riders }) {
   )
 }
 
-function Sidebar({ navSections, active, onNav }) {
+function Sidebar({ navSections, active, onNav, hideCta }) {
   return (
     <aside style={{ width: 300, flexShrink: 0, position: 'sticky', top: 'calc(var(--ov-header-h, 72px) + 24px)', alignSelf: 'flex-start' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
@@ -377,12 +447,14 @@ function Sidebar({ navSections, active, onNav }) {
             )
           })}
         </nav>
-        <div className="pdt-sidebar-cta" style={{ background: 'var(--ov-navy-1000)', borderRadius: 12, padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <p style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 18, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 }}>
-            Ready to learn more? Our team can walk you through the right strategy.
-          </p>
-          <PillMint onClick={() => { window.location.hash = 'contact' }}>Get Started</PillMint>
-        </div>
+        {!hideCta && (
+          <div className="pdt-sidebar-cta" style={{ background: 'var(--ov-navy-1000)', borderRadius: 12, padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <p style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 18, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 }}>
+              Ready to learn more? Our team can walk you through the right strategy.
+            </p>
+            <PillMint onClick={() => { window.location.hash = 'contact' }}>Get Started</PillMint>
+          </div>
+        )}
       </div>
     </aside>
   )
@@ -427,7 +499,7 @@ export default function ProductDetailPage({ product }) {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const { stats, contractProvides, currentRates, whatIs, lockSplit, howItWorks, simpleExample, whyGuaranteedCap, capDistinction, allocationWarning, rateGuarantee, creditingStrategies, keyTerms, surrenderSchedule, riders, surrenderOptions, incomeOptions, cta } = product
+  const { stats, contractProvides, currentRates, whatIs, lockSplit, howItWorks, simpleExample, whyGuaranteedCap, capDistinction, allocationWarning, rateGuarantee, creditingStrategies, allocationOptions, keyTerms, surrenderSchedule, riders, surrenderOptions, incomeOptions, cta } = product
   const deferred = new Set(product.sectionOrder || [])
   const afterHow = product.insertAfter?.howItWorks || []
   const movedKeys = new Set(Object.values(product.insertAfter || {}).flat())
@@ -436,17 +508,22 @@ export default function ProductDetailPage({ product }) {
     <main>
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
+      <div className={product.heroLocalLayout ? "pdt-hero-match" : undefined} style={product.heroMobilePadding ? { "--pdt-hero-m-py": product.heroMobilePadding + "px" } : undefined}>
       <PageHero
         image={product.image}
         imgFocus={product.imgFocus}
-        badge={product.categoryShort || product.category}
+        eyebrow={product.categoryShort || product.category}
+        titleStyle={{ fontWeight: 400, fontSize: 'clamp(28px, 4vw, 57.6px)', letterSpacing: '-0.025em' }}
         title={product.heroTitle || product.name}
         subtitle={product.heroSubtitle || product.tagline}
+        eyebrowStyle={product.heroEyebrowStyle}
+        subtitleStyle={product.heroSubtitleStyle}
         ctaPrimary={product.heroCtaLabel || 'Explore Strategies'}
         onPrimary={() => scrollTo(product.heroPrimaryId || 'crediting-strategies')}
         ctaSecondary={product.heroCtaSecondary}
         onSecondary={() => { if (product.heroSecondaryHash) window.location.hash = product.heroSecondaryHash }}
       />
+      </div>
 
       {/* ── Stats bar ─────────────────────────────────────────────────── */}
       <div style={{ background: '#fff', padding: '12px 0 40px' }}>
@@ -465,8 +542,8 @@ export default function ProductDetailPage({ product }) {
                   textAlign: 'left',
                 }}
               >
-                <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(16px,1.8vw,24px)', color: '#70BABF', letterSpacing: '-0.02em', lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 10, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.55)', marginTop: 5 }}>{s.label}</div>
+                <div className="pdt-stat-value" style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 22, color: '#71BABF', letterSpacing: '-0.44px', lineHeight: '22px' }}>{s.value}</div>
+                <div className="pdt-stat-label" style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 10, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.55)', marginTop: 5, lineHeight: '16px' }}>{s.label}</div>
               </button>
             ))}
           </div>
@@ -478,7 +555,7 @@ export default function ProductDetailPage({ product }) {
         <div className="ov-container">
           <div style={{ display: 'flex', gap: 64, alignItems: 'flex-start' }} className="pdt-layout">
 
-            <Sidebar navSections={orderedNav} active={activeSection} onNav={scrollTo} />
+            <Sidebar navSections={orderedNav} active={activeSection} onNav={scrollTo} hideCta={!!product.hideSidebarCta} />
 
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 72 }}>
 
@@ -493,7 +570,7 @@ export default function ProductDetailPage({ product }) {
                   <SectionHead eyebrow={whatIs.eyebrow} heading={whatIs.heading} sub={whatIs.sub} />
                   <div style={{ ...S.card, padding: '8px 28px 16px' }}>
                     {whatIs.paragraphs.map((p, i) => (
-                      <p key={i} style={{ ...S.itemBody, margin: '14px 0' }}>{p}</p>
+                      <p key={i} style={{ ...S.itemBody, margin: '14px 0', lineHeight: 1.7 }}>{p}</p>
                     ))}
                   </div>
                 </section>
@@ -504,7 +581,7 @@ export default function ProductDetailPage({ product }) {
                 <SectionHead {...contractProvides} />
                 <div style={{ ...S.card }}>
                   <div style={{ ...S.cardInner, paddingBottom: 8 }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#2494C1', marginBottom: 12 }}>Key Features</div>
+                    <div className="pdt-key-features" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#2494C1', marginBottom: 12 }}>Key Features</div>
                     {contractProvides.items.map((item, i) => (
                       <CheckItem key={item.title} {...item} first={i === 0} />
                     ))}
@@ -519,7 +596,7 @@ export default function ProductDetailPage({ product }) {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }} className="lpl-pillars-grid">
                     {[lockSplit.guaranteed, lockSplit.notGuaranteed].map(col => (
                       <div key={col.title} style={{ ...S.card, padding: '24px 28px' }}>
-                        <div style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
+                        <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
                         <p style={S.itemBody}>{col.body}</p>
                       </div>
                     ))}
@@ -562,7 +639,7 @@ export default function ProductDetailPage({ product }) {
                   <SectionHead eyebrow={whyGuaranteedCap.eyebrow} heading={whyGuaranteedCap.heading} sub={whyGuaranteedCap.sub} />
                   {whyGuaranteedCap.worthExploring && (
                     <div style={{ ...S.card, padding: '24px 28px' }}>
-                      <div style={{ ...S.itemTitle, marginBottom: 6 }}>{whyGuaranteedCap.worthExploring.heading}</div>
+                      <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 6, ...whyGuaranteedCap.worthExploring.headingStyle }}>{whyGuaranteedCap.worthExploring.heading}</div>
                       {whyGuaranteedCap.worthExploring.intro && (
                         <p style={{ ...S.itemBody, margin: '0 0 8px' }}>{whyGuaranteedCap.worthExploring.intro}</p>
                       )}
@@ -577,15 +654,15 @@ export default function ProductDetailPage({ product }) {
               {capDistinction && (
                 <section id="pdt-cap-vs-interest" style={{ scrollMarginTop: 160 }}>
                   <div style={{ border: '2px solid #8B6F00', borderRadius: 12, background: '#FFF8E6', padding: '28px 28px 8px' }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 700, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10 }}>
+                    <div className={`pdt-eyebrow-flag ${capDistinction.complianceClass || ''}`} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10, ...capDistinction.complianceStyle }}>
                       {capDistinction.complianceLabel || 'Important distinction'}
                     </div>
-                    <h2 style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
+                    <h2 className="pdt-box-heading" style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
                     <p style={{ ...S.itemBody, color: '#0D1F4E', margin: '0 0 20px' }}>{capDistinction.body}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 }} className="lpl-pillars-grid">
                       {[capDistinction.protection, capDistinction.tradeoff].map(col => (
                         <div key={col.title} style={{ background: '#fff', border: '1px solid rgba(139,111,0,.35)', borderRadius: 10, padding: '18px 20px' }}>
-                          <div style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
+                          <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
                           <p style={S.itemBody}>{col.body}</p>
                         </div>
                       ))}
@@ -597,10 +674,10 @@ export default function ProductDetailPage({ product }) {
               {allocationWarning && (
                 <section id="pdt-allocation-warning" style={{ scrollMarginTop: 160 }}>
                   <div style={{ borderLeft: '4px solid #B45309', background: '#FFF7ED', borderRadius: 12, padding: '24px 28px', border: '1px solid rgba(180,83,9,.35)', borderLeftWidth: 4 }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 700, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
+                    <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
                       {allocationWarning.eyebrow || 'Allocation warning'}
                     </div>
-                    <h2 style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{allocationWarning.heading}</h2>
+                    <h2 className="pdt-box-heading pdt-box-heading--decision" style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{allocationWarning.heading}</h2>
                     <p style={{ ...S.itemBody, color: '#0D1F4E', margin: '12px 0 0' }}>{allocationWarning.body}</p>
                     {allocationWarning.questions && (
                       <ul style={{ margin: '16px 0 0', paddingLeft: 18 }}>
@@ -635,6 +712,13 @@ export default function ProductDetailPage({ product }) {
                     </section>
                   )
                 }
+                if (key === 'allocationOptions' && allocationOptions) {
+                  return (
+                    <section key={key} id="pdt-allocation-options" style={{ scrollMarginTop: 160 }}>
+                      <AllocationOptionsSection allocationOptions={allocationOptions} />
+                    </section>
+                  )
+                }
                 if (key === 'rateGuarantee' && rateGuarantee) {
                   return (
                     <section key={key} id="pdt-rate-guarantee" style={{ scrollMarginTop: 160 }}>
@@ -659,6 +743,7 @@ export default function ProductDetailPage({ product }) {
                   </div>
                 </div>
                 {keyTerms.download && <DownloadRow {...keyTerms.download} />}
+                {keyTerms.footnote && <p style={S.footnote}>{keyTerms.footnote}</p>}
               </section>
 
               {(product.insertAfter?.keyTerms || []).includes('simpleExample') && simpleExample && (
@@ -673,10 +758,10 @@ export default function ProductDetailPage({ product }) {
                   {surrenderSchedule.footnote && <p style={S.footnote}>{surrenderSchedule.footnote}</p>}
                   {surrenderSchedule.mva && (
                     <div style={{ marginTop: 20, padding: '24px 28px', background: '#fff', border: '1px solid rgba(36,148,193,.28)', borderRadius: 12 }}>
-                      <h3 style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{surrenderSchedule.mva.heading}</h3>
-                      <p style={{ ...S.itemBody, margin: '12px 0 0' }}>{surrenderSchedule.mva.body}</p>
+                      <h3 className={surrenderSchedule.mva.headingClass} style={{ ...S.sectionH2, fontSize: 'clamp(24px,2vw,28.8px)', lineHeight: '33.408px', letterSpacing: '-0.72px' }}>{surrenderSchedule.mva.heading}</h3>
+                      <p style={{ ...S.itemBody, fontSize: 15, lineHeight: '25.5px', margin: '12px 0 0' }}>{surrenderSchedule.mva.body}</p>
                       {surrenderSchedule.mva.note && (
-                        <p style={{ ...S.itemBody, color: '#0D1F4E', fontWeight: 600, margin: '12px 0 0' }}>{surrenderSchedule.mva.note}</p>
+                        <p style={{ ...S.itemBody, fontSize: 15, lineHeight: '22.5px', color: '#0D1F4E', fontWeight: 600, margin: '12px 0 0' }}>{surrenderSchedule.mva.note}</p>
                       )}
                       {surrenderSchedule.mva.linkLabel && (
                         <div style={{ marginTop: 16 }}>
@@ -719,17 +804,18 @@ export default function ProductDetailPage({ product }) {
                     ))}
                   </div>
                 </div>
-                {incomeOptions.disclaimer && <p style={S.disclaimer}>{incomeOptions.disclaimer}</p>}
+                {incomeOptions.disclaimer && <p style={{ ...S.disclaimer, ...incomeOptions.disclaimerStyle }}>{incomeOptions.disclaimer}</p>}
               </section>
 
               {tailBlocks.map(block => (
                 <section key={block.id} id={`pdt-${block.id}`} style={{ scrollMarginTop: 160 }}>
-                  <SectionHead eyebrow={block.eyebrow} heading={block.heading} sub={block.sub} />
+                  <SectionHead eyebrow={block.eyebrow} heading={block.heading} sub={block.sub} subStyle={block.subStyle} />
                   {block.paragraphs && (
                     <div style={{ ...S.card, padding: '8px 28px 16px', marginBottom: block.items || block.columns ? 16 : 0 }}>
-                      {block.paragraphs.map((p, i) => (
-                        <p key={i} style={{ ...S.itemBody, margin: '14px 0' }}>{p}</p>
-                      ))}
+                      {block.paragraphs.map((p, i) => {
+                        const isObj = typeof p === 'object'
+                        return <p key={i} style={{ ...S.itemBody, margin: '14px 0', lineHeight: 1.7, ...(isObj ? p.style : {}) }}>{isObj ? p.text : p}</p>
+                      })}
                     </div>
                   )}
                   {block.columns && (
@@ -737,7 +823,7 @@ export default function ProductDetailPage({ product }) {
                       {block.columns.map(col => (
                         <div key={col.title} style={{ ...S.card, padding: '24px 28px' }}>
                           <div style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
-                          {col.kicker && <p style={{ ...S.itemBody, color: '#0D1F4E', fontWeight: 600, margin: '0 0 8px' }}>{col.kicker}</p>}
+                          {col.kicker && <p style={{ ...S.itemBody, color: '#0D1F4E', fontWeight: 600, margin: '0 0 8px', ...col.kickerStyle }}>{col.kicker}</p>}
                           <p style={S.itemBody}>{col.body}</p>
                         </div>
                       ))}
@@ -775,8 +861,8 @@ export default function ProductDetailPage({ product }) {
                           style={{ ...S.card, padding: '18px 22px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, textAlign: 'left', cursor: 'pointer', width: '100%' }}
                         >
                           <span>
-                            <span style={{ display: 'block', ...S.itemTitle }}>{link.label}</span>
-                            {link.detail && <span style={{ display: 'block', ...S.itemBody, marginTop: 4 }}>{link.detail}</span>}
+                            <span style={{ display: 'block', ...S.itemTitle, fontSize: 18, lineHeight: '29px', color: '#2B3A4F', ...(block.linkTitleWeight && { fontWeight: block.linkTitleWeight }), ...(block.linkTitleLineHeight && { lineHeight: block.linkTitleLineHeight }) }}>{link.label}</span>
+                            {link.detail && <span style={{ display: 'block', ...S.itemBody, marginTop: 4, ...(block.linkDetailLineHeight && { lineHeight: block.linkDetailLineHeight }) }}>{link.detail}</span>}
                           </span>
                           <ChevronRight size={16} color="#2494C1" />
                         </button>
@@ -792,6 +878,17 @@ export default function ProductDetailPage({ product }) {
         </div>
       </div>
 
+      {product.importantInfo && (
+        <section className="ov-section">
+          <div className="ov-container">
+            <h2 style={S.sectionH2}>Important Information</h2>
+            {product.importantInfo.map((p, i) => (
+              <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#4A5568', lineHeight: 1.65, margin: '0 0 12px' }}>{p}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ── Bottom CTA ────────────────────────────────────────────────────── */}
       <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
         <div className="ov-container">
@@ -800,10 +897,13 @@ export default function ProductDetailPage({ product }) {
             title={cta.heading}
             body={cta.sub}
             cta={cta.buttonLabel}
+            headingStyle={product.ctaHeadingStyle || { fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', letterSpacing: '-0.025em' }}
             onClick={() => { window.location.hash = 'contact'; }}
           />
         </div>
       </section>
+
+      {product.newsletter && <ProductNewsletter {...product.newsletter} />}
 
     </main>
   )

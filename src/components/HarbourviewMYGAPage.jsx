@@ -1,18 +1,47 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  heroLocalLayout: true,
+  ctaHeadingStyle: { fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
+  hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",
   categoryShort: "Harbourview MYGA",
   name: "Harbourview Multi-Year Guaranteed Annuity",
   heroTitle: "Know your rate. Know your period.",
   heroSubtitle: "Harbourview Multi-Year Guaranteed Annuity provides a guaranteed interest rate for the guarantee period selected at issue—helping give a portion of retirement savings a more predictable accumulation path. Choose from multiple guarantee periods to match the timeline of the money and the role you want it to play.",
   tagline: "Know your rate. Know your period.",
-  image: "assets/harbourview-myga-hero.jpg",
+  image: "assets/local/harbourview-myga/hero-beach-dog.webp",
   imgFocus: "center",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
   heroCtaSecondary: "Download Product Brochure",
   heroSecondaryHash: "brochures",
+
+  currentRates: {
+    eyebrow: "Current rates",
+    heading: "Current Harbourview MYGA Rates",
+    sub: "Lock in a guaranteed rate for a defined period.",
+    terms: ["2-Year", "3-Year", "4-Year", "5-Year", "6-Year", "7-Year", "10-Year"],
+    ratesByTerm: {
+      "2-Year": "5.00%", "3-Year": "5.35%", "4-Year": "5.75%", "5-Year": "5.40%",
+      "6-Year": "5.80%", "7-Year": "5.60%", "10-Year": "5.90%",
+    },
+    detail: "Standard band ($20,000–$69,999). $70,000+ band: 5.35%–6.25% by term.",
+    effectiveDate: "Effective 2026-11-20. Eligible states: not confirmed.",
+  },
+
+  importantInfo: [
+    "Guarantees are based on the claims-paying ability of the issuing insurance company. The multi-year guarantee annuity product with form number ICC19 OLA SPDA, or variations of such, are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California; NAIC# 68446). May not be available in all states. Not available in the state of New York or North Carolina. Policy form numbers and provisions may vary. Rates are guaranteed depending on the guarantee period selected at policy issue, subject to contract terms.",
+    "OCEANVIEW ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF OR ANY OTHER FEDERAL GOVERNMENTAL AGENCY. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM PAYING ABILITY OF THE ISSUING INSURANCE COMPANY.",
+    "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, doing business as Oceanview Life and Annuity Insurance Company www.oceanviewlife.com.",
+    "Annuities are generally designed as long-term retirement solutions and have certain limitations. They are generally not intended to replace emergency funds, serve as income for day-to-day expenses, or support short-term savings goals. Please refer to the contract for complete details, including features, limitations, and charges.",
+    "A.M. Best Rating as of February, 11, 2026, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. The outlook assigned to these Credit Ratings is stable.",
+    "This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is not providing investment advice for any individual or in any individual situation, and therefore nothing in this correspondence should be read as such.",
+    "Neither Oceanview Life and Annuity Company nor any of its representatives may provide tax or legal advice. Clients should consult their own qualified tax or legal advisors.",
+    "Withdrawals in excess of any Free Partial Withdrawal amounts are subject to a Surrender Charge and Market Value Adjustment (MVA). The MVA may have the effect of increasing or decreasing the Surrender Value of the withdrawal depending on the market interest rate changes. The IRS may impose a penalty for withdrawals prior to age 59 ½. Withdrawals may also be subject to ordinary income tax.",
+    "Contracts purchased in an IRA or other tax-qualified plan provide no additional tax-deferral benefit, since they are already afforded tax-deferred status. All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualified retirement plan. For non-qualified annuities, tax deferral is not available to corporations and certain other entities.",
+    "While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist.",
+  ],
 
   navLabels: {
     currentRates: "Current rates",
@@ -35,16 +64,6 @@ const PRODUCT = {
     { value: "1%",            label: "Min. Guaranteed Rate", sectionId: "key-terms" },
     { value: "A (Excellent)", label: "A.M. Best Rating",     sectionId: "why-oceanview" },
   ],
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current Harbourview MYGA Rates",
-    sub: "Lock in a guaranteed rate for a defined period.",
-    terms: ["2-Year", "3-Year", "4-Year", "5-Year", "6-Year", "7-Year", "10-Year"],
-    rate: "X.XX%",
-    detail: "Current APY. Rates may vary by guarantee period and premium amount. The applicable crediting rate is established at issue for the guarantee period selected. View All Harbourview Rates.",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -190,11 +209,13 @@ const PRODUCT = {
         {
           title: "Harbourview MYGA",
           kicker: "Multi-Year Rate Certainty",
+          kickerStyle: { fontWeight: 400, color: "#4A5568" },
           body: "Know the applicable rate for the selected guarantee period. May be worth considering when the client priority is: “I want to know my rate in advance.”",
         },
         {
           title: "CurrentRate MYGA",
           kicker: "Annual Rate Responsiveness",
+          kickerStyle: { fontWeight: 400, color: "#4A5568" },
           body: "Know the first-year rate and the contract-defined methodology that determines the credited rate annually beginning in year two. May be worth considering when the client priority is: “I want some connection to future interest rates.”",
         },
       ],
@@ -208,7 +229,7 @@ const PRODUCT = {
       paragraphs: [
         "See what Harbourview MYGA offers today.",
         "Review current APYs by guarantee period and premium amount.",
-        "View Current Harbourview MYGA Rates.",
+        { text: "View Current Harbourview MYGA Rates.", style: { fontSize: 18, fontWeight: 600, color: "#1976A0", lineHeight: "29px" } },
         "Rates are subject to change until established according to the applicable contract and rate-lock provisions.",
       ],
     },
@@ -272,7 +293,7 @@ const PRODUCT = {
         "Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently.",
         "Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding your individual circumstances.",
         "Annuities are products of the insurance industry. They are not guaranteed by a bank or credit union, are not insured by the FDIC, NCUA/NCUSIF or any other federal government agency, are not deposits and may lose value.",
-        "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.",
+        { text: "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.", style: { lineHeight: "23.1px" } },
       ],
     },
   ],

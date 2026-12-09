@@ -8,14 +8,14 @@ const S = {
   eyebrowRow: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 },
   eyebrowLine: { width: 18, height: 1, background: '#2494C1', flexShrink: 0 },
   eyebrow: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' },
-  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(24px,2.6vw,34px)', color: '#0D1F4E', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0 },
-  sub: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: '12px 0 0', maxWidth: 720 },
-  body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#4A5568', lineHeight: 1.7, margin: 0 },
+  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(30px,2.6vw,34px)', color: '#1A2452', letterSpacing: '-0.02em', lineHeight: 1.18, margin: 0 },
+  sub: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: '24.75px', margin: '12px 0 0', maxWidth: 720 },
+  body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#4A5568', lineHeight: '23.1px', margin: 0 },
   card: { background: '#fff', border: '1px solid rgba(13,31,78,.09)', borderRadius: 12 },
   cardPad: { padding: '26px 28px' },
   itemTitle: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, color: '#0D1F4E', margin: 0 },
   quote: { fontFamily: 'var(--ov-ff-display)', fontStyle: 'italic', fontSize: 20, lineHeight: 1.35, color: '#0D1F4E', margin: 0 },
-  note: { fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: '#6B7280', lineHeight: 1.6, margin: 0 },
+  note: { fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: '#333333', lineHeight: '19.2px', margin: 0 },
 }
 
 function goHash(hash) {
@@ -31,7 +31,7 @@ function Head({ eyebrow, heading, sub, light }) {
           <span style={{ ...S.eyebrow, color: light ? '#70BABF' : '#2494C1' }}>{eyebrow}</span>
         </div>
       )}
-      <h2 style={{ ...S.h2, color: light ? '#F2FCFF' : '#0D1F4E' }}>{heading}</h2>
+      <h2 style={{ ...S.h2, color: light ? '#F2FCFF' : '#1A2452' }}>{heading}</h2>
       {sub && <p style={{ ...S.sub, color: light ? 'rgba(242,252,255,.7)' : '#4A5568' }}>{sub}</p>}
     </div>
   )
@@ -62,7 +62,7 @@ function Intro({ data }) {
       <div style={{ maxWidth: 780 }}>
         <Head eyebrow={data.eyebrow} heading={data.heading} />
         {data.paragraphs.map((p, i) => (
-          <p key={i} style={{ ...S.body, fontSize: 16, margin: '0 0 14px' }}>{p}</p>
+          <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: '27px', color: '#374151', margin: '0 0 14px' }}>{p}</p>
         ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginTop: 32 }} className="cmp-grid">
@@ -136,7 +136,7 @@ function Product({ data, index }) {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           {data.paragraphs.map((p, i) => (
-            <p key={i} style={{ ...S.body, fontSize: 15, margin: 0 }}>{p}</p>
+            <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: '26px', color: '#374151', margin: 0 }}>{p}</p>
           ))}
           {data.bullets && (
             <div style={{ ...S.card, ...S.cardPad, paddingTop: 18, paddingBottom: 18 }}>
@@ -177,7 +177,7 @@ function Foundation({ data }) {
       <div style={{ maxWidth: 820 }}>
         <Head eyebrow={data.eyebrow} heading={data.heading} />
         {data.paragraphs.map((p, i) => (
-          <p key={i} style={{ ...S.body, fontSize: 15, margin: '0 0 12px' }}>{p}</p>
+          <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: '26px', color: '#374151', margin: '0 0 12px' }}>{p}</p>
         ))}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14, marginTop: 28 }} className="cmp-grid">
@@ -298,7 +298,7 @@ function Decision({ data }) {
         <div>
           <Head eyebrow={data.eyebrow} heading={data.heading} light />
           {data.paragraphs.map((p, i) => (
-            <p key={i} style={{ ...S.body, fontSize: 15, color: 'rgba(242,252,255,.7)', margin: '0 0 12px' }}>{p}</p>
+            <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, lineHeight: '24px', color: 'rgba(242,252,255,.72)', margin: '0 0 12px' }}>{p}</p>
           ))}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -356,7 +356,7 @@ function Disclosures({ data }) {
   return (
     <Band>
       <div style={{ maxWidth: 1000 }}>
-        <div style={{ ...S.eyebrow, marginBottom: 12 }}>Important Information</div>
+        <div style={{ ...S.eyebrow, fontSize: 11, lineHeight: '17.6px', color: '#4A5568', marginBottom: 12 }}>Important Information</div>
         {data.paragraphs.map((p, i) => (
           <p key={i} style={{ ...S.note, margin: '0 0 10px' }}>{p}</p>
         ))}
@@ -386,18 +386,22 @@ export default function ComparisonPage({ page }) {
   const { hero, sections } = page
   let productIndex = 0
   return (
-    <main>
-      <PageHero
-        image={hero.image}
-        imgFocus={hero.imgFocus}
-        badge={hero.badge}
-        title={hero.title}
-        subtitle={hero.subtitle}
-        ctaPrimary={hero.ctaPrimary}
-        onPrimary={() => goHash(hero.primaryHash)}
-        ctaSecondary={hero.ctaSecondary}
-        onSecondary={() => goHash(hero.secondaryHash)}
-      />
+    <main className="cmp-page">
+      <div className="cmp-hero-match">
+        <PageHero
+          image={hero.image}
+          imgFocus={hero.imgFocus}
+          eyebrow={hero.badge}
+          title={hero.title}
+          titleStyle={{ fontSize: 'clamp(28px, 4vw, 54px)', lineHeight: '60px', maxWidth: 760 }}
+          subtitle={hero.subtitle}
+          ctaPrimary={hero.ctaPrimary}
+          onPrimary={() => goHash(hero.primaryHash)}
+          ctaSecondary={hero.ctaSecondary}
+          onSecondary={() => goHash(hero.secondaryHash)}
+          padding="20px 0 0"
+        />
+      </div>
       {sections.map((section, i) => {
         const Renderer = RENDERERS[section.type]
         if (!Renderer) return null

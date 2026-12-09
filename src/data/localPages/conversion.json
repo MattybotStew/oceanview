@@ -1,0 +1,29 @@
+{
+ "slug": "conversion",
+ "id": "conversion",
+ "title": "Conversion Page",
+ "hero": {
+  "title": "Conversion Page",
+  "lead": null,
+  "image": "/assets/local/conversion/hero-AdobeStock_332272301.jpeg"
+ },
+ "sections": [
+  {
+   "heading": "Thank You",
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "p",
+     "t": "Thank you for contacting us. Your inquiry has been received. Should you require further assistance, please do not hesitate to contact our Sales Desk at 1-833-656-7455"
+    },
+    {
+     "type": "link",
+     "t": "1-833-656-7455",
+     "href": "tel: 1-833-656-7455"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "blocksIn": 3
+}
