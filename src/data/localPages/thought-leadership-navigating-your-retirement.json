@@ -3,13 +3,14 @@
  "id": "thought-leadership-navigating-your-retirement",
  "title": "Thought Leadership - Navigating Your Retirement",
  "hero": {
-  "title": "What is the right product for\nNavigating your Retirement?",
-  "eyebrow": null,
-  "lead": null
+  "title": "What is the right product for Navigating your Retirement?",
+  "lead": null,
+  "image": "/assets/local/thought-leadership-navigating-your-retirement/hero-sales-tool.jpg"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -70,11 +71,11 @@
     },
     {
      "type": "p",
-     "t": "Disclosures: The Harbourview MYGA (Generic Policy Form ICC19 OLA SPDA) is a single premium deferred annuity. May not be available in all states. A.M. Best Rating as of November 1, 2023, subject to change. A (Excellent) rating is the third highest of fifteen possible rating classes for financial strength. Policy form numbers and provisions may vary. This material is a general description intended f"
+     "t": "Disclosures: The Harbourview MYGA (Generic Policy Form ICC19 OLA SPDA) is a single premium deferred annuity. May not be available in all states. A.M. Best Rating as of November 1, 2023, subject to change. A (Excellent) rating is the third highest of fifteen possible rating classes for financial strength. Policy form numbers and provisions may vary. This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is not providing investment advice for any individual or in any individual situation, and therefore nothing in this correspondenc"
     },
     {
      "type": "p",
-     "t": "While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist. In California, doing business as Oceanview Life and Annuity Insurance Company. Oceanview’s Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], product riders and state variations are issued by Oceanview Life and Annuity Company, Denver, CO (in CA d/b/a O"
+     "t": "While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist. In California, doing business as Oceanview Life and Annuity Insurance Company. Oceanview’s Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], product riders and state variations are issued by Oceanview Life and Annuity Company, Denver, CO (in CA d/b/a Oceanview Life and Annuity Insurance Company). Product features, limitations and availability may vary. Products not available in all states. Guarantees provided by annuities are subject to the financi"
     }
    ]
   }

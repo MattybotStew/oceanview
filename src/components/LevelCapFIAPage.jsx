@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  hideSidebarCta: true,
   ctaHeadingStyle: { fontWeight: 400 },
   category: "Fixed Indexed Annuity",
   categoryShort: "LevelCap™ FIA",
@@ -8,19 +9,9 @@ const PRODUCT = {
   heroTitle: "Steady cap. Full term.",
   heroSubtitle: "LevelCap Fixed Indexed Annuity is designed for clients who want principal protection and index-linked interest potential—with greater predictability around an important part of the interest-crediting formula. With selected Cap Rate Guarantee Strategies, the applicable cap rate is established at policy issue and remains unchanged for the full 5- or 7-year surrender-charge period. No annual cap re-declarations. No mid-term cap adjustments. The index can still perform differently from year to year. The amount of indexed interest credited is not guaranteed. The cap stays level.",
   tagline: "Steady cap. Full term. With selected Cap Rate Guarantee Strategies, the applicable cap rate is established at policy issue and remains unchanged for the full 5- or 7-year surrender-charge period.",
-  image: "assets/levelcap-hero.png",
+  image: "assets/local/levelcap/hero-asian-couple-ocean.webp",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current LevelCap FIA Rates",
-    sub: "Know an important crediting term from the start. For a selected Cap Rate Guarantee Strategy, the applicable cap is established at policy issue and remains unchanged for the full surrender-charge period. The cap establishes the maximum indexed interest that may be credited under the applicable strategy for a crediting period. It is not a guaranteed rate of return. Whether interest is credited depends on index performance and the terms of the strategy.",
-    terms: ["5-Year", "7-Year"],
-    rate: "X.XX%",
-    detail: "Current Guaranteed S&P 500® Annual Point-to-Point Cap Rate · placeholder, not a live rate",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",

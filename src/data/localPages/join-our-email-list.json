@@ -3,13 +3,14 @@
  "id": "join-our-email-list",
  "title": "Consumer Inquiry",
  "hero": {
-  "title": "Consumer Inquiry | Oceanview Life and Annuity Company",
-  "eyebrow": null,
-  "lead": "\"*\" indicates required fields"
+  "title": "Consumer Inquiry",
+  "lead": null,
+  "image": null
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -61,5 +62,5 @@
   }
  ],
  "images": [],
- "blocksIn": 13
+ "blocksIn": 11
 }

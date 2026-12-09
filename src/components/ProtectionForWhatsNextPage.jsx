@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 
 const S = {
-  h1:        { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(28px, 5.5vw, 63px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
+  h1:        { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 5.5vw, 63px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
   h2:        { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   h2Light:   { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   accent:    { fontStyle: 'italic', color: '#70BABF' },
@@ -123,7 +123,7 @@ export default function ProtectionForWhatsNextPage() {
               <Eyebrow light>Protection for What&rsquo;s Next</Eyebrow>
               <h1 className="ov-hero-title" style={S.h1}>
                 Better retirement conversations begin with{' '}
-                <em style={S.accent}>better questions.</em>
+                <em style={{ ...S.accent, fontStyle: 'normal' }}>better questions.</em>
               </h1>
               <div className="pwn-hero-body" style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: '58ch' }}>
                 <p style={{ ...S.bodyDark, fontSize: 'clamp(14px,1.4vw,17px)' }}>

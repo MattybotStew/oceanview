@@ -8,7 +8,7 @@ import HeroShaper from './HeroShaper.jsx'
 import { Activity, ClipboardCheck, SlidersHorizontal, Check } from 'lucide-react'
 
 const S = {
-  h1:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(28px, 5.5vw, 63px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
+  h1:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 5.5vw, 63px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
   h2:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   h2Light:  { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   accent:   { fontStyle: 'italic', color: '#70BABF' },
@@ -66,7 +66,7 @@ export default function RenewalRatesPage() {
             <div className="ov-hero-content" style={{ zIndex: 3 }}>
               <Eyebrow light>Harbourview FIA Renewal Experience</Eyebrow>
               <h1 className="ov-hero-title" style={S.h1}>
-                A Different Way to <em style={S.accent}>Compete</em>
+                A Different Way to <em style={{ ...S.accent, fontStyle: 'normal' }}>Compete</em>
               </h1>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: '58ch' }}>
                 <p style={{ ...S.bodyDark, fontSize: 'clamp(16px,1.5vw,18px)', fontWeight: 600, color: '#F2FCFF' }}>

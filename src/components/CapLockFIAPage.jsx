@@ -1,27 +1,18 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  hideSidebarCta: true,
   category: "Fixed Indexed Annuity",
   categoryShort: "CapLock™ FIA",
   name: "Oceanview CapLock™ Fixed Indexed Annuity",
   heroTitle: "Your cap. Your term. Locked.",
   heroSubtitle: "CapLock removes the uncertainty of changing caps by guaranteeing your declared cap rate for the entire surrender charge period.",
   tagline: "Your cap. Your term. Locked. CapLock removes the uncertainty of changing caps by guaranteeing your declared cap rate for the entire surrender charge period.",
-  image: "assets/caplock-hero.png",
+  image: "assets/local/caplock/hero-woman-biking-thailand.webp",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
   heroCtaSecondary: "Download Brochure",
   heroSecondaryHash: "brochures",
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current CapLock FIA Rates",
-    sub: "Declared cap for the S&P 500 Cap Rate Guarantee strategy. Both terms show the same placeholder until the live rate sheet is wired.",
-    terms: ["5-Year", "7-Year"],
-    rate: "X.XX%",
-    detail: "S&P 500 Cap Rate Guarantee · placeholder, not a live rate",
-    effectiveDate: "REPLACE FROM LIVE RATE SHEET — Effective date: Month DD, YYYY",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -237,6 +228,7 @@ const PRODUCT = {
       { title: "Joint and Last Survivor",          body: "Payments continue during the lifetime of the annuitant and a designated second person. If both pass within 120 monthly periods of payments beginning, the remaining guaranteed payments continue to the beneficiary." },
     ],
     disclaimer: "*Once annuity payments have begun, no changes can be made. Product features and availability may vary by state. Not available in New York or Vermont. ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY FDIC OR NCUA/NCUSIF. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. NOT INSURED BY ANY FEDERAL GOVERNMENT AGENCY. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM-PAYING ABILITY OF THE ISSUING INSURANCE COMPANY. Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202. © 2026 Oceanview Life and Annuity Company. All Rights Reserved.",
+    disclaimerStyle: { fontSize: 12, lineHeight: "19.2px" },
   },
 
   cta: {

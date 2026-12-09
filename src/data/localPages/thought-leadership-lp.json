@@ -4,12 +4,13 @@
  "title": "Thought Leadership",
  "hero": {
   "title": "Thought Leadership",
-  "eyebrow": null,
-  "lead": null
+  "lead": null,
+  "image": "/assets/local/thought-leadership-lp/hero-thought-leadership.jpg"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -29,7 +30,7 @@
     },
     {
      "type": "p",
-     "t": "Trust is paramount when planning for the future, especially when considering the legacy one wishes to leave. Oceanview Life and Annuity establishes trust through transparency, personalized solutions, and a commitment to the long-term success of its clients. As a trusted partner, Oceanview collaborates with individuals to navigate the complexities of retirement planning, ensuring that their legacy "
+     "t": "Trust is paramount when planning for the future, especially when considering the legacy one wishes to leave. Oceanview Life and Annuity establishes trust through transparency, personalized solutions, and a commitment to the long-term success of its clients. As a trusted partner, Oceanview collaborates with individuals to navigate the complexities of retirement planning, ensuring that their legacy aspirations align seamlessly with their financial strategy."
     },
     {
      "type": "sub",
@@ -45,7 +46,7 @@
     },
     {
      "type": "p",
-     "t": "Leaving a legacy involves careful consideration of various factors, from estate planning to charitable giving. Oceanview Life provides valuable insights and knowledge to help individuals navigate this complex landscape. By leveraging the expertise of financial professionals and incorporating annuities into their retirement plan, individuals can enhance their ability to leave a meaningful and endur"
+     "t": "Leaving a legacy involves careful consideration of various factors, from estate planning to charitable giving. Oceanview Life provides valuable insights and knowledge to help individuals navigate this complex landscape. By leveraging the expertise of financial professionals and incorporating annuities into their retirement plan, individuals can enhance their ability to leave a meaningful and enduring legacy."
     },
     {
      "type": "sub",
@@ -53,7 +54,7 @@
     },
     {
      "type": "p",
-     "t": "John and Betty have just entered their late 70’s. John and Betty have had a great life so far. Unfortunately, both have had some health issues over the last few years and this has made them unable to qualify for a single premium life policy. They meet with their financial advisor Tom, who discusses the various options at Oceanview. John and Betty have $100,000 that they can invest. With Tom’s guid"
+     "t": "John and Betty have just entered their late 70’s. John and Betty have had a great life so far. Unfortunately, both have had some health issues over the last few years and this has made them unable to qualify for a single premium life policy. They meet with their financial advisor Tom, who discusses the various options at Oceanview. John and Betty have $100,000 that they can invest. With Tom’s guidance, they decided to invest $100,000 into the 10-year Harbourview FIA. Follow their story to learn more."
     },
     {
      "type": "sub",
@@ -65,11 +66,11 @@
     },
     {
      "type": "p",
-     "t": "Leaving a legacy is a multifaceted endeavor that requires careful planning, trust in one’s financial partner, and a commitment to lifelong learning. Oceanview Life and Annuity stands as a beacon of trust, offering a range of services that align with the aspirations of those entering retirement. By weaving together the threads of trust, partnership, longevity, and knowledge, individuals can confide"
+     "t": "Leaving a legacy is a multifaceted endeavor that requires careful planning, trust in one’s financial partner, and a commitment to lifelong learning. Oceanview Life and Annuity stands as a beacon of trust, offering a range of services that align with the aspirations of those entering retirement. By weaving together the threads of trust, partnership, longevity, and knowledge, individuals can confidently shape a legacy that extends far beyond their lifetime. As retirement unfolds, trust in Oceanview Life and Annuity to become not just a financial partner but a steward in the journey toward leavin"
     },
     {
      "type": "p",
-     "t": "Disclosures: This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is providing investment advice for any individual or in any individual situation, and therefore nothing in this should be read as investment advice. Please reach out to your financial professional if you have any questions. May not be available in all states. Policy "
+     "t": "Disclosures: This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is providing investment advice for any individual or in any individual situation, and therefore nothing in this should be read as investment advice. Please reach out to your financial professional if you have any questions. May not be available in all states. Policy form numbers and provisions may vary. Rates are guaranteed depending on the guarantee period selected at policy issue. Within 30 days prior to the end of the Initial Interest Guarantee Period, we will"
     },
     {
      "type": "p",
@@ -83,5 +84,5 @@
   }
  ],
  "images": [],
- "blocksIn": 20
+ "blocksIn": 19
 }

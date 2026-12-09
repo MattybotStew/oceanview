@@ -4,96 +4,40 @@
  "title": "MSCI World FIA Crediting Strategy",
  "hero": {
   "title": "Global growth potential with principal protection.",
-  "eyebrow": null,
-  "lead": null
+  "lead": "With the MSCI World Crediting Strategy from Oceanview Life and Annuity Company, we continue our commitment to offering options designed to help today's retiree or pre-retiree pursue growth opportunities while helping to protect principal, subject to product terms and limitations.",
+  "image": "/assets/local/products-msci-world-fixed-indexed-annuity/hero-asian_couple_sitting_on_bench_taking_a_selfie_fixed_annuity_index_retirement_solutions-copy.webp"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
-    {
-     "type": "eyebrow",
-     "t": "MSCI WORLD FIA CREDITING STRATEGY"
-    },
-    {
-     "type": "p",
-     "t": "With the MSCI World Crediting Strategy from Oceanview Life and Annuity Company, we continue our commitment to offering options designed to help today's retiree or pre-retiree pursue growth opportunities while helping to protect principal, subject to product terms and limitations."
-    },
     {
      "type": "link",
      "t": "Contact Us",
      "href": "/contact/"
-    },
-    {
-     "type": "eyebrow",
-     "t": "ABOUT THE INDEX"
     }
    ]
   },
   {
    "heading": "MSCI World FIA Crediting Strategy.",
+   "eyebrow": "ABOUT THE INDEX",
    "items": [
     {
      "type": "p",
-     "t": "The MSCI World Index tracks large- and mid-cap companies across 23 developed countries, representing a broad cross-section of the global economy, with exposure to over 1,300 companies. A crediting strategy linked to the MSCI World Index offers interest crediting potential tied to global market performance, providing diversification beyond the U.S. while maintaining principal protection from market"
+     "t": "The MSCI World Index tracks large- and mid-cap companies across 23 developed countries, representing a broad cross-section of the global economy, with exposure to over 1,300 companies. A crediting strategy linked to the MSCI World Index offers interest crediting potential tied to global market performance, providing diversification beyond the U.S. while maintaining principal protection from market downturns."
     },
     {
      "type": "link",
      "t": "Download PDF",
      "href": "//oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000004OjMg/axrPMyxR9jEoW.nP7bbkufiOE6HLcUXjloKQ3XBAIR4"
-    },
-    {
-     "type": "link",
-     "t": "Contract Features",
-     "href": "#"
-    },
-    {
-     "type": "link",
-     "t": "Crediting Strategies",
-     "href": "#"
-    },
-    {
-     "type": "link",
-     "t": "Riders",
-     "href": "#"
-    },
-    {
-     "type": "link",
-     "t": "Terms",
-     "href": "#"
-    },
-    {
-     "type": "link",
-     "t": "Settlement",
-     "href": "#"
-    },
-    {
-     "type": "sub",
-     "t": "Contract Features"
-    },
-    {
-     "type": "link",
-     "t": "Contract Features",
-     "href": "#pdt-contract-features"
-    },
-    {
-     "type": "eyebrow",
-     "t": "SPECIFICATIONS"
     }
    ]
   },
   {
    "heading": "Contract features of the Fixed Indexed Annuity",
+   "eyebrow": "SPECIFICATIONS",
    "items": [
-    {
-     "type": "sub",
-     "t": "Crediting Strategies"
-    },
-    {
-     "type": "link",
-     "t": "Crediting Strategies",
-     "href": "#pdt-crediting-strategies"
-    },
     {
      "type": "p",
      "t": "Growth Approach"
@@ -102,6 +46,7 @@
   },
   {
    "heading": "Crediting strategies of the Fixed Indexed Annuity",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
@@ -113,15 +58,6 @@
      "href": "//oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000004OjMg/axrPMyxR9jEoW.nP7bbkufiOE6HLcUXjloKQ3XBAIR4"
     },
     {
-     "type": "sub",
-     "t": "Riders"
-    },
-    {
-     "type": "link",
-     "t": "Riders",
-     "href": "#pdt-riders"
-    },
-    {
      "type": "p",
      "t": "Included Riders"
     }
@@ -129,10 +65,11 @@
   },
   {
    "heading": "Riders of the Fixed Indexed Annuity",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
-     "t": "Nursing Home Confinement:* After the first contract anniversary, if the contract owner is confined to a nursing home, any applicable MVA or surrender charges will be waived on any withdrawal. Nursing home confinement is defined as at least 90 consecutive days, or at least 90 days with no more than a 6-month break in confinement. Confinement must be prescribed by a qualified physician and be medica"
+     "t": "Nursing Home Confinement:* After the first contract anniversary, if the contract owner is confined to a nursing home, any applicable MVA or surrender charges will be waived on any withdrawal. Nursing home confinement is defined as at least 90 consecutive days, or at least 90 days with no more than a 6-month break in confinement. Confinement must be prescribed by a qualified physician and be medically necessary. Proof must be furnished during confinement or within 90 days after. No charge."
     },
     {
      "type": "p",
@@ -143,15 +80,6 @@
      "t": "*Waiver of surrender and MVA charges based on final review of claim."
     },
     {
-     "type": "sub",
-     "t": "Terms"
-    },
-    {
-     "type": "link",
-     "t": "Terms",
-     "href": "#pdt-terms"
-    },
-    {
      "type": "p",
      "t": "Contract Terms"
     }
@@ -159,23 +87,15 @@
   },
   {
    "heading": "Terms of the Fixed Indexed Annuity",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
-     "t": "Spousal Continuation: This option allows one spouse to continue the other spouse’s contract as the new annuitant. In the event of the death of one spouse, contracts that are jointly owned by spouses, or a single-owner contract with a sole spouse beneficiary, allow the surviving spouse to assume all rights to the initial agreement — continuing the contract, collecting remaining payments and death b"
+     "t": "Spousal Continuation: This option allows one spouse to continue the other spouse’s contract as the new annuitant. In the event of the death of one spouse, contracts that are jointly owned by spouses, or a single-owner contract with a sole spouse beneficiary, allow the surviving spouse to assume all rights to the initial agreement — continuing the contract, collecting remaining payments and death benefits, and choosing beneficiaries, subject to certain conditions. This preserves tax-deferred status and long-term financial stability."
     },
     {
      "type": "p",
      "t": "*For most states, Harbourview FIA Policy Form: ICC19OLASPDA. Product features, options, form numbers and availability may vary by state. This is a brief description meant for informational purposes only and is not individualized investment or financial advice."
-    },
-    {
-     "type": "sub",
-     "t": "Settlement Options"
-    },
-    {
-     "type": "link",
-     "t": "Settlement Options",
-     "href": "#pdt-settlement"
     },
     {
      "type": "p",
@@ -185,6 +105,7 @@
   },
   {
    "heading": "Settlement options of the Fixed Indexed Annuity",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
@@ -205,15 +126,12 @@
     {
      "type": "p",
      "t": "*Once annuity payments have begun, no changes can be made."
-    },
-    {
-     "type": "eyebrow",
-     "t": "GET STARTED"
     }
    ]
   },
   {
    "heading": "Download our Client Brochure.",
+   "eyebrow": "GET STARTED",
    "items": [
     {
      "type": "p",
@@ -223,139 +141,10 @@
      "type": "link",
      "t": "Download",
      "href": "//oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1C/vkXAPnkLEirSCD4ixkqBIUACGzeyl86VKP05hTpLlLw"
-    },
-    {
-     "type": "link",
-     "t": "Nasdaq-100 Crediting Strategy (FIA)",
-     "href": "/products/nasdaq-100-fixed-indexed-annuity/"
-    },
-    {
-     "type": "sub",
-     "t": "Nasdaq-100 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "link",
-     "t": "Russell 2000 Crediting Strategy (FIA)",
-     "href": "/products/russell-2000-fixed-indexed-annuity/"
-    },
-    {
-     "type": "sub",
-     "t": "Russell 2000 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "link",
-     "t": "Harbourview (MYGA)",
-     "href": "/products/harbourview-fixed-annuity-series/"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (MYGA)"
-    },
-    {
-     "type": "link",
-     "t": "Sky Harbourview (MYGA)",
-     "href": "/products/sky-harbourview-fixed-annuity-series/"
-    },
-    {
-     "type": "sub",
-     "t": "Sky Harbourview (MYGA)"
-    },
-    {
-     "type": "link",
-     "t": "Harbourview (FIA)",
-     "href": "/products/harbourview-fixed-indexed-annuity/"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (FIA)"
-    },
-    {
-     "type": "link",
-     "t": "S&P 500 Crediting Strategy (FIA)",
-     "href": "/products/sp-500-fixed-indexed-annuity/"
-    },
-    {
-     "type": "sub",
-     "t": "S&P 500 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "sub",
-     "t": "Nasdaq-100 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "sub",
-     "t": "Russell 2000 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (MYGA)"
-    },
-    {
-     "type": "sub",
-     "t": "Sky Harbourview (MYGA)"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (FIA)"
-    },
-    {
-     "type": "sub",
-     "t": "S&P 500 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "sub",
-     "t": "Nasdaq-100 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "sub",
-     "t": "Russell 2000 Crediting Strategy (FIA)"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "2"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "3"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "4"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "5"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "6"
-     ]
     }
    ]
   }
  ],
- "images": [
-  "/assets/local/products-msci-world-fixed-indexed-annuity/01-box-image5.jpg",
-  "/assets/local/products-msci-world-fixed-indexed-annuity/02-Box-Image6.jpg",
-  "/assets/local/products-msci-world-fixed-indexed-annuity/03-Box1-Image.jpg",
-  "/assets/local/products-msci-world-fixed-indexed-annuity/04-Box2-Image.jpg",
-  "/assets/local/products-msci-world-fixed-indexed-annuity/05-Box3-Image.jpg",
-  "/assets/local/products-msci-world-fixed-indexed-annuity/06-box-image4.png"
- ],
- "blocksIn": 89
+ "images": [],
+ "blocksIn": 44
 }

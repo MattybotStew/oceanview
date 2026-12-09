@@ -120,7 +120,7 @@ function CompactHero({ hero }) {
             <Eyebrow>{hero.eyebrow}</Eyebrow>
             <h1 id="pm-hero-title" className="pm-hero__title" style={{ ...S.h2, marginTop: 10 }}>
               {hero.title}{' '}
-              <em style={S.accentDark}>{hero.titleAccent}</em>
+              <em style={{ ...S.accentDark, fontStyle: 'normal' }}>{hero.titleAccent}</em>
             </h1>
             <p className="pm-hero__lede" style={{ ...S.body }}>{hero.subtitle}</p>
             {hero.productsLine && (

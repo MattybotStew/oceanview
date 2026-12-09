@@ -56,7 +56,12 @@ export default function LocalPage({ data }) {
   const { hero, sections, images } = data
   return (
     <main>
-      <PageHero title={hero.title} subtitle={hero.lead || undefined} padding="40px 0 0" />
+      <PageHero
+        image={hero.image ? import.meta.env.BASE_URL + hero.image.replace(/^\//, '') : undefined}
+        title={hero.title}
+        subtitle={hero.lead || undefined}
+        padding="40px 0 0"
+      />
       {images && images.length > 0 && (
         <section style={S.section}>
           <div className="ov-container">
@@ -69,6 +74,7 @@ export default function LocalPage({ data }) {
       {sections.map((s, si) => (
         <section key={si} style={si % 2 === 0 ? S.section : S.tint}>
           <div className="ov-container">
+            {s.eyebrow && <div style={S.eyebrow}>{s.eyebrow}</div>}
             {s.heading && <h2 style={S.h2}>{s.heading}</h2>}
             {s.items.map((item, i) => <Item key={i} item={item} />)}
           </div>

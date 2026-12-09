@@ -72,6 +72,7 @@ import RatesPage from './RatesPage.jsx'
 import { mygaComparison, fiaComparison } from '../data/comparisons.js'
 import LocalPage from './LocalPage.jsx'
 import { LOCAL_PAGES } from '../data/localPages/index.js'
+import MsciWorldPage from './MsciWorldPage.jsx'
 
 const STUB_ROUTES = {
   // Top-level nav
@@ -276,6 +277,7 @@ export default function Page() {
   };
 
   const renderPage = () => {
+    if (route === 'msci-world-fixed-indexed-annuity') return <MsciWorldPage />;
     if (LOCAL_PAGES[route]) return <LocalPage data={LOCAL_PAGES[route]} />;
     if (STUB_ROUTES[route]) {
       const { title, eyebrow } = STUB_ROUTES[route];

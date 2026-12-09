@@ -20,7 +20,7 @@ import { Download, Check } from 'lucide-react'
 
 const S = {
   h1: {
-    fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(28px, 5.5vw, 63px)',
+    fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 5.5vw, 63px)',
     color: '#F2FCFF', lineHeight: 1.08, margin: 0,
   },
   h2: {
@@ -208,7 +208,7 @@ export default function AlzheimersAwarenessPage() {
             <div className="ov-hero-content" style={{ zIndex: 3 }}>
               <Eyebrow light>Alzheimer&rsquo;s &amp; Dementia &middot; Consumer Guide</Eyebrow>
               <h1 className="ov-hero-title" style={S.h1}>
-                Planning Ahead for <em style={S.accent}>Alzheimer&rsquo;s and Dementia.</em>
+                Planning Ahead for <em style={{ ...S.accent, fontStyle: 'normal' }}>Alzheimer&rsquo;s and Dementia.</em>
               </h1>
               <div className="pwn-hero-body" style={{ display: 'flex', flexDirection: 'column', gap: 14, maxWidth: '60ch' }}>
                 <p style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(20px,2.2vw,28px)', color: '#F2FCFF', lineHeight: 1.25, margin: 0 }}>

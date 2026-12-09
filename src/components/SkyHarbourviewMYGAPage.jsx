@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",
   categoryShort: "Sky Harbourview MYGA",
   name: "Sky Harbourview Multi-Year Guaranteed Annuity",
@@ -8,7 +9,7 @@ const PRODUCT = {
   heroSubtitle: "Sky Harbourview Multi-Year Guaranteed Annuity provides a guaranteed interest rate for the guarantee period selected at issue—helping give a portion of retirement savings a more predictable accumulation path.",
   tagline: "Multi-year rate certainty through participating banks and credit unions.",
   insertAfter: { howItWorks: ["riders"] },
-  image: "assets/couple-walking.png",
+  image: "assets/local/sky-harbourview-myga/hero-south-east-asian-couple.jpg",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
   heroCtaSecondary: "Download Product Brochure",
@@ -36,16 +37,6 @@ const PRODUCT = {
     { value: "1%",            label: "Min. Guaranteed Rate", sectionId: "current-rates" },
     { value: "A (Excellent)", label: "A.M. Best Rating",     sectionId: "why-oceanview" },
   ],
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current Sky Harbourview MYGA Rates",
-    sub: "Lock in a guaranteed rate for a defined period.",
-    terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
-    rate: "X.XX%",
-    detail: "Current APY. The applicable crediting rate is established at policy issue for the guarantee period selected. At the end of the guarantee period, a new renewal rate may apply. The minimum guaranteed crediting rate is 1%. View All Sky Harbourview Rates.",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -104,6 +95,7 @@ const PRODUCT = {
     sub: "Sky Harbourview may be worth discussing if you find yourself saying: “I want to know what this money will earn for the next several years.” The fit depends on your broader financial situation, time horizon, liquidity needs and retirement objectives.",
     worthExploring: {
       heading: "You may value",
+      headingStyle: { fontSize: 10, lineHeight: "16px", letterSpacing: "1.2px", textTransform: "uppercase", color: "#2494C1" },
       bullets: [
         "A guaranteed interest rate for a defined period",
         "Principal protection from direct stock-market losses",
@@ -294,7 +286,7 @@ const PRODUCT = {
         "The applicable crediting rate is established at policy issue for the guarantee period selected. At the end of a guarantee period, a new renewal rate may apply. Future renewal rates are not known in advance and may be higher or lower than the initial rate, subject to applicable contractual guarantees.",
         "The Terminal Illness and Nursing Home Confinement Waivers are subject to the eligibility requirements, definitions, timing provisions and documentation requirements stated in the contract.",
         "Guarantees are subject to the claims-paying ability of Oceanview Life and Annuity Company.",
-        "Withdrawals in excess of applicable free partial withdrawal amounts may be subject to surrender charges and a Market Value Adjustment. An MVA may increase or decrease the amount received depending on market interest-rate changes and the contract formula. MVA provisions do not apply in California.",
+        { text: "Withdrawals in excess of applicable free partial withdrawal amounts may be subject to surrender charges and a Market Value Adjustment. An MVA may increase or decrease the amount received depending on market interest-rate changes and the contract formula. MVA provisions do not apply in California.", style: { lineHeight: "23.1px" } },
         "Withdrawals reduce contract value and may reduce future interest or other contract benefits. Taxable distributions may be subject to ordinary income tax. Certain taxable distributions before age 59½ may also be subject to an additional federal tax unless an exception applies.",
         "Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently.",
         "Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding your individual circumstances.",

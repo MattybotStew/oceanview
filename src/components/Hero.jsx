@@ -59,7 +59,7 @@ const heroStyles = {
   },
   h1: {
     fontFamily: "var(--ov-ff-display)",
-    fontWeight: 800,
+    fontWeight: 400,
     fontSize: "clamp(28px, 8vw, 63px)",
     lineHeight: 1.1,
     color: "#F2FCFF",
@@ -241,13 +241,13 @@ export default function Hero({ onPrimary, onSecondary, staticSlide, slideOverrid
                 {line}
                 {!isLast && <br />}
                 {isLast && inlineAccent && (
-                  <> <em style={{ fontStyle: 'italic', color: '#70BABF' }}>{slide.titleAccent}</em></>
+                  <> <em style={{ fontStyle: 'normal', color: '#70BABF' }}>{slide.titleAccent}</em></>
                 )}
               </span>
             )
           })}
           {slide.titleAccent && !slide.inlineAccent ? (
-            <em style={{ fontStyle: 'italic', color: '#70BABF' }}>{slide.titleAccent}</em>
+            <em style={{ fontStyle: 'normal', color: '#70BABF' }}>{slide.titleAccent}</em>
           ) : null}
         </h1>
         <p style={heroStyles.body}>{slide.body}</p>

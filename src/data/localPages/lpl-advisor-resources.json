@@ -3,48 +3,29 @@
  "id": "lpl-advisor-resources",
  "title": "LPL Advisor Resources",
  "hero": {
-  "title": "Strength.\nSimplicity.\nCompetitive Value.",
-  "eyebrow": null,
-  "lead": null
+  "title": "Strength. Simplicity. Competitive Value.",
+  "lead": "Dependable retirement solutions built to perform — and simple enough to explain in any client meeting.",
+  "image": "/assets/local/lpl-advisor-resources/hero-Oceanview_two-women-hiking-in-the-woods-fia-account-myga-rates.webp"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
-    {
-     "type": "eyebrow",
-     "t": "FOR LPL FINANCIAL ADVISORS"
-    },
-    {
-     "type": "p",
-     "t": "Dependable retirement solutions built to perform — and simple enough to explain in any client meeting."
-    },
     {
      "type": "link",
      "t": "Explore Products",
      "href": "/products/"
-    },
-    {
-     "type": "link",
-     "t": "Download Resources",
-     "href": "#advisor-resources"
-    },
-    {
-     "type": "eyebrow",
-     "t": "FEATURED PRODUCTS"
     }
    ]
   },
   {
    "heading": "Annuity solutions for every retirement goal.",
+   "eyebrow": "FEATURED PRODUCTS",
    "items": [
     {
      "type": "p",
      "t": "Whether your client is focused on predictable guaranteed growth or index-linked upside with principal protection, Oceanview has a solution built for them."
-    },
-    {
-     "type": "eyebrow",
-     "t": "FIXED INDEXED ANNUITY"
     },
     {
      "type": "sub",
@@ -60,10 +41,6 @@
      "href": "/products/harbourview-fixed-indexed-annuity/"
     },
     {
-     "type": "eyebrow",
-     "t": "MULTI-YEAR GUARANTEED ANNUITY"
-    },
-    {
      "type": "sub",
      "t": "Horizon MYGA"
     },
@@ -75,23 +52,16 @@
      "type": "link",
      "t": "Learn More About MYGAs",
      "href": "/products/oceanview-horizon/"
-    },
-    {
-     "type": "eyebrow",
-     "t": "WHY OCEANVIEW"
     }
    ]
   },
   {
    "heading": "Built for advisors who expect more.",
+   "eyebrow": "WHY OCEANVIEW",
    "items": [
     {
      "type": "p",
      "t": "We focus exclusively on fixed annuity solutions — every product, every rate, and every service decision reflects a singular commitment to the retirement market."
-    },
-    {
-     "type": "eyebrow",
-     "t": "FOUNDATION"
     },
     {
      "type": "sub",
@@ -102,20 +72,12 @@
      "t": "An A (Excellent) A.M. Best rating backed by the capital strength of Bayview Asset Management."
     },
     {
-     "type": "eyebrow",
-     "t": "CLARITY"
-    },
-    {
      "type": "sub",
      "t": "Transparent by Design"
     },
     {
      "type": "p",
      "t": "Clear terms, no hidden fees, transparent renewal rates — your clients always know what to expect."
-    },
-    {
-     "type": "eyebrow",
-     "t": "PERFORMANCE"
     },
     {
      "type": "sub",
@@ -126,25 +88,18 @@
      "t": "Top-tier crediting strategies across fixed and indexed products, consistently among the industry's best."
     },
     {
-     "type": "eyebrow",
-     "t": "SERVICE"
-    },
-    {
      "type": "sub",
      "t": "Advisor-First Support"
     },
     {
      "type": "p",
      "t": "Fast, responsive, and built around you — from case design to in-force policy service."
-    },
-    {
-     "type": "eyebrow",
-     "t": "CASE STUDY"
     }
    ]
   },
   {
    "heading": "How John and Betty protected their savings — while still growing what matters most.",
+   "eyebrow": "CASE STUDY",
    "items": [
     {
      "type": "p",
@@ -154,15 +109,12 @@
      "type": "link",
      "t": "Read Their Story",
      "href": "/case-studies/"
-    },
-    {
-     "type": "eyebrow",
-     "t": "ADVISOR RESOURCES"
     }
    ]
   },
   {
    "heading": "Everything you need to close.",
+   "eyebrow": "ADVISOR RESOURCES",
    "items": [
     {
      "type": "p",
@@ -233,15 +185,12 @@
      "type": "link",
      "t": "WHOLESALER MAP Simplicity Wholesaler Map",
      "href": "/annuity-brochures-applications-forms/"
-    },
-    {
-     "type": "eyebrow",
-     "t": "GET IN TOUCH"
     }
    ]
   },
   {
    "heading": "Ready to bring Oceanview to your clients?",
+   "eyebrow": "GET IN TOUCH",
    "items": [
     {
      "type": "p",

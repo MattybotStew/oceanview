@@ -4,12 +4,13 @@
  "title": "Webinar Karen Hao",
  "hero": {
   "title": "AI, Trust, And The Future Of Advice",
-  "eyebrow": null,
-  "lead": "An Exclusive Live Webinar with Karen Hao, Author of Empire of AI"
+  "lead": "An Exclusive Live Webinar with Karen Hao, Author of Empire of AI",
+  "image": null
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -76,7 +77,7 @@
     },
     {
      "type": "p",
-     "t": "The Harbourview FIA (Policy Form ICC19 OLA FIA), and any variations is a single premium deferred annuity, and may not be available in all states. Annuities issued by Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202. www.oceanviewstg.wpengine.com. A.M. Best Rating as of November 1, 2023, is subject to change. A (Excellent) rating is third highest of fifteen possible r"
+     "t": "The Harbourview FIA (Policy Form ICC19 OLA FIA), and any variations is a single premium deferred annuity, and may not be available in all states. Annuities issued by Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202. www.oceanviewstg.wpengine.com. A.M. Best Rating as of November 1, 2023, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. This material is a general description intended for general public, educational use. Refer to the product disclosure and related documents for more information or"
     },
     {
      "type": "p",

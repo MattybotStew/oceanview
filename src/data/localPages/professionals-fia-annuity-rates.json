@@ -4,12 +4,13 @@
  "title": "Introductory Harbourview FIA Rates",
  "hero": {
   "title": "Explore Our Harbourview FIA Rates",
-  "eyebrow": null,
-  "lead": null
+  "lead": null,
+  "image": null
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -24,10 +25,12 @@
   },
   {
    "heading": "Fixed Interest Strategy",
+   "eyebrow": null,
    "items": []
   },
   {
    "heading": "8.50% Fixed Rate*",
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -37,6 +40,7 @@
   },
   {
    "heading": "7.50% Fixed Rate*",
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -46,16 +50,12 @@
   },
   {
    "heading": "4.00% Fixed Rate",
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
      "t": "5-Year Harbourview Fixed Indexed Annuity"
-    }
-   ]
-  },
-  {
-   "heading": "4.00% Fixed Rate",
-   "items": [
+    },
     {
      "type": "sub",
      "t": "3 -Year Harbourview Fixed Indexed Annuity"
@@ -64,10 +64,12 @@
   },
   {
    "heading": "Cap Rate Strategies",
+   "eyebrow": null,
    "items": []
   },
   {
    "heading": "9.50%",
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -77,6 +79,7 @@
   },
   {
    "heading": "9.00%",
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -86,6 +89,7 @@
   },
   {
    "heading": "9.25%",
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -95,6 +99,7 @@
   },
   {
    "heading": "7.50%",
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -118,6 +123,7 @@
   },
   {
    "heading": "Take The Uncertainty Out Of Your Saving Strategy. Set Your Sights On Guaranteed Returns With Oceanview Life And Annuity.",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
@@ -125,15 +131,15 @@
     },
     {
      "type": "p",
-     "t": "Oceanview’s Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], product riders, and state variations are issued by Oceanview Life and Annuity Company, Denver, CO (in CA d/b/a Oceanview Life and Annuity Insurance Company). Product features, limitations, and availability may vary. Products not available in all states. Guarantees provided by annuities are subject to the financial strength "
+     "t": "Oceanview’s Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], product riders, and state variations are issued by Oceanview Life and Annuity Company, Denver, CO (in CA d/b/a Oceanview Life and Annuity Insurance Company). Product features, limitations, and availability may vary. Products not available in all states. Guarantees provided by annuities are subject to the financial strength and claims paying ability of the issuing insurance company. This material is a general description intended for public use. You should consult with your agent or other financial professional to determ"
     },
     {
      "type": "p",
-     "t": "Premium that is allocated to the Fixed Strategy will be credited with a fixed interest rate that is declared by the Company and guaranteed for ONLY the FIRST Contract Year. This interest rate can change each Contract Year and is guaranteed to never be less than the Minimum Guaranteed Interest Rate shown on your contract’s annuity schedule. Interest is compounded daily and is credited based on a fi"
+     "t": "Premium that is allocated to the Fixed Strategy will be credited with a fixed interest rate that is declared by the Company and guaranteed for ONLY the FIRST Contract Year. This interest rate can change each Contract Year and is guaranteed to never be less than the Minimum Guaranteed Interest Rate shown on your contract’s annuity schedule. Interest is compounded daily and is credited based on a fixed interest rate that is declared annually. This strategy is not linked to the movement of an external market index."
     },
     {
      "type": "p",
-     "t": "ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. NOT INSURED BY ANY FEDERAL GOVERNMENT AGENCY. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. This brochure contains highlights only — for a full explanation of these annuities, please refer to your product disclos"
+     "t": "ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. NOT INSURED BY ANY FEDERAL GOVERNMENT AGENCY. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. This brochure contains highlights only — for a full explanation of these annuities, please refer to your product disclosure which along with your contract, provides more detailed product information, including all charges or limitations."
     },
     {
      "type": "sub",

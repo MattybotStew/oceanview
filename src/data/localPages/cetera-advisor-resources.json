@@ -4,29 +4,13 @@
  "title": "Cetera Advisor Resources",
  "hero": {
   "title": "Cetera Advisor Resources",
-  "eyebrow": null,
-  "lead": null
+  "lead": "Customized product materials, rate schedules, and marketing support for Cetera Financial Network advisors.",
+  "image": null
  },
  "sections": [
   {
-   "heading": null,
-   "items": [
-    {
-     "type": "eyebrow",
-     "t": "PARTNER RESOURCES"
-    },
-    {
-     "type": "p",
-     "t": "Customized product materials, rate schedules, and marketing support for Cetera Financial Network advisors."
-    },
-    {
-     "type": "eyebrow",
-     "t": "CETERA RESOURCES"
-    }
-   ]
-  },
-  {
    "heading": "Featured Cetera Materials",
+   "eyebrow": "CETERA RESOURCES",
    "items": [
     {
      "type": "p",
@@ -70,15 +54,12 @@
      "type": "link",
      "t": "Contact Team",
      "href": "/contact/"
-    },
-    {
-     "type": "eyebrow",
-     "t": "PARTNER WITH US"
     }
    ]
   },
   {
    "heading": "Expand your annuity business",
+   "eyebrow": "PARTNER WITH US",
    "items": [
     {
      "type": "p",

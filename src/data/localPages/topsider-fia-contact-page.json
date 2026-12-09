@@ -3,13 +3,14 @@
  "id": "topsider-fia-contact-page",
  "title": "Topsider FIA Contact Page",
  "hero": {
-  "title": "Topsider FIA Contact Page - Oceanview®️",
-  "eyebrow": null,
-  "lead": null
+  "title": "Topsider FIA Contact Page",
+  "lead": null,
+  "image": "/assets/local/topsider-fia-contact-page/hero-Enhance-Your-Growth-Potential-Sailboat-e1717695748128.jpg"
  },
  "sections": [
   {
    "heading": "Want More Information?",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
@@ -19,5 +20,5 @@
   }
  ],
  "images": [],
- "blocksIn": 3
+ "blocksIn": 2
 }

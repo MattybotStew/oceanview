@@ -8,7 +8,7 @@ import { Check } from 'lucide-react'
 const S = {
   h1: {
     fontFamily: 'var(--ov-ff-display)',
-    fontWeight: 800,
+    fontWeight: 400,
     fontSize: 'clamp(28px, 5.5vw, 63px)',
     color: '#F2FCFF',
     lineHeight: 1.1,
@@ -254,7 +254,7 @@ export default function NationalSeniorGamesPage() {
               <Eyebrow light>National Senior Games Association</Eyebrow>
               <h1 className="ov-hero-title" style={S.h1}>
                 Celebrating the{' '}
-                <em style={S.accent}>Long Game</em>
+                <em style={{ ...S.accent, fontStyle: 'normal' }}>Long Game</em>
               </h1>
               <p style={{ ...S.bodyDark, maxWidth: '48ch', fontSize: 'clamp(14px,1.4vw,17px)' }}>
                 Oceanview Life and Annuity Company is proud to sponsor the National Senior Games

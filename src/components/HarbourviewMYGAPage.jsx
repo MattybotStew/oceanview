@@ -1,13 +1,14 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",
   categoryShort: "Harbourview MYGA",
   name: "Harbourview Multi-Year Guaranteed Annuity",
   heroTitle: "Know your rate. Know your period.",
   heroSubtitle: "Harbourview Multi-Year Guaranteed Annuity provides a guaranteed interest rate for the guarantee period selected at issue—helping give a portion of retirement savings a more predictable accumulation path. Choose from multiple guarantee periods to match the timeline of the money and the role you want it to play.",
   tagline: "Know your rate. Know your period.",
-  image: "assets/harbourview-myga-hero.jpg",
+  image: "assets/local/harbourview-myga/hero-beach-dog.webp",
   imgFocus: "center",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
@@ -35,17 +36,6 @@ const PRODUCT = {
     { value: "1%",            label: "Min. Guaranteed Rate", sectionId: "key-terms" },
     { value: "A (Excellent)", label: "A.M. Best Rating",     sectionId: "why-oceanview" },
   ],
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current Harbourview MYGA Rates",
-    defaultTerm: "5-Year",
-    sub: "Lock in a guaranteed rate for a defined period.",
-    terms: ["2-Year", "3-Year", "4-Year", "5-Year", "6-Year", "7-Year", "10-Year"],
-    rate: "X.XX%",
-    detail: "Current APY. Rates may vary by guarantee period and premium amount. The applicable crediting rate is established at issue for the guarantee period selected. View All Harbourview Rates.",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -191,6 +181,7 @@ const PRODUCT = {
         {
           title: "Harbourview MYGA",
           kicker: "Multi-Year Rate Certainty",
+          kickerStyle: { fontWeight: 400, color: "#4A5568" },
           body: "Know the applicable rate for the selected guarantee period. May be worth considering when the client priority is: “I want to know my rate in advance.”",
         },
         {
@@ -209,7 +200,7 @@ const PRODUCT = {
       paragraphs: [
         "See what Harbourview MYGA offers today.",
         "Review current APYs by guarantee period and premium amount.",
-        "View Current Harbourview MYGA Rates.",
+        { text: "View Current Harbourview MYGA Rates.", style: { fontSize: 18, fontWeight: 600, color: "#1976A0", lineHeight: "29px" } },
         "Rates are subject to change until established according to the applicable contract and rate-lock provisions.",
       ],
     },

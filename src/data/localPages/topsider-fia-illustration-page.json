@@ -3,29 +3,22 @@
  "id": "topsider-fia-illustration-page",
  "title": "Topsider FIA Illustration Page",
  "hero": {
-  "title": "Topsider FIA Illustration Page - Oceanview®️",
-  "eyebrow": null,
-  "lead": null
+  "title": "Topsider FIA Illustration Page",
+  "lead": null,
+  "image": "/assets/local/topsider-fia-illustration-page/hero-Enhance-Your-Growth-Potential-Sailboat-e1717695748128.jpg"
  },
  "sections": [
   {
    "heading": "Need a Custom Illustration?",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
      "t": "Please complete the form below and one of our committed sales representatives will provide you with your customized illustration and additional product information."
-    },
-    {
-     "type": "p",
-     "t": "Strategy allocations are to be represented in WHOLE NUMBERS only."
-    },
-    {
-     "type": "p",
-     "t": "*Must be equal to 100%"
     }
    ]
   }
  ],
  "images": [],
- "blocksIn": 5
+ "blocksIn": 2
 }

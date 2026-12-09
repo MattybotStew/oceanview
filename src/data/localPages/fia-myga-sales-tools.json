@@ -4,12 +4,13 @@
  "title": "FIA & MYGA Sales Tools",
  "hero": {
   "title": "FIA & MYGA Sales Tools",
-  "eyebrow": null,
-  "lead": null
+  "lead": null,
+  "image": "/assets/local/fia-myga-sales-tools/hero-1c5d5650e2fa9e09b434a3e2a3e3e9d7be9bb20b.png"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
     {
      "type": "list",
@@ -18,32 +19,10 @@
      ]
     },
     {
-     "type": "sub",
-     "t": "MYGA Sales Tools"
-    },
-    {
-     "type": "link",
-     "t": "MYGA Sales Tools",
-     "href": "#1770009597577-b8eb75a5-566b"
-    },
-    {
      "type": "list",
      "items": [
       "FIA Sales Tools"
      ]
-    },
-    {
-     "type": "sub",
-     "t": "FIA Sales Tools"
-    },
-    {
-     "type": "link",
-     "t": "FIA Sales Tools",
-     "href": "#1770009597589-4aad97ba-46ba"
-    },
-    {
-     "type": "sub",
-     "t": "MYGA Sales Tools"
     },
     {
      "type": "sub",
@@ -148,10 +127,6 @@
      "type": "link",
      "t": "Download",
      "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYu2/sUK5Wnd24qir9mGL.klYPlMMbbMbLv6z2bAeLGd4piY"
-    },
-    {
-     "type": "sub",
-     "t": "FIA Sales Tools"
     },
     {
      "type": "sub",
@@ -377,23 +352,7 @@
   "/assets/local/fia-myga-sales-tools/05-myga.jpeg",
   "/assets/local/fia-myga-sales-tools/06-Income-Principal-Protection-pdf.jpeg",
   "/assets/local/fia-myga-sales-tools/07-Legacy-pdf.jpeg",
-  "/assets/local/fia-myga-sales-tools/08-Principal-Protection-Guaranteed-Return-pdf.jpeg",
-  "/assets/local/fia-myga-sales-tools/09-Oceanview_SalesTool_RatesThatKeepPace_10.2025update_final-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/10-OceanviewLifeandAnnuity_New6040_Sept202024_Agents-previewimage.jpg",
-  "/assets/local/fia-myga-sales-tools/11-Retirement-Risk-Agent-Professional-Use-4-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/12-Introducing-Oceanviews-Suite-of-Crediting-Strategies-Simplifying-Retirement-Planning-for-Every-Client-4-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/13-Screen-Shot-2023-01-19-at-9.17.33-AM.png",
-  "/assets/local/fia-myga-sales-tools/14-0210-HV-FIA-Oceanview-2025-Index-Growth-Comparison-Overview-v3-3-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/15-Screen-Shot-2023-01-18-at-9.24.36-AM.png",
-  "/assets/local/fia-myga-sales-tools/16-Screen-Shot-2023-01-19-at-9.23.37-AM.png",
-  "/assets/local/fia-myga-sales-tools/17-Screen-Shot-2023-01-19-at-9.27.19-AM.png",
-  "/assets/local/fia-myga-sales-tools/18-Oceanview_SnP_StrategySlipSheet_R3-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/19-Oceanview_Russell2000_StrategySlipSheet_R3-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/20-Oceanview_Nasdaq100_StrategySlipSheet-1-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/21-SP-Par-Image-.jpeg",
-  "/assets/local/fia-myga-sales-tools/22-SP-Cap-Image.jpeg",
-  "/assets/local/fia-myga-sales-tools/23-HV_FIA_Oceanview_-_SP_500_Daily_Risk_5__Strategy_Slip_Sheet_v1.3-7-1-pdf.jpg",
-  "/assets/local/fia-myga-sales-tools/24-HV_FIA_Oceanview_-_SP_500_Daily_Risk_10__Strategy_Slip_Sheet_v1.3-5-1-pdf.jpg"
+  "/assets/local/fia-myga-sales-tools/08-Principal-Protection-Guaranteed-Return-pdf.jpeg"
  ],
  "blocksIn": 84
 }

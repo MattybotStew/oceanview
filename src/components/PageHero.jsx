@@ -2,7 +2,7 @@
 import { PillMint, PillGhost } from './Buttons.jsx'
 import HeroShaper from './HeroShaper.jsx'
 
-export default function PageHero({ image, imgFocus, badge, badgeStyle, eyebrow, title, titleAccent, titleStyle, subtitle, ctaPrimary, onPrimary, ctaSecondary, onSecondary, flat = false, padding = "20px 0 0" }) {
+export default function PageHero({ image, imgFocus, badge, badgeStyle, eyebrow, title, titleAccent, titleStyle, eyebrowStyle, subtitleStyle, subtitle, ctaPrimary, onPrimary, ctaSecondary, onSecondary, flat = false, padding = "20px 0 0" }) {
   return (
     <div className="ov-hero-wrapper" style={{ }}>
       <section style={{ padding }}>
@@ -32,17 +32,17 @@ export default function PageHero({ image, imgFocus, badge, badgeStyle, eyebrow, 
               {eyebrow && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <div style={{ width: 18, height: 1, background: 'rgba(112,186,191,.65)', flexShrink: 0 }} />
-                <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#70BABF' }}>
+                <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#70BABF', ...eyebrowStyle }}>
                   {eyebrow}
                 </span>
               </div>
             )}
-            <h1 className="ov-hero-title" style={{ fontFamily: "var(--ov-ff-display)", fontWeight: 800, fontSize: "clamp(28px, 5.5vw, 63px)", lineHeight: 1.1, color: "#F2FCFF", margin: 0, ...titleStyle }}>
+            <h1 className="ov-hero-title" style={{ fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(28px, 5.5vw, 63px)", lineHeight: 1.1, color: "#F2FCFF", margin: 0, ...titleStyle }}>
               {title && <>{title}{titleAccent && <><br /></>}</>}
-              {titleAccent && <em style={{ fontStyle: 'italic', color: '#70BABF' }}>{titleAccent}</em>}
+              {titleAccent && <em style={{ fontStyle: 'normal', color: '#70BABF' }}>{titleAccent}</em>}
             </h1>
             {subtitle && (
-              <p style={{ fontFamily: "var(--ov-ff-sans)", fontWeight: 400, fontSize: "clamp(14px, 1.4vw, 17px)", lineHeight: 1.6, color: "rgba(242,252,255,.82)", margin: 0, maxWidth: "46ch" }}>
+              <p style={{ fontFamily: "var(--ov-ff-sans)", fontWeight: 400, fontSize: "clamp(14px, 1.4vw, 17px)", lineHeight: 1.6, color: "rgba(242,252,255,.82)", margin: 0, maxWidth: "46ch", ...subtitleStyle }}>
                 {subtitle}
               </p>
             )}

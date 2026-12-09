@@ -3,13 +3,14 @@
  "id": "conversion",
  "title": "Conversion Page",
  "hero": {
-  "title": "Conversion Page - Oceanview®️",
-  "eyebrow": null,
-  "lead": null
+  "title": "Conversion Page",
+  "lead": null,
+  "image": "/assets/local/conversion/hero-AdobeStock_332272301.jpeg"
  },
  "sections": [
   {
    "heading": "Thank You",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",

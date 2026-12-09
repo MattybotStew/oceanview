@@ -1,13 +1,16 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",
   categoryShort: "CurrentRate® MYGA",
   name: "CurrentRate® MYGA",
   heroTitle: "Start with certainty. Adjust with rates over time.",
   heroSubtitle: "CurrentRate® MYGA is a five-year fixed annuity designed for clients who want principal protection and a clearly defined way for their credited interest rate to respond to the interest-rate environment over time.",
+  heroSubtitleStyle: { fontSize: 18, lineHeight: "28px" },
+  heroEyebrowStyle: { color: "#2494C1" },
   tagline: "Start with certainty. Adjust with rates over time.",
-  image: "assets/current-rate-hero.jpg",
+  image: "assets/local/currentrate-myga/hero-two-women-hiking.webp",
   heroCtaLabel: "View Current Rate",
   heroPrimaryId: "current-rates",
   heroCtaSecondary: "Download Product Brochure",
@@ -40,16 +43,6 @@ const PRODUCT = {
     { value: "1.00%",         label: "Guaranteed Spread",   sectionId: "key-terms" },
     { value: "Ages 0–89",     label: "Issue Age",           sectionId: "key-terms" },
   ],
-
-  currentRates: {
-    eyebrow: "Current CurrentRate MYGA Rate",
-    heading: "First-year certainty. Annual updates after that.",
-    sub: "Current First-Year Declared Rate",
-    terms: ["5-Year Contract"],
-    rate: "X.XX%",
-    detail: "The first-year rate is declared at issue and guaranteed for the first contract year. Beginning in year two, the credited interest rate is determined annually using: 1-Year U.S. Treasury Rate + 1.00% Guaranteed Spread. The Treasury component may increase or decrease with market conditions. The guaranteed spread is established at issue and remains fixed during the five-year guarantee period. The combined credited rate will not be less than the guaranteed minimum interest rate stated in the contract.",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -140,6 +133,7 @@ const PRODUCT = {
   },
 
   capDistinction: {
+    complianceStyle: { lineHeight: "28px" },
     complianceLabel: "What to Consider",
     heading: "Rate Responsiveness Has a Tradeoff",
     body: "CurrentRate allows the credited rate to adjust annually after the first contract year. That provides greater responsiveness to the future rate environment than a traditional MYGA whose rate remains fixed for the full guarantee period. But that responsiveness means the complete five-year rate path is not known at issue. That is the exchange. For someone who values knowing the complete rate in advance, a traditional multi-year guaranteed approach may deserve consideration.",

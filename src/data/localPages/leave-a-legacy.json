@@ -4,12 +4,13 @@
  "title": "Meet John and Betty: A Hypothetical FIA Case Study",
  "hero": {
   "title": "Leave a Legacy",
-  "eyebrow": null,
-  "lead": null
+  "lead": null,
+  "image": "/assets/local/leave-a-legacy/hero-AdobeStock_198204049-1-scaled.jpeg"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
     {
      "type": "sub",
@@ -86,23 +87,23 @@
     },
     {
      "type": "p",
-     "t": "This material is intended to provide educational information regarding the features and mechanics of the product and is intended for use with the general public. It should not be considered, and does not constitute, personalized investment advice. Oceanview Life and Annuity Insurance Company is not an investment adviser nor registered as such with the SEC or any state securities regulatory authori"
+     "t": "This material is intended to provide educational information regarding the features and mechanics of the product and is intended for use with the general public. It should not be considered, and does not constitute, personalized investment advice. Oceanview Life and Annuity Insurance Company is not an investment adviser nor registered as such with the SEC or any state securities regulatory authority. It’s not acting in any fiduciary capacity with respect to any contract and/or investment. Oceanview’s Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], product riders and state variat"
     },
     {
      "type": "p",
-     "t": "The S&P 500 Annual Point to Point with Cap Rate, S&P 500 Annual Point to Point with Participation Rate, S&P 500 2 Year Point to Point with Participation Rate and S&P 500 Monthly Average Annual Point to Point with Cap Rate, S&P 500 Daily Risk Control 5% Excess Return Index Annual Point-to-Point with Participation Percentage, S&P 500 Daily Risk Control 10% Excess Return Index Annual Point-to-Point w"
+     "t": "The S&P 500 Annual Point to Point with Cap Rate, S&P 500 Annual Point to Point with Participation Rate, S&P 500 2 Year Point to Point with Participation Rate and S&P 500 Monthly Average Annual Point to Point with Cap Rate, S&P 500 Daily Risk Control 5% Excess Return Index Annual Point-to-Point with Participation Percentage, S&P 500 Daily Risk Control 10% Excess Return Index Annual Point-to-Point with Participation Percentage (hereafter Indices or Index) are products of S&P Dow Jones Indices LLC or its affiliates (“SPDJI”) and Third-Party Licensor, and has been licensed for use by Oceanview Lif"
     },
     {
      "type": "p",
-     "t": "NEITHER S&P DOW JONES INDICES NOR ANY AFFILIATED THIRD-PARTY LICENSOR GUARANTEES THE ADEQUACY, ACCURACY, TIMELINESS AND/OR THE COMPLETENESS OF THE INIDICES OR ANY DATA RELATED THERETO OR ANY COMMUNICATION, INCLUDING BUT NOT LIMITED TO, ORAL OR WRITTEN COMMUNICATION (INCLUDING ELECTRONIC COMMUNICATIONS) WITH RESPECT THERETO. S&P DOW JONES INDICES AND ANY AFFILIATED THIRD-PARTY LICENSOR SHALL NOT BE"
+     "t": "NEITHER S&P DOW JONES INDICES NOR ANY AFFILIATED THIRD-PARTY LICENSOR GUARANTEES THE ADEQUACY, ACCURACY, TIMELINESS AND/OR THE COMPLETENESS OF THE INIDICES OR ANY DATA RELATED THERETO OR ANY COMMUNICATION, INCLUDING BUT NOT LIMITED TO, ORAL OR WRITTEN COMMUNICATION (INCLUDING ELECTRONIC COMMUNICATIONS) WITH RESPECT THERETO. S&P DOW JONES INDICES AND ANY AFFILIATED THIRD-PARTY LICENSOR SHALL NOT BE SUBJECT TO ANY DAMAGES OR LIABILITY FOR ANY ERRORS, OMISSIONS, OR DELAYS THEREIN. S&P DOW JONES INDICES AND ANY THIRD-PARTY LICENSOR MAKES NO EXPRESS OR IMPLIED WARRANTIES, AND EXPRESSLY DISCLAIMS AL"
     },
     {
      "type": "p",
-     "t": "Nasdaq®, Nasdaq-100 Index®, Nasdaq-100®, NDX®, are registered trademarks of Nasdaq, Inc. (which with its affiliates is referred to as the “Corporations”) and are licensed for use by Oceanview Life and Annuity and affiliated companies. The Product has not been passed on by the Corporations as to their legality or suitability. The Product is not issued, endorsed, sold, or promoted by the Corporation"
+     "t": "Nasdaq®, Nasdaq-100 Index®, Nasdaq-100®, NDX®, are registered trademarks of Nasdaq, Inc. (which with its affiliates is referred to as the “Corporations”) and are licensed for use by Oceanview Life and Annuity and affiliated companies. The Product has not been passed on by the Corporations as to their legality or suitability. The Product is not issued, endorsed, sold, or promoted by the Corporations. The Corporations make no warranties and bear no liability with respect to the product."
     },
     {
      "type": "p",
-     "t": "London Stock Exchange Group plc and its group undertakings (collectively, the “LSE Group”). FTSE Russell is a trading name of certain of the LSE Group companies. “FTSE®” “Russell®”, “FTSE Russell®”, “FTSE4Good®” are trademarks of the relevant LSE Group companies and are used by any other LSE Group company under license. The FIAX Russell 2000® Index (the “Index”) has been licensed for use by Oceanv"
+     "t": "London Stock Exchange Group plc and its group undertakings (collectively, the “LSE Group”). FTSE Russell is a trading name of certain of the LSE Group companies. “FTSE®” “Russell®”, “FTSE Russell®”, “FTSE4Good®” are trademarks of the relevant LSE Group companies and are used by any other LSE Group company under license. The FIAX Russell 2000® Index (the “Index”) has been licensed for use by Oceanview Life and Annuity Company and affiliated companies (“Oceanview”). Oceanview products are not in any way sponsored, endorsed, sold, or promoted by Russell or the LSE Group and none of the Licensor P"
     }
    ]
   }

@@ -4,34 +4,24 @@
  "title": "FIA Fixed Interest Strategy",
  "hero": {
   "title": "Fixed Interest Strategy",
-  "eyebrow": null,
-  "lead": null
+  "lead": "The Fixed Interest Strategy from Oceanview Life is created for individuals seeking to enhance their return potential while also protecting against market volatility.",
+  "image": "/assets/local/products-fixed-interest-strategy-fia-oceanview/hero-Fixed-Interest-Strategy-Hero.jpg"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
-    {
-     "type": "eyebrow",
-     "t": "FIXED INDEXED ANNUITY"
-    },
-    {
-     "type": "p",
-     "t": "The Fixed Interest Strategy from Oceanview Life is created for individuals seeking to enhance their return potential while also protecting against market volatility."
-    },
     {
      "type": "link",
      "t": "Contact Us",
      "href": "/contact/"
-    },
-    {
-     "type": "eyebrow",
-     "t": "FIXED INTEREST STRATEGY"
     }
    ]
   },
   {
    "heading": "Build a solid foundation in your retirement savings.",
+   "eyebrow": "FIXED INTEREST STRATEGY",
    "items": [
     {
      "type": "p",
@@ -46,84 +36,16 @@
   },
   {
    "heading": "Interested in learning more? Download our PDF.",
+   "eyebrow": null,
    "items": [
     {
      "type": "link",
      "t": "Download",
      "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000005NleT/ISTBE3iEZCusPX0Kw2yhO0orYuaQ2vRFL4H_kKn1EYc"
-    },
-    {
-     "type": "link",
-     "t": "Sky Harbourview (MYGA)",
-     "href": "/products/sky-harbourview-fixed-annuity-series/"
-    },
-    {
-     "type": "sub",
-     "t": "Sky Harbourview (MYGA)"
-    },
-    {
-     "type": "link",
-     "t": "Harbourview (FIA)",
-     "href": "/products/harbourview-fixed-indexed-annuity/"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (FIA)"
-    },
-    {
-     "type": "link",
-     "t": "Harbourview (MYGA)",
-     "href": "/products/harbourview-fixed-annuity-series/"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (MYGA)"
-    },
-    {
-     "type": "sub",
-     "t": "Sky Harbourview (MYGA)"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (FIA)"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (MYGA)"
-    },
-    {
-     "type": "sub",
-     "t": "Sky Harbourview (MYGA)"
-    },
-    {
-     "type": "sub",
-     "t": "Harbourview (FIA)"
-    },
-    {
-     "type": "list",
-     "items": [
-      "1"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "2"
-     ]
-    },
-    {
-     "type": "list",
-     "items": [
-      "3"
-     ]
     }
    ]
   }
  ],
- "images": [
-  "/assets/local/products-fixed-interest-strategy-fia-oceanview/01-Box-Image2.jpeg",
-  "/assets/local/products-fixed-interest-strategy-fia-oceanview/02-Box3-Image.jpg",
-  "/assets/local/products-fixed-interest-strategy-fia-oceanview/03-Box-Image1.jpeg"
- ],
- "blocksIn": 32
+ "images": [],
+ "blocksIn": 10
 }

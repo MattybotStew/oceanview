@@ -4,17 +4,14 @@
  "title": "MYGA Sales Tools for Insurance Agents",
  "hero": {
   "title": "MYGA Sales Tools and Resources",
-  "eyebrow": null,
-  "lead": null
+  "lead": null,
+  "image": "/assets/local/myga-sales-tools/hero-myga-hero-scaled-1.jpeg"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
-    {
-     "type": "eyebrow",
-     "t": "FOR PROFESSIONALS"
-    },
     {
      "type": "sub",
      "t": "Unlocking the Power of Multi-Year Guaranteed Annuities"
@@ -118,6 +115,10 @@
      "type": "link",
      "t": "Download",
      "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYu2/sUK5Wnd24qir9mGL.klYPlMMbbMbLv6z2bAeLGd4piY"
+    },
+    {
+     "type": "eyebrow",
+     "t": "FOR PROFESSIONALS"
     }
    ]
   }

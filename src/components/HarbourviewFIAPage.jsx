@@ -1,29 +1,19 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  hideSidebarCta: true,
   category: "Fixed Indexed Annuity",
   categoryShort: "Harbourview FIA",
   name: "Harbourview Fixed Indexed Annuity",
   heroTitle: "Protection with broader interest-crediting strategy choice.",
   heroSubtitle: "Harbourview Fixed Indexed Annuity is designed for clients who want to protect a portion of retirement savings from losses caused by negative index performance while maintaining the opportunity to earn interest through a range of index-linked and fixed-interest strategies. With multiple contract terms, indexes and crediting approaches, Harbourview provides greater choice in how an indexed allocation can be structured.",
   tagline: "Protection with broader interest-crediting strategy choice.",
-  image: "assets/harbourview-fia-hero.jpg",
+  image: "assets/local/harbourview-fia/hero-couple-harbourview-doc.webp",
   imgFocus: "38% 40%",
   heroCtaLabel: "View Current Rates",
   heroPrimaryId: "current-rates",
   heroCtaSecondary: "Download Product Brochure",
   heroSecondaryHash: "brochures",
-
-  currentRates: {
-    eyebrow: "Current rates",
-    heading: "Current Harbourview FIA Rates",
-    defaultTerm: "7-Year",
-    sub: "See today’s interest-crediting opportunities. The cap is the maximum indexed interest that may be credited for the applicable strategy and crediting period. It is not a guaranteed rate of return. Indexed interest depends on index performance and contract terms.",
-    terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
-    rate: "X.XX%",
-    detail: "Current S&P 500® Annual Point-to-Point Cap Rate",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -88,6 +78,7 @@ const PRODUCT = {
     sub: "Harbourview may be worth discussing if you find yourself saying: “I want protection from market downturns, but I still want some opportunity to earn interest based on market-index performance.” Harbourview is designed as a long-term retirement solution. The fit depends on your goals, time horizon, liquidity needs and broader financial situation.",
     worthExploring: {
       heading: "You may value",
+      headingStyle: { fontSize: 10, lineHeight: "16px", letterSpacing: "1.2px", textTransform: "uppercase", color: "#2494C1" },
       bullets: [
         "Protection from losses caused by negative index performance",
         "Index-linked interest potential",

@@ -4,21 +4,14 @@
  "title": "How Oceanview MYGAs Compare",
  "hero": {
   "title": "How Oceanview MYGAs Compare",
-  "eyebrow": null,
-  "lead": null
+  "lead": "Transparent comparisons. Clear choices.",
+  "image": "/assets/local/harbourview-myga-or-currentrate-myga/hero-harbourview-fia-hero.jpeg"
  },
  "sections": [
   {
    "heading": null,
+   "eyebrow": null,
    "items": [
-    {
-     "type": "eyebrow",
-     "t": "CLIENT RESOURCES"
-    },
-    {
-     "type": "p",
-     "t": "Transparent comparisons. Clear choices."
-    },
     {
      "type": "link",
      "t": "View Current Rates",
@@ -28,15 +21,12 @@
      "type": "link",
      "t": "Compare Product Features",
      "href": "/harbourview-currentrate-myga-comparison/"
-    },
-    {
-     "type": "eyebrow",
-     "t": "TRANSPARENT COMPARISONS"
     }
    ]
   },
   {
    "heading": "Clear choices, grounded in the same three questions.",
+   "eyebrow": "TRANSPARENT COMPARISONS",
    "items": [
     {
      "type": "p",
@@ -49,19 +39,12 @@
     {
      "type": "p",
      "t": "A.M. Best Company is an independent rating agency that evaluates the financial strength and creditworthiness of insurance companies. Financial strength ratings are based on an insurer’s ability to meet its ongoing insurance obligations. Ratings are not a guarantee of future performance, are subject to change, and do not apply to any specific insurance policy, contract, or investment product."
-    },
-    {
-     "type": "eyebrow",
-     "t": "RATE COMPARISONS"
-    },
-    {
-     "type": "eyebrow",
-     "t": "AS OF DECEMBER 7, 2026"
     }
    ]
   },
   {
    "heading": "How Oceanview MYGAs compare by term",
+   "eyebrow": "AS OF DECEMBER 7, 2026",
    "items": [
     {
      "type": "p",
@@ -84,21 +67,14 @@
      "t": "3-Year MYGA Comparison"
     },
     {
-     "type": "p",
-     "t": "Scenario: Age 75, $80,000 premium, AM Best A or higher rating"
-    },
-    {
      "type": "sub",
      "t": "4-Year MYGA Comparison"
-    },
-    {
-     "type": "p",
-     "t": "Scenario: Age 75, $80,000 premium, AM Best A or higher rating"
     }
    ]
   },
   {
    "heading": "How to Think About These Comparisons",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
@@ -123,6 +99,7 @@
   },
   {
    "heading": "What’s the Right Next Step for You?",
+   "eyebrow": null,
    "items": [
     {
      "type": "p",
@@ -159,10 +136,6 @@
      "t": "No product recommendation is being made by this material."
     },
     {
-     "type": "eyebrow",
-     "t": "IMPORTANT DISCLOSURES"
-    },
-    {
      "type": "list",
      "items": [
       "Rates shown are for illustrative purposes only and reflect data as of December 7, 2026.",
@@ -176,7 +149,7 @@
     },
     {
      "type": "p",
-     "t": "Guarantees are based on the financial strength of the issuing carrier. The multi-year guarantee annuity product with form number ICC19 OLA SPDA, or variations of such, are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California; NAIC# 68446). May not be available in all states. Not available in the state of New York. Policy form numbers and pr"
+     "t": "Guarantees are based on the financial strength of the issuing carrier. The multi-year guarantee annuity product with form number ICC19 OLA SPDA, or variations of such, are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California; NAIC# 68446). May not be available in all states. Not available in the state of New York. Policy form numbers and provisions may vary. Rates are guaranteed depending on the guarantee period selected at policy issue."
     },
     {
      "type": "p",
@@ -208,7 +181,7 @@
     },
     {
      "type": "p",
-     "t": "Contracts purchased in an IRA or other tax-qualified plan provide no additional tax-deferral benefit, since they are already afforded tax-deferred status. All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualified retirement plan. For non-qualified annuities, tax deferral is not available to corporations and certain other entities"
+     "t": "Contracts purchased in an IRA or other tax-qualified plan provide no additional tax-deferral benefit, since they are already afforded tax-deferred status. All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualified retirement plan. For non-qualified annuities, tax deferral is not available to corporations and certain other entities."
     },
     {
      "type": "p",
@@ -221,6 +194,10 @@
     {
      "type": "p",
      "t": "Rates, renewal caps, and declared interest rates, will always follow contract provisions relative to minimums and maximums stated. Oceanview determines, at its discretion, the rates, renewal caps and, declared interest rates above the contractual minimums that are guaranteed."
+    },
+    {
+     "type": "eyebrow",
+     "t": "IMPORTANT DISCLOSURES"
     }
    ]
   }

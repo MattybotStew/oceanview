@@ -352,7 +352,7 @@ function RidersSection({ riders }) {
   )
 }
 
-function Sidebar({ navSections, active, onNav }) {
+function Sidebar({ navSections, active, onNav, hideCta }) {
   return (
     <aside style={{ width: 300, flexShrink: 0, position: 'sticky', top: 'calc(var(--ov-header-h, 72px) + 24px)', alignSelf: 'flex-start' }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
@@ -379,12 +379,14 @@ function Sidebar({ navSections, active, onNav }) {
             )
           })}
         </nav>
-        <div className="pdt-sidebar-cta" style={{ background: 'var(--ov-navy-1000)', borderRadius: 12, padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <p style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 18, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 }}>
-            Ready to learn more? Our team can walk you through the right strategy.
-          </p>
-          <PillMint onClick={() => { window.location.hash = 'contact' }}>Get Started</PillMint>
-        </div>
+        {!hideCta && (
+          <div className="pdt-sidebar-cta" style={{ background: 'var(--ov-navy-1000)', borderRadius: 12, padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <p style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 18, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 }}>
+              Ready to learn more? Our team can walk you through the right strategy.
+            </p>
+            <PillMint onClick={() => { window.location.hash = 'contact' }}>Get Started</PillMint>
+          </div>
+        )}
       </div>
     </aside>
   )
@@ -441,11 +443,12 @@ export default function ProductDetailPage({ product }) {
       <PageHero
         image={product.image}
         imgFocus={product.imgFocus}
-        badge={product.categoryShort || product.category}
-        badgeStyle={{ letterSpacing: '1.4px', color: '#70BABF' }}
+        eyebrow={product.categoryShort || product.category}
         titleStyle={{ fontWeight: 400, fontSize: 'clamp(28px, 4vw, 57.6px)', letterSpacing: '-0.025em' }}
         title={product.heroTitle || product.name}
         subtitle={product.heroSubtitle || product.tagline}
+        eyebrowStyle={product.heroEyebrowStyle}
+        subtitleStyle={product.heroSubtitleStyle}
         ctaPrimary={product.heroCtaLabel || 'Explore Strategies'}
         onPrimary={() => scrollTo(product.heroPrimaryId || 'crediting-strategies')}
         ctaSecondary={product.heroCtaSecondary}
@@ -482,7 +485,7 @@ export default function ProductDetailPage({ product }) {
         <div className="ov-container">
           <div style={{ display: 'flex', gap: 64, alignItems: 'flex-start' }} className="pdt-layout">
 
-            <Sidebar navSections={orderedNav} active={activeSection} onNav={scrollTo} />
+            <Sidebar navSections={orderedNav} active={activeSection} onNav={scrollTo} hideCta={!!product.hideSidebarCta} />
 
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 72 }}>
 
@@ -566,7 +569,7 @@ export default function ProductDetailPage({ product }) {
                   <SectionHead eyebrow={whyGuaranteedCap.eyebrow} heading={whyGuaranteedCap.heading} sub={whyGuaranteedCap.sub} />
                   {whyGuaranteedCap.worthExploring && (
                     <div style={{ ...S.card, padding: '24px 28px' }}>
-                      <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 6 }}>{whyGuaranteedCap.worthExploring.heading}</div>
+                      <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 6, ...whyGuaranteedCap.worthExploring.headingStyle }}>{whyGuaranteedCap.worthExploring.heading}</div>
                       {whyGuaranteedCap.worthExploring.intro && (
                         <p style={{ ...S.itemBody, margin: '0 0 8px' }}>{whyGuaranteedCap.worthExploring.intro}</p>
                       )}
@@ -581,7 +584,7 @@ export default function ProductDetailPage({ product }) {
               {capDistinction && (
                 <section id="pdt-cap-vs-interest" style={{ scrollMarginTop: 160 }}>
                   <div style={{ border: '2px solid #8B6F00', borderRadius: 12, background: '#FFF8E6', padding: '28px 28px 8px' }}>
-                    <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10 }}>
+                    <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10, ...capDistinction.complianceStyle }}>
                       {capDistinction.complianceLabel || 'Important distinction'}
                     </div>
                     <h2 className="pdt-box-heading" style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
@@ -723,7 +726,7 @@ export default function ProductDetailPage({ product }) {
                     ))}
                   </div>
                 </div>
-                {incomeOptions.disclaimer && <p style={S.disclaimer}>{incomeOptions.disclaimer}</p>}
+                {incomeOptions.disclaimer && <p style={{ ...S.disclaimer, ...incomeOptions.disclaimerStyle }}>{incomeOptions.disclaimer}</p>}
               </section>
 
               {tailBlocks.map(block => (
@@ -731,9 +734,10 @@ export default function ProductDetailPage({ product }) {
                   <SectionHead eyebrow={block.eyebrow} heading={block.heading} sub={block.sub} />
                   {block.paragraphs && (
                     <div style={{ ...S.card, padding: '8px 28px 16px', marginBottom: block.items || block.columns ? 16 : 0 }}>
-                      {block.paragraphs.map((p, i) => (
-                        <p key={i} style={{ ...S.itemBody, margin: '14px 0', lineHeight: 1.7 }}>{p}</p>
-                      ))}
+                      {block.paragraphs.map((p, i) => {
+                        const isObj = typeof p === 'object'
+                        return <p key={i} style={{ ...S.itemBody, margin: '14px 0', lineHeight: 1.7, ...(isObj ? p.style : {}) }}>{isObj ? p.text : p}</p>
+                      })}
                     </div>
                   )}
                   {block.columns && (
@@ -741,7 +745,7 @@ export default function ProductDetailPage({ product }) {
                       {block.columns.map(col => (
                         <div key={col.title} style={{ ...S.card, padding: '24px 28px' }}>
                           <div style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
-                          {col.kicker && <p style={{ ...S.itemBody, color: '#0D1F4E', fontWeight: 600, margin: '0 0 8px' }}>{col.kicker}</p>}
+                          {col.kicker && <p style={{ ...S.itemBody, color: '#0D1F4E', fontWeight: 600, margin: '0 0 8px', ...col.kickerStyle }}>{col.kicker}</p>}
                           <p style={S.itemBody}>{col.body}</p>
                         </div>
                       ))}
