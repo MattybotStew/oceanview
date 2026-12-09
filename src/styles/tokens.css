@@ -2212,3 +2212,10 @@ html, body { overflow-x: clip; }
   #app a.ov-btn,
   #app summary { min-height: 44px; }
 }
+
+/* Sales Tools cards mirror local /fia-sales-tools/: two-up, stacking on phone. */
+@media (max-width: 900px) { .ov-sales-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 560px) {
+  .ov-sales-card { flex-direction: column !important; padding: 24px !important; gap: 20px !important; }
+  .ov-sales-card img { width: 100% !important; height: auto !important; aspect-ratio: 280 / 362; }
+}

@@ -1,124 +1,72 @@
-import { TextLink } from './Buttons.jsx'
+// SalesToolsPage.jsx — Sales Tools (mirrors local /fia-sales-tools/)
 import CTABanner from './CTABanner.jsx'
-import { Eyebrow } from './common.jsx'
-import {
-  TrendingUp, BarChart2, FileText, Users, Shield,
-  RefreshCw, LayoutList, Layers, Target, PieChart,
-  ArrowUpFromLine, Activity, LineChart,
-} from 'lucide-react'
 
-// ── Shared ────────────────────────────────────────────────────────────────────
 const S = {
-  h2:               { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  lede:             { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, lineHeight: 1.7, margin: 0, maxWidth: '60ch' },
+  card: { background: '#F2F2F2', borderRadius: 8, padding: 40, display: 'flex', gap: 40, alignItems: 'flex-start', boxSizing: 'border-box' },
+  thumb: { width: 280, height: 362, flexShrink: 0, objectFit: 'fill', display: 'block', background: '#fff' },
+  h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, lineHeight: 1.2, color: '#0D1F4E', margin: '0 0 25px' },
+  body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: 1.45, color: '#2B3A4F', margin: '0 0 20px' },
+  download: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 14, color: '#3795F6', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44 },
 }
 
-// ── Card ──────────────────────────────────────────────────────────────────────
-function ResourceCard({ icon: Icon, tag, title, body, dark, tint }) {
-  const cardOverride = dark
-    ? { background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.08)', boxShadow: 'none' }
-    : tint
-    ? { background: 'rgba(112,186,191,0.2)', border: '1px solid rgba(112,186,191,.25)', boxShadow: 'none' }
-    : {};
+// Cards in local order: title, description, preview image, PDF link.
+const FIA_TOOLS = [
+  { title: "Rates That Keep Pace", body: "At Oceanview, we believe your renewal rate should reflect the market conditions at the time your new rate period begins—not what the market looked like years ago when you first purchased your policy.", img: "/assets/local/fia-sales-tools/01.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000002AOXm/qY5M2Zq4jxpbTr9tPEJR_2fDdsmXYNEGCTWs2Tsb3C0" },
+  { title: "The New 60/40 Approach", body: "Empower Your Client’s Retirement Strategies In Today’s Dynamic Market", img: "/assets/local/fia-sales-tools/02.jpg", href: "https://oceanviewstg.wpengine.com/wp-content/uploads/2024/09/OceanviewLifeandAnnuity_New6040_Sept202024_Agents.pdf" },
+  { title: "Introducing The Retirement Risk Series", body: "Understanding the Four Key Retirement Risks", img: "/assets/local/fia-sales-tools/03.jpg", href: "#retirement-risk" },
+  { title: "Introducing Oceanview's Suite of Crediting Strategies", body: "Simplifying Retirement Planning for Every Client", img: "/assets/local/fia-sales-tools/04.jpg", href: "https://oceanviewstg.wpengine.com/wp-content/uploads/2024/08/Introducing-Oceanviews-Suite-of-Crediting-Strategies-Simplifying-Retirement-Planning-for-Every-Client-4.pdf" },
+  { title: "Leaving a Legacy", body: "See how a FIA can be used to leave a legacy for heirs and loved ones.", img: "/assets/local/fia-sales-tools/05.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYti/zWZjZSlfYDRgeM9MbD1887bEVY.1WXN2_9q4fAR3rN0" },
+  { title: "Index Growth Comparison: 2004-2024", body: "See the last 20 years of growth across the S&P 500, Russell 2000, and Nasdaq-100", img: "/assets/local/fia-sales-tools/06.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004HBH/5XWnfnvvpWjkC7InjxdbBQG375FTHYD.uMvny8uAmYU" },
+  { title: "Principal Protection & Achieving Long-Term Financial Goals", body: "See how a FIA can be strategically positioned to achieve long-term financial goals all while protecting principal.", img: "/assets/local/fia-sales-tools/07.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm000000sYuH/vDpCMtAl5UthCGI6QfxuTHvZAdEbAloUSCknL_k99CQ" },
+  { title: "Anchoring Allocations", body: "Learn how allocating your savings across multiple products and durations can “anchor” your money into competitive, guaranteed rates with better liquidity options.", img: "/assets/local/fia-sales-tools/08.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H0c/pgGUmCFRVbXgmIZLJlq.yfHa3IrYXsgD4Mwdz6luqO4" },
+  { title: "Getting Back to the Surface", body: "Take a deep dive on overcoming losses and how a higher rate of return is needed to get back to an original account value.", img: "/assets/local/fia-sales-tools/09.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1V/GF2QNPoU2LPiUl1ffr9r9XBQ9dkGcF_RaPLZrruJjOk" },
+  { title: "S&P 500 Crediting Strategy", body: "Learn further details on our S&P 500 crediting strategy", img: "/assets/local/fia-sales-tools/10.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1h/3JbithH20QxNvUy92dCGZNBGmI4i.KATp2k60dFA4.g" },
+  { title: "Russell 2000 Crediting Strategy", body: "Learn further details on our Russell 2000 crediting strategies.", img: "/assets/local/fia-sales-tools/11.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1g/DqduhZcRb9HUJZhfPYj3D_5_zRcrJtm6RkVJPYYCw5A" },
+  { title: "Nasdaq-100 Crediting Strategy", body: "Learn further details on our Nasdaq-100 crediting strategies.", img: "/assets/local/fia-sales-tools/12.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1f/1R5hvt8tXK_ohfZPgVwUC3V_FckPrZow_PrpHM7Fng4" },
+  { title: "S&P 500 Par Rate Strategy Options", body: "Harbourview FIA participation rate options on the S&P 500", img: "/assets/local/fia-sales-tools/13.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/3p000000SFPm/4G6277sd25sEt4dQS2EkFPRAMl7JN2DTbxj9r928AaQ" },
+  { title: "S&P 500 Cap Rate Strategy Options", body: "Harbourview FIA cap rate options on the S&P 500", img: "/assets/local/fia-sales-tools/14.jpg", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1W/UkRwUdKFfzxV_VoF.jAT.54.kk0U515yTd4mUyY9ykI" },
+  { title: "S&P 500 Daily Risk Control 5% Index", body: "Harbourview FIA S&P 500 Daily Risk Control 5% Index", img: "/assets/local/fia-sales-tools/15.jpg", href: "https://oceanviewstg.wpengine.com/wp-content/uploads/2024/02/HV_FIA_Oceanview_-_SP_500_Daily_Risk_5__Strategy_Slip_Sheet_v1.3-7-1.pdf" },
+  { title: "S&P 500 Daily Risk Control 10% Index", body: "Harbourview FIA S&P 500 Daily Risk Control 10% Index", img: "/assets/local/fia-sales-tools/16.jpg", href: "https://oceanviewstg.wpengine.com/wp-content/uploads/2024/02/HV_FIA_Oceanview_-_SP_500_Daily_Risk_10__Strategy_Slip_Sheet_v1.3-5-1.pdf" },
+]
+
+function ResourceCard({ title, body, img, href }) {
   return (
-    <div style={{
-      background: '#fff',
-      border: '1px solid rgba(13,31,78,.07)',
-      borderRadius: 14,
-      padding: '24px 22px 20px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: 12,
-      boxShadow: '0 2px 8px rgba(13,31,78,.04)',
-      height: '100%',
-      boxSizing: 'border-box',
-      transition: 'transform .18s ease, box-shadow .18s ease',
-      ...cardOverride,
-    }} className="ov-tool-card">
-      <div style={{ width: 44, height: 44, borderRadius: 10,
-        background: dark ? 'rgba(255,255,255,.08)' : 'var(--ov-surface-tint)',
-        border: dark ? '1px solid rgba(255,255,255,.12)' : '1px solid rgba(36,148,193,.15)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        <Icon size={18} color={dark ? '#70BABF' : '#2494C1'} strokeWidth={1.75} />
+    <article style={S.card} className="ov-sales-card">
+      <img src={img.replace(/^\//, '')} alt={`${title} preview`} loading="lazy" style={S.thumb} />
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <h3 style={S.h3}>{title}</h3>
+        {body && <p style={S.body}>{body}</p>}
+        <a href={href} style={S.download} target="_blank" rel="noopener noreferrer">Download</a>
       </div>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
-        <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: dark ? '#70BABF' : '#2494C1' }}>{tag}</span>
-        <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 17, color: dark ? '#F2FCFF' : '#0D1F4E', letterSpacing: '-0.01em', lineHeight: 1.25, margin: 0 }}>{title}</h3>
-        <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13.5, color: dark ? 'rgba(242,252,255,.65)' : '#4A5568', lineHeight: 1.6, margin: 0 }}>{body}</p>
-      </div>
-      <TextLink color={dark ? '#70BABF' : 'var(--ov-teal-600)'} style={{ fontSize: 13, marginTop: 2 }}>View Resource</TextLink>
-    </div>
+    </article>
   )
 }
 
-// ── Data ──────────────────────────────────────────────────────────────────────
-const MYGA_TOOLS = [
-  { icon: TrendingUp,  tag: 'MYGA Overview',   title: 'Unlocking the Power of Multi-Year Guaranteed Annuities',          body: 'Explores the opportunities available with Harbourview MYGAs — a starting point for MYGA conversations with clients.' },
-  { icon: LayoutList,  tag: 'Strategy',        title: 'Laddering MYGAs',                                                  body: 'Illustrates the benefits of distributing premium across multiple MYGA durations to improve liquidity and rate flexibility.' },
-  { icon: BarChart2,   tag: 'Accumulation',    title: 'Interest Rate Accumulation',                                       body: 'Highlights the growth potential available with fixed rate opportunities across different holding periods.' },
-  { icon: Shield,      tag: 'Comparison',      title: 'A Conservative Approach to Guaranteed Interest Accumulation',      body: 'Compares fixed annuities to CDs and online savings accounts for clients seeking safe, predictable growth.' },
-  { icon: FileText,    tag: 'Comparison',      title: 'CDs vs. MYGAs',                                                    body: 'A side-by-side analysis of certificates of deposit and multi-year guaranteed annuities — useful for client education.' },
-  { icon: Users,       tag: 'Client Scenario', title: 'MYGA Client Scenario: Income + Principal Protection',              body: 'Positions MYGAs as a safe money alternative that can support additional retirement income while protecting principal.' },
-  { icon: Users,       tag: 'Client Scenario', title: 'MYGA Client Scenario: Leaving a Legacy',                          body: 'Explores how a MYGA can be used as part of a legacy planning strategy for clients focused on wealth transfer.' },
-  { icon: Users,       tag: 'Client Scenario', title: 'MYGA Client Scenario: Principal Protection + Guaranteed Return',   body: 'Strategic positioning for CD and MYGA holders seeking both principal protection and a guaranteed rate of return.' },
-]
-
-const FIA_TOOLS = [
-  { icon: RefreshCw,        tag: 'Renewal Strategy',    title: 'Rates That Keep Pace',                                       body: 'Explains how renewal rates reflect market conditions at the time a new rate period begins — helping set client expectations.' },
-  { icon: PieChart,         tag: 'Allocation',          title: 'The New 60/40 Approach',                                     body: 'Examines modern retirement allocation strategies in dynamic markets and where fixed indexed annuities fit.' },
-  { icon: Target,           tag: 'Education Series',    title: 'Introducing The Retirement Risk Series',                     body: 'An overview of four key risks in retirement — longevity, market, inflation, and sequence — and how FIAs address them.' },
-  { icon: Layers,           tag: 'Product Overview',    title: "Introducing Oceanview's Suite of Crediting Strategies",      body: "Simplifies how Oceanview's range of index crediting strategies works — useful for early-stage client conversations." },
-  { icon: Users,            tag: 'Client Scenario',     title: 'Leaving a Legacy',                                           body: 'Shows how a fixed indexed annuity can be used as part of a legacy and estate planning strategy.' },
-  { icon: LineChart,        tag: 'Performance',         title: 'Index Growth Comparison: 2005–2025',                         body: 'A 20-year performance look at the S&P 500, Russell 2000, and Nasdaq-100 — providing historical context for index conversations.' },
-  { icon: Shield,           tag: 'Planning Tool',       title: 'Principal Protection & Achieving Long-Term Financial Goals', body: 'Strategic positioning for clients focused on protecting what they have while still pursuing long-term financial objectives.' },
-  { icon: BarChart2,        tag: 'Allocation',          title: 'Anchoring Allocations',                                      body: 'Explores multi-product allocation strategies using FIAs as an anchor within a broader retirement portfolio.' },
-  { icon: ArrowUpFromLine,  tag: 'Recovery',            title: 'Getting Back to the Surface',                                body: 'Analyzes how clients can recover from market losses and the role principal protection plays in that process.' },
-  { icon: Activity,         tag: 'Crediting Strategy',  title: 'S&P 500 Crediting Strategy',                                 body: 'Detailed overview of the S&P 500 index crediting strategy available within Oceanview FIA products.' },
-  { icon: Activity,         tag: 'Crediting Strategy',  title: 'Russell 2000 Crediting Strategy',                            body: 'Covers the Russell 2000 crediting strategy — how it works, what to expect, and who it may suit.' },
-  { icon: Activity,         tag: 'Crediting Strategy',  title: 'Nasdaq-100 Crediting Strategy',                              body: 'Detailed overview of the Nasdaq-100 index crediting strategy and its role in client portfolios.' },
-  { icon: TrendingUp,       tag: 'Strategy Options',    title: 'S&P 500 Par Rate Strategy Options',                          body: 'Breaks down participation rate options tied to the S&P 500, including how participation affects credited interest.' },
-  { icon: TrendingUp,       tag: 'Strategy Options',    title: 'S&P 500 Cap Rate Strategy Options',                          body: 'Outlines the cap rate options available within the S&P 500 crediting strategy and how caps are applied.' },
-  { icon: Shield,           tag: 'Risk Control',        title: 'S&P 500 Daily Risk Control 5% Index',                        body: 'Overview of the S&P 500 Daily Risk Control 5% index strategy — designed to manage volatility within defined parameters.' },
-  { icon: Shield,           tag: 'Risk Control',        title: 'S&P 500 Daily Risk Control 10% Index',                       body: 'Overview of the S&P 500 Daily Risk Control 10% index strategy and how the volatility target affects crediting.' },
-]
-
-// ── Page ──────────────────────────────────────────────────────────────────────
 export default function SalesToolsPage() {
   return (
     <main>
-
-      {/* 1 ── Hero ──────────────────────────────────────────────────────────── */}
-      <section style={{ background: '#fff', padding: '80px 0 64px', textAlign: 'center' }}>
+      <section style={{ background: '#fff', padding: '80px 0 48px', textAlign: 'center' }}>
         <div className="ov-container">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginBottom: 20 }}>
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>For Professionals</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px, 4.5vw, 62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '18ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px, 4.5vw, 62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto', maxWidth: '18ch' }}>
             FIA Sales Tools and Resources
           </h1>
+          <img src="assets/local/fia-sales-tools/hero.png" alt="FIA sales tools" style={{ width: '100%', maxWidth: 1230, height: 'auto', display: 'block', margin: '32px auto 0', borderRadius: 8 }} />
         </div>
       </section>
 
-      {/* 3 ── FIA tools ─────────────────────────────────────────────────────── */}
-      <section style={{ background: 'var(--ov-navy-1000)' }} className="ov-section">
+      <section style={{ background: '#fff', padding: '0 0 80px' }}>
         <div className="ov-container">
-          <div style={{ marginBottom: 40 }}>
-            <Eyebrow light>Fixed Indexed Annuities</Eyebrow>
-            <h2 style={{ ...S.h2, color: '#F2FCFF', marginBottom: 10 }}>FIA Sales Tools</h2>
-            <p style={{ ...S.lede, color: 'rgba(242,252,255,.62)' }}>
-              Strategy materials, crediting strategy guides, and planning tools for advisors
-              presenting fixed indexed annuity solutions.
-            </p>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18 }} className="ov-tools-grid">
-            {FIA_TOOLS.map(t => <ResourceCard key={t.title} {...t} dark />)}
+          <div className="ov-sales-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20 }}>
+            {FIA_TOOLS.map(t => <ResourceCard key={t.title} {...t} />)}
           </div>
         </div>
       </section>
 
-      {/* 4 ── CTA ───────────────────────────────────────────────────────────── */}
-      <section className="ov-section" style={{ background: '#fff' }}>
+      <section className="ov-section" style={{ background: 'var(--ov-surface-tint)' }}>
         <div className="ov-container">
           <CTABanner
             eyebrow="Support"
@@ -130,7 +78,6 @@ export default function SalesToolsPage() {
           />
         </div>
       </section>
-
     </main>
   )
 }
