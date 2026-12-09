@@ -2,6 +2,15 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (press release fixes) — OpenCode (DeepSeek V4.1 Flash) — release matches local: video, no sidebar, no CTA
+
+- Removed the **"Questions about this announcement?" sidebar** and the closing CTA from the press-release template render (they were repo additions, not on local).
+- Removed the **May 12 date** from the article header — local's article does not show one (it only appears in the Newsroom listing).
+- Added the local **video** (`Oceanview-16.mp4`, 1920×1080, 36 MB) between the intro and "Announcement:", with controls/autoplay/muted, 16:9.
+- `ArticleTemplatePage`: `date`, `sidebar` and `cta` are now optional, and a `video` block type exists.
+- "About Oceanview Life and Annuity Company" rendered as a bold paragraph (local has no heading there).
+- Verified: video loads 1920×1080, no sidebar/date/CTA, no overflow, no console errors.
+
 ## 2026-12-09 (pickleball template) — OpenCode (DeepSeek V4.1 Flash) — landing rebuilt to local's template
 
 - The generic LocalPage renderer was the problem: it showed a "Pickleball" hero, a stray image gallery and flattened text.

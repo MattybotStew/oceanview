@@ -244,6 +244,12 @@ function renderBlock(b, i) {
       return <h3 key={i} style={P.h3}>{b.text}</h3>
     case 'ul':
       return <ul key={i} style={P.ul}>{b.items.map((t, j) => <li key={j}>{t}</li>)}</ul>
+    case 'video':
+      return (
+        <div key={i} style={{ margin: '8px 0 24px', borderRadius: 16, overflow: 'hidden', background: '#000' }}>
+          <video src={b.src} controls muted autoPlay playsInline style={{ width: '100%', display: 'block', aspectRatio: b.aspect || '16 / 9' }} />
+        </div>
+      )
     case 'image':
       return (
         <div key={i} style={{ aspectRatio: '3/2', borderRadius: 16, overflow: 'hidden' }}>
@@ -301,26 +307,26 @@ function PostLayout({ post }) {
                   <Eyebrow>{post.eyebrow}</Eyebrow>
                 )}
                 <h1 style={{ ...P.h1, maxWidth: post.titleMaxWidth, marginBottom: 16 }}>{post.title}</h1>
-                <p style={P.date}>{post.date}</p>
+                {post.date && <p style={P.date}>{post.date}</p>}
               </div>
 
               {post.blocks.map((b, i) => renderBlock(b, i))}
             </article>
 
-            <aside className="ov-article-sidebar" style={{ width: 320, flexShrink: 0, position: 'sticky', top: 'calc(var(--ov-header-h, 72px) + 24px)' }}>
+            {post.sidebar && <aside className="ov-article-sidebar" style={{ width: 320, flexShrink: 0, position: 'sticky', top: 'calc(var(--ov-header-h, 72px) + 24px)' }}>
               <div style={{ background: 'var(--ov-navy-1000)', borderRadius: 12, padding: '28px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <p style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 18, color: '#F2FCFF', letterSpacing: '-0.01em', lineHeight: 1.3, margin: 0 }}>
                   {post.sidebar.text}
                 </p>
                 <PillMint onClick={post.sidebar.onClick}>{post.sidebar.label}</PillMint>
               </div>
-            </aside>
+            </aside>}
 
           </div>
         </div>
       </section>
 
-      <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
+      {post.cta && <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
         <div className="ov-container">
           <CTABanner
             eyebrow={post.cta.eyebrow}
@@ -331,7 +337,7 @@ function PostLayout({ post }) {
             onClick={post.cta.onClick}
           />
         </div>
-      </section>
+      </section>}
     </main>
   )
 }

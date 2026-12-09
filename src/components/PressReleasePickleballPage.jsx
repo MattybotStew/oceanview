@@ -10,11 +10,11 @@ const POST = {
   eyebrow: 'Press Releases',
   title: "Oceanview Named Title Sponsor of the 2026 Oceanview USA Pickleball National Championships",
   titleMaxWidth: 860,
-  date: 'May 12, 2026',
   blocks: [
     { type: 'p', text: "Oceanview Life and Annuity Company is proud to be the Title Sponsor of the 2026 USA Pickleball National Championships." },
     { type: 'p', text: "Through this partnership, Oceanview is supporting one of the country’s fastest-growing sports and a championship event that brings together athletes, fans, and families from across the nation. Pickleball’s spirit of connection, confidence, and community aligns closely with Oceanview’s commitment to helping financial professionals support their clients with clarity and confidence." },
     { type: 'p', text: "We look forward to celebrating this exciting event with USA Pickleball and the broader pickleball community." },
+    { type: 'video', src: 'assets/local/press-release-pickleball/Oceanview-16.mp4', aspect: '16 / 9' },
     { type: 'p', variant: 'bold', text: "Announcement:" },
     { type: 'p', text: "USA Pickleball is proud to announce Oceanview Life and Annuity as the new title sponsor of its premier event, now officially named the 2026 Oceanview USA Pickleball National Championships. The partnership marks a significant milestone for the organization and reinforces the continued momentum of pickleball as one of the fastest-growing sports in the country." },
     { type: 'p', text: "Set to take place October 31–November 8, 2026, at Barnes Tennis Center in San Diego, California, the 2026 Oceanview USA Pickleball National Championships will bring together the nation’s top players competing at the highest level for national titles. As the longest-standing and only National Championships requiring qualification in the sport, the event represents the pinnacle of competitive pickleball in the United States." },
@@ -24,21 +24,9 @@ const POST = {
     { type: 'quote', text: "“Pickleball’s incredible growth reflects the energy, optimism, and community that make the sport so special,” said Bill Egan, President & CEO at Oceanview Life and Annuity Company. “We’re excited to partner with USA Pickleball and support an event that brings together athletes and fans from across the country. The 2026 Oceanview USA Pickleball National Championships will be an unforgettable celebration of the sport.”" },
     { type: 'p', text: "In addition to world-class competition, the Championships will deliver an enhanced fan experience, community engagement opportunities, and national media exposure, further solidifying San Diego’s reputation as a premier destination for sports tourism." },
     { type: 'p', text: "For more information about the 2026 Oceanview USA Pickleball National Championships, visit usapickleballnationals.com." },
-    { type: 'h3', text: "About Oceanview Life and Annuity Company" },
+    { type: 'p', variant: 'bold', text: 'About Oceanview Life and Annuity Company' },
     { type: 'p', text: "Oceanview Life and Annuity Company is focused on helping individuals build financial confidence for retirement through straightforward, transparent annuity solutions. The company offers fixed and fixed-indexed annuities designed to provide principal protection, tax-deferred growth potential, and dependable retirement income solutions. Backed by strong financial stewardship and a commitment to service, Oceanview partners with financial professionals nationwide to help clients navigate retirement with confidence." },
   ],
-  sidebar: {
-    text: 'Questions about this announcement? Our team can help.',
-    label: 'Contact Us',
-    onClick: () => { window.location.hash = 'contact' },
-  },
-  cta: {
-    eyebrow: 'Learn More',
-    title: 'Explore Oceanview annuities.',
-    body: 'Fixed and fixed indexed annuities designed for long-term retirement goals.',
-    label: 'View Products',
-    onClick: () => { window.location.hash = 'products' },
-  },
 }
 
 export default function PressReleasePickleballPage() {
