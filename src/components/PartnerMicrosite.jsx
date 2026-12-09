@@ -21,8 +21,8 @@ const S = {
   bodyDark:{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.68)', lineHeight: 1.68, margin: 0 },
   small:   { fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: '#4A5568', lineHeight: 1.6, margin: 0 },
   micro:   { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--ov-teal-600)' },
-  accent:  { fontStyle: 'italic', color: 'var(--ov-teal-300)' },
-  accentDark: { fontStyle: 'italic', color: 'var(--ov-teal-600)' },
+  accent:  { fontStyle: 'normal', color: 'var(--ov-teal-300)' },
+  accentDark: { fontStyle: 'normal', color: 'var(--ov-teal-600)' },
   card:    { background: '#fff', borderRadius: 14, border: '1px solid rgba(13,31,78,.09)', padding: '22px 22px 20px' },
 }
 

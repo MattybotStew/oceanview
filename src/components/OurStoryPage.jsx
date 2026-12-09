@@ -4,8 +4,8 @@ import { Eyebrow } from './common.jsx'
 const S = {
   h2:               { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   h2Light:          { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  accent:           { fontStyle: 'italic', color: '#70BABF' },
-  accentBlue:       { fontStyle: 'italic', color: '#2494C1' },
+  accent:           { fontStyle: 'normal', color: '#70BABF' },
+  accentBlue:       { fontStyle: 'normal', color: '#2494C1' },
   body:             { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: '#4A5568', lineHeight: 1.75, margin: 0 },
   bodyDark:         { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: 'rgba(242,252,255,.65)', lineHeight: 1.75, margin: 0 },
 }
@@ -76,9 +76,9 @@ function Timeline() {
             <div style={{ position: 'relative', flex: '1 1 320px', minWidth: 0, paddingLeft: 32 }}>
               {/* Dot — centered on the vertical line */}
               <div style={{ position: 'absolute', left: -4.5, top: 6, width: 9, height: 9, borderRadius: '50%', background: '#2494C1', border: '2px solid #fff', boxShadow: '0 0 0 3px rgba(36,148,193,.2)' }} />
-              <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: '#2494C1', marginBottom: 8 }}>{m.year}</div>
+              <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 16, lineHeight: '25.6px', color: '#374151', marginBottom: 8 }}>{m.year}</div>
               <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(18px,1.8vw,24px)', color: '#0D1F4E', letterSpacing: '-0.015em', lineHeight: 1.2, margin: '0 0 10px' }}>{m.heading}</h3>
-              <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0, maxWidth: '62ch' }}>{m.body}</p>
+              <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#374151', lineHeight: 1.7, margin: 0, maxWidth: '62ch' }}>{m.body}</p>
             </div>
           </div>
         ))}
@@ -118,7 +118,7 @@ export default function OurStoryPage() {
       {/* Opening narrative */}
       <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
         <div className="ov-container">
-          <div style={{ display: 'flex', gap: 80, alignItems: 'flex-start', flexWrap: 'wrap' }} className="ov-split-row">
+          <div style={{ display: 'flex', gap: 80, alignItems: 'center', flexWrap: 'wrap' }} className="ov-split-row">
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
               <Eyebrow>The Foundation</Eyebrow>
               <h2 style={{ ...S.h2, marginBottom: 24 }}>
@@ -147,7 +147,7 @@ export default function OurStoryPage() {
             {STATS.map((s, i) => (
               <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 20px', borderLeft: i > 0 ? '1px solid rgba(255,255,255,.07)' : 'none', textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,3.5vw,48px)', color: '#F2FCFF', letterSpacing: '-0.03em', lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', marginTop: 8 }}>{s.label}</div>
+                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: '#F2FCFF', marginTop: 8 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -212,6 +212,7 @@ export default function OurStoryPage() {
             eyebrow="Meet the Team"
             title="The people behind"
             titleAccent="the promise."
+            headingStyle={{ fontWeight: 400 }}
             body="Our executive team and board bring decades of insurance, finance, and regulatory expertise to every decision we make."
             cta="Meet Our Leadership"
             onClick={() => { window.location.hash = 'leadership'; }}

@@ -263,7 +263,7 @@ const S = {
     fontWeight: 400,
     fontSize: 11,
     lineHeight: '17.6px',
-    color: 'rgba(255,255,255,.42)',
+    color: '#F2FCFF',
     margin: 0,
     maxWidth: 1200,
   },

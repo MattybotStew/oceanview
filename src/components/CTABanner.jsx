@@ -50,7 +50,7 @@ const S = {
     margin: 0,
   },
   accent: {
-    fontStyle: 'italic',
+    fontStyle: 'normal',
     color: '#70BABF',
   },
   body: {

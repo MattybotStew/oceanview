@@ -32,8 +32,8 @@ const S = {
     lineHeight: 1.12,
     margin: 0,
   },
-  accent: { fontStyle: 'italic', color: '#70BABF' },
-  accentBlue: { fontStyle: 'italic', color: '#2494C1' },
+  accent: { fontStyle: 'normal', color: '#70BABF' },
+  accentBlue: { fontStyle: 'normal', color: '#2494C1' },
   body: {
     fontFamily: 'var(--ov-ff-sans)',
     fontSize: 15,

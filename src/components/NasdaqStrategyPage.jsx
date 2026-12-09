@@ -6,8 +6,8 @@ import { Eyebrow } from './common.jsx'
 const S = {
   h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   h2Light: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  accent: { fontStyle: 'italic', color: '#70BABF' },
-  accentLight: { fontStyle: 'italic', color: '#2494C1' },
+  accent: { fontStyle: 'normal', color: '#70BABF' },
+  accentLight: { fontStyle: 'normal', color: '#2494C1' },
   body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
   bodyDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
   iconTile: { width: 44, height: 44, borderRadius: 10, background: 'rgba(36,148,193,.12)', border: '1px solid rgba(36,148,193,.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
@@ -136,7 +136,7 @@ export default function NasdaqStrategyPage() {
               <div>
                 <Eyebrow>Why This Index</Eyebrow>
                 <h2 style={{ ...S.h2, marginBottom: 14 }}>
-                  Innovation-driven upside, <em style={{ fontStyle: 'italic', color: '#2494C1' }}>with zero market risk.</em>
+                  Innovation-driven upside, <em style={{ fontStyle: 'normal', color: '#2494C1' }}>with zero market risk.</em>
                 </h2>
               </div>
               <p style={S.body}>

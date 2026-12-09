@@ -898,3 +898,8 @@ Created 8 new detail page components in `src/components/`:
 - Local WP (`~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/oceanview-wpbakery.css`): appended a 2026-12-09 block for About (page-id-11) — first Learn More link 18px/29px/600, and the A.M. Best note restyled to the homepage footnote. Backup of the pre-edit file: scratchpad `oceanview-wpbakery.css.bak`. Not on WPE staging yet (SFTP pending).
 - Local About (page-id-11): zeroed padding on the A.M. Best note's row so spacing matches the repo (CTA box→note 101px, note→footer 40px). Note stays an editable WPBakery text block.
 - Local About: A.M. Best note row background set to #fff (was #f9f9f9) to match the repo.
+- Our Story (#our-story): CTA heading "The people behind the promise." set to fontWeight 400 (CTABanner default is 800). All headings on the page are now 400, matching local. Sizes still differ (H1 62px vs 57.6, H2 44px vs 43.2) and were not changed.
+- Our Story timeline: year labels now 16px/600/25.6px in #374151 (were 11px uppercase #2494C1); body copy #374151 (was #4A5568). Headings already matched.
+- Our Story stat labels: colour #F2FCFF full strength (was rgba .45), matching local.
+- Our Story Foundation row: alignItems center (was flex-start) so the heading centres vertically against the body copy. Headings site-wide: heading accents are upright (no italics), per the repo rule.
+- Footer disclaimer (Annuities are products…) now #F2FCFF full opacity (was rgba(255,255,255,.42)), matching local.

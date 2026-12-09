@@ -31,8 +31,8 @@ const S = {
     fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)',
     color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0,
   },
-  accent:    { fontStyle: 'italic', color: '#70BABF' },
-  accentBlue:{ fontStyle: 'italic', color: '#2494C1' },
+  accent:    { fontStyle: 'normal', color: '#70BABF' },
+  accentBlue:{ fontStyle: 'normal', color: '#2494C1' },
   body:      { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
   bodyDark:  { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.68)', lineHeight: 1.7, margin: 0 },
 }

@@ -11,7 +11,7 @@ const go = (route) => { window.location.hash = route }
 const S = {
   h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 3.4vw, 46px)', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
   h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 22, letterSpacing: '-0.015em', lineHeight: 1.2, color: '#0D1F4E', margin: 0 },
-  accent: { fontStyle: 'italic', color: '#70BABF' },
+  accent: { fontStyle: 'normal', color: '#70BABF' },
   body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: 1.7, color: '#4A5568', margin: 0 },
   label: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.1px', textTransform: 'uppercase', color: '#2494C1', margin: 0 },
 }

@@ -13,7 +13,7 @@ const S = {
   h1:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 5.5vw, 63px)', color: '#F2FCFF', lineHeight: 1.1, margin: 0 },
   h2:       { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px, 3vw, 40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
   h2Light:  { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px, 3vw, 40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  accent:   { fontStyle: 'italic', color: '#70BABF' },
+  accent:   { fontStyle: 'normal', color: '#70BABF' },
   body:     { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
   bodyDark: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'rgba(242,252,255,.65)', lineHeight: 1.7, margin: 0 },
 
@@ -168,7 +168,7 @@ export default function PartnerLandingPage({ data }) {
           <div style={{ marginBottom: 48, maxWidth: 600 }}>
             <Eyebrow>Why Oceanview</Eyebrow>
             <h2 style={{ ...S.h2, marginBottom: 14 }}>
-              Built for advisors who <em style={{ fontStyle: 'italic', color: '#2494C1' }}>expect more.</em>
+              Built for advisors who <em style={{ fontStyle: 'normal', color: '#2494C1' }}>expect more.</em>
             </h2>
             <p style={S.body}>
               We focus exclusively on fixed annuity solutions — every product, every rate, and every service decision reflects a singular commitment to the retirement market.
@@ -220,7 +220,7 @@ export default function PartnerLandingPage({ data }) {
         <div className="ov-container">
           <div style={{ maxWidth: 640, marginBottom: 48 }}>
             <Eyebrow>Advisor Resources</Eyebrow>
-            <h2 style={{ ...S.h2, marginBottom: 12 }}>Everything you need <em style={{ fontStyle: 'italic', color: '#2494C1' }}>to close.</em></h2>
+            <h2 style={{ ...S.h2, marginBottom: 12 }}>Everything you need <em style={{ fontStyle: 'normal', color: '#2494C1' }}>to close.</em></h2>
             <p style={S.body}>
               Client brochures, rate sheets, and sales tools — all in one place. Questions?
               Call the <strong>{resources.salesDeskName}: </strong>
@@ -251,7 +251,7 @@ export default function PartnerLandingPage({ data }) {
           <div className="ov-container">
             <div style={{ maxWidth: 560, marginBottom: 40 }}>
               <Eyebrow>Get Support</Eyebrow>
-              <h2 style={{ ...S.h2, marginBottom: 10 }}>We're here <em style={{ fontStyle: 'italic', color: '#2494C1' }}>to help.</em></h2>
+              <h2 style={{ ...S.h2, marginBottom: 10 }}>We're here <em style={{ fontStyle: 'normal', color: '#2494C1' }}>to help.</em></h2>
               <p style={S.body}>Reach the right team for product questions, illustrations, or platform support.</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} className="lpl-pillars-grid">
