@@ -36,6 +36,13 @@ Structure: Header (desktop 3:58 / compact 3:640 at 1024 and 390 — matches loca
 
 **Component sweep:** existing pages were checked. CTA sections already wrap a `CTA / Banner` instance; Homepage stats already use `Stats / Item`. The only hand-built repeated block left was **Our Story's 4 stats** (×3 widths) — replaced with the new `Stats / Item Display` instances. Remaining hand-built: Homepage ×5 `Hero`/`Rates CTA` and Our Story `Hero` (text-only, no image) — both are one-off composites with no matching component variant yet; flagged for a `Hero / Home` + `Hero / Text` pair.
 
+## 2026-12-09 (product important info) — OpenCode (DeepSeek V4.1 Flash) — HVM + Harbourview FIA disclosures
+
+- Added local's full **Important Information** disclosure block to `harbourview-myga` (11 paragraphs) and `harbourview-fia` (14 paragraphs), rendered by the existing `importantInfo` path before the bottom CTA.
+- Local's rate tabs render **empty panels** (values injected client-side), so our published-schedule values remain an improvement over an empty tab set.
+- Audit improvement: HFIA missing blocks 34 → **20**, HVM 22 → **11**; heights converged by ~1.0–1.3k px.
+- Verified 1440: section present, no overflow, no console errors.
+
 ## 2026-12-09 (product rate sections 2) — OpenCode (DeepSeek V4.1 Flash) — CapLock + Sky
 
 - Added local **Current rates** sections to `caplock` ("Current CapLock FIA Rates", 5/7-year guaranteed caps 9.60% / 9.55%) and `sky-harbourview-myga` ("Current Sky Harbourview MYGA Rates", 3/5/7/10-year Standard band), with local sub-copy and effective dates.
