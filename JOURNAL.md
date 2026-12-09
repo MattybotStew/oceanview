@@ -19,9 +19,9 @@ Shared session log for all AI agents. Newest entries at the top.
 **Products frames** (after Press Release — 390, 200px gaps, x = 26,626 / 28,266 / 29,530):
 | Frame | Figma height | Browser height |
 |---|---|---|
-| Products — 1440 | 5,216 | 5,191 |
-| Products — 1024 | 4,789 | 5,073 |
-| Products — 390 | 8,511 | 9,386 |
+| Products — 1440 | 5,167 | 5,191 |
+| Products — 1024 | 4,916 | 5,073 |
+| Products — 390 | 9,225 | 9,386 |
 
 Structure: Header (desktop 3:58 / compact 3:640 at 1024 and 390 — matches localhost) → Hero / Page variant with the dock-couple photo → 40px gap → product nav (2 category chips + 3 product tabs; mobile = category picker + scrollable tab strip) → white Fixed Annuities band (480/403/358 photo + copy + 3 checks, then 2-up cards and the full-width Sky card) → navy Fixed Indexed band (photo left, same anatomy, 2 dark cards) → CTA / Banner ("Find the right annuity for your clients." / Contact Sales) → Footer Signup → Footer.
 
@@ -29,6 +29,8 @@ Structure: Header (desktop 3:58 / compact 3:640 at 1024 and 390 — matches loca
 - `resize()` resets sizing modes — every helper must re-apply `primaryAxisSizingMode`/`counterAxisSizingMode` *after* resize, or auto-layout frames freeze at the resize height.
 - Frames appended to an auto-layout root need `layoutSizingHorizontal="FILL"`, otherwise they keep their 100px build width and centre off-canvas.
 - `text` nodes have no `padding` — wrap the label in a frame to add spacing.
+- Card inner rows (`Header`, `Heading`, `Bullets`, `Label Wrap`, `Bullet n`, List rows) must be **FILL**, not fixed, or a resized card keeps its 588px desktop innards and overflows. Instances created before the change need the override re-applied per instance.
+- The last card in the Fixed Annuities grid (Sky) is **full width**: 1200 / 960 / 358.
 - **Mobile Hero / Page renders broken when the instance carries any override** (text, fill, button label): lines compress and overlap. Fix used here: bake the copy + photo into the `Size=Mobile` variant and place a **no-override instance**. The desktop/tablet variants are unaffected. Also fixed the hero `Eyebrow Wrap` height (was 10px, clipping the 16px eyebrow).
 - The capture tool renders multi-line text unreliably at scale < 1 — verify hero type at scale 1.
 
