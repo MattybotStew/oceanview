@@ -2,6 +2,13 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (press release) — OpenCode (DeepSeek V4.1 Flash) — Pickleball title-sponsor page
+
+- New route **`#press-release-pickleball-2026`** (`PressReleasePickleballPage.jsx`) ported verbatim from local `/press_releases_list/oceanview-named-title-sponsor-of-the-2026-oceanview-usa-pickleball-national-championships/` — title, May 12 2026 date, 15 blocks including both pull quotes and the "About Oceanview" section.
+- `ArticleTemplatePage` gained a **`quote` block** (teal left rule, navy 17px, optional attribution) for press-release pull quotes.
+- Newsroom card updated to local's exact title/date and its "Read more" now opens the page.
+- Verified 1440 + 390: all 15 local blocks present, no overflow, no console errors.
+
 ## 2026-12-09 (rates cards + sales tools) — OpenCode (DeepSeek V4.1 Flash)
 
 - **Individuals + Professionals** no longer show `X.XX%` / `Effective [DATE]` placeholders. Both render the published tables (Harbourview, CurrentRate, Sky, Harbourview FIA, CapLock) via `BandTable` / `StrategyTable`, exported from `RatesPage.jsx`. Individuals total-assets stat set to local's **$14.0 Billion**.

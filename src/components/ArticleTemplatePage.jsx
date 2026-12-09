@@ -233,6 +233,13 @@ function renderBlock(b, i) {
       const style = b.variant === 'bold' ? P.bodyBold : b.variant === 'note' ? { ...P.body, fontSize: 13, color: '#6B7280' } : P.body
       return <p key={i} style={style}>{b.text}</p>
     }
+    case 'quote':
+      return (
+        <blockquote key={i} style={{ margin: '8px 0 24px', padding: '4px 0 4px 20px', borderLeft: '3px solid #71BABF' }}>
+          <p style={{ ...P.body, fontSize: 17, lineHeight: 1.65, color: '#0D1F4E', margin: 0 }}>{b.text}</p>
+          {b.attribution && <footer style={{ ...P.body, fontSize: 13, color: '#6B7280', marginTop: 10 }}>{b.attribution}</footer>}
+        </blockquote>
+      )
     case 'h3':
       return <h3 key={i} style={P.h3}>{b.text}</h3>
     case 'ul':

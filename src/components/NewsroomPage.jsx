@@ -30,10 +30,11 @@ const ARTICLES = [
   },
   {
     category: "Press Releases",
-    title: "Oceanview Named Title Sponsor of the 2026 USA Pickleball National Championships",
-    date: "May 28, 2026",
-    body: "Oceanview Life and Annuity Company is proud to be the Title Sponsor of the 2026 USA Pickleball National Championships. Through this partnership, Oceanview is supporting one of the country's fastest-growing sports and a championship event that brings together athletes, fans, and families from across the nation.",
+    title: "Oceanview Named Title Sponsor of the 2026 Oceanview USA Pickleball National Championships",
+    date: "May 12, 2026",
+    body: "Oceanview Life and Annuity Company is proud to be the Title Sponsor of the 2026 USA Pickleball National Championships. Through this partnership, Oceanview is supporting one of the country’s fastest-growing sports and a championship event that brings together athletes, fans, and families from across the nation.",
     hasDownload: false,
+    route: 'press-release-pickleball-2026',
   },
   {
     category: "Compliance Corner",
@@ -122,7 +123,7 @@ const S = {
   },
 };
 
-function Article({ category, title, date, body, hasDownload }) {
+function Article({ category, title, date, body, hasDownload, route }) {
   return (
     <div style={S.article}>
       <div style={S.catRow}>
@@ -133,7 +134,7 @@ function Article({ category, title, date, body, hasDownload }) {
       <h2 style={S.articleTitle}>{title}</h2>
       <p style={S.articleBody}>{body}</p>
       <div style={S.btnRow}>
-        <PillNavy onClick={() => window.location.hash = 'newsroom'}>Read more</PillNavy>
+        <PillNavy onClick={() => window.location.hash = route || 'newsroom'}>Read more</PillNavy>
         {hasDownload && (
           <PillGhost onClick={() => window.location.hash = 'downloads'}>Download Rate Sheet (PDF)</PillGhost>
         )}

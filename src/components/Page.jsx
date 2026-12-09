@@ -21,6 +21,7 @@ import NationalSeniorGamesPage from './NationalSeniorGamesPage.jsx'
 import ProtectionForWhatsNextPage from './ProtectionForWhatsNextPage.jsx'
 import BlogPage from './BlogPage.jsx'
 import BlogArticlePage from './BlogArticlePage.jsx'
+import PressReleasePickleballPage from './PressReleasePickleballPage.jsx'
 import BlogProtectionAgentArticlePage from './BlogProtectionAgentArticlePage.jsx'
 import BlogProtectionClientArticlePage from './BlogProtectionClientArticlePage.jsx'
 import HarbourviewFIAPage from './HarbourviewFIAPage.jsx'
@@ -124,6 +125,7 @@ const PAGE_ROUTES = new Set([
   "harbourview-currentrate-myga-comparison", "caplock-harbourview-fia-comparison",
   "how-oceanview-mygas-compare",
   "compliance-corner",
+  "press-release-pickleball-2026",
   "rates",
   "disclaimers", "privacy", "terms", "accessibility", "agent-portal", "design", "nav-dropdowns", "product-tab-examples", "products-filter-test",
   // product pages — canonical routes
@@ -217,6 +219,7 @@ export default function Page() {
       "caplock-harbourview-fia-comparison": "CapLock FIA or Harbourview FIA? — Oceanview",
       "how-oceanview-mygas-compare": "How Oceanview MYGAs Compare — Oceanview",
       "compliance-corner": "Compliance Corner — Oceanview",
+      "press-release-pickleball-2026": "Oceanview Named Title Sponsor of the 2026 Oceanview USA Pickleball National Championships — Oceanview",
       "rates": "Current Annuity Rates — Oceanview",
     };
     const descriptions = {
@@ -258,6 +261,7 @@ export default function Page() {
       "caplock-harbourview-fia-comparison": "Compare CapLock FIA and Harbourview FIA — cap predictability versus broader interest-crediting choice.",
       "how-oceanview-mygas-compare": "How Oceanview MYGAs compare with other A-rated carriers across 2-, 3- and 4-year terms — rates, terms and what to consider.",
       "compliance-corner": "Compliance Corner is Oceanview's compliance e-newsletter — download every issue from the archive.",
+      "press-release-pickleball-2026": "Oceanview Life and Annuity Company is the Title Sponsor of the 2026 Oceanview USA Pickleball National Championships, October 31–November 8, 2026 in San Diego.",
       "rates": "Current MYGA and FIA rates for every Oceanview product — guaranteed rates, caps and participation rates in one place.",
     };
     document.title = titles[route] || (LOCAL_PAGES[route] ? `${LOCAL_PAGES[route].title} — Oceanview` : "Oceanview Life and Annuity");
@@ -336,6 +340,7 @@ export default function Page() {
       }
       case "insights":          return <InsightsPage />;
       case "professionals":     return <ProfessionalsPage />;
+      case "press-release-pickleball-2026": return <PressReleasePickleballPage />;
       case "sales-tools":       return <SalesToolsPage />;
       case "agent-faqs":        return <AgentFAQsPage />;
       case "contact":           return <ContactPage />;
