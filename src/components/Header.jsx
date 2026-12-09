@@ -627,7 +627,15 @@ function MobileNavItem({ name, config, expanded, onToggle, onClose, onNav }) {
   const isClickable = !!clickableNames[name];
 
   if (!config) {
-    return <button style={rowStyle} onClick={() => { onNav && onNav(name); onClose(); }}>{name}</button>;
+    return (
+      <a
+        href={`#${name.toLowerCase()}`}
+        onClick={(e) => { e.preventDefault(); onNav && onNav(name); onClose(); }}
+        style={{ ...rowStyle, textDecoration: "none" }}
+      >
+        {name}
+      </a>
+    );
   }
 
   return (

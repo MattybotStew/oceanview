@@ -288,47 +288,46 @@ export default function Footer({ hideSignup = false }) {
 
   const navCols = [
     {
-      title: 'Products',
+      title: 'Individuals',
       links: [
-        { label: 'Harbourview MYGA',           href: '#harbourview-myga'     },
-        { label: 'Horizon MYGA',               href: '#horizon-myga'         },
-        { label: 'Sky Harbourview MYGA',       href: '#sky-harbourview-myga' },
-        { label: 'Current Rate Fixed Annuity', href: '#current-rate-fia'     },
-        { label: 'Harbourview FIA',            href: '#harbourview-fia'       },
-        { label: 'CapLock',                    href: '#caplock'               },
-        { label: 'LevelCap',                   href: '#levelcap'              },
-        { label: 'Topsider',                   href: '#topsider'              },
+        { label: 'Products',         href: '#products'         },
+        { label: 'Rates',            href: '#rates'            },
+        { label: 'Client Resources', href: '#client-resources' },
+        { label: 'Downloads',        href: '#brochures'        },
+        { label: 'For Individuals',  href: '#individuals'      },
       ],
     },
     {
-      title: 'Company',
+      title: 'Financial Professionals',
       links: [
-        { label: 'Our Story',          href: '#our-story'    },
-        { label: 'Leadership',         href: '#leadership'   },
-        { label: 'Board of Directors', href: '#board'        },
-        { label: 'Newsroom',           href: '#newsroom'     },
-        { label: 'Careers',            href: 'https://careers.bayview.com/oceanview' },
+        { label: 'Rates',                  href: '#rates'             },
+        { label: 'Products',               href: '#products'          },
+        { label: 'Sales Tools',            href: '#sales-tools'       },
+        { label: 'State Approval Charts',  href: '#state-approval'    },
+        { label: 'Get Appointed Now',      href: '#get-appointed-now' },
+        { label: 'Contact',                href: '#contact'           },
+        { label: 'Agent Portal',           href: '#agent-portal'      },
       ],
     },
     {
-      title: 'Client Resources',
+      title: 'About Oceanview',
       links: [
-        { label: 'Case Studies',               href: '#client-resources?tab=case-studies' },
-        { label: 'Downloads',                  href: '#client-resources?tab=downloads'    },
-        { label: 'Brochures, Applications & Forms', href: '#brochures'                  },
-        { label: 'Glossary',                   href: '#client-resources?tab=glossary'     },
-        { label: 'Rates',                      href: '#client-resources?tab=rates'        },
-        { label: 'How Oceanview MYGAs Compare', href: '#client-resources?tab=comparisons'  },
-        { label: 'Cookies Preferences',        href: '#privacy'                           },
+        { label: 'About',              href: '#about'      },
+        { label: 'Leadership',         href: '#leadership' },
+        { label: 'Board of Directors', href: '#board'      },
+        { label: 'Insights',           href: '#insights'   },
+        { label: 'Newsroom',           href: '#newsroom'   },
+        { label: 'Contact',            href: '#contact'    },
       ],
     },
     {
-      title: 'Insights',
+      title: 'Resources',
       links: [
-        { label: 'Retirement Risk Series',      href: '#retirement-risk' },
-        { label: 'Life Events Series',          href: '#life-events'     },
-        { label: 'White Papers',                href: '#white-papers'    },
-        { label: 'Financial Professional Blog', href: '#blog'            },
+        { label: 'Insights',         href: '#insights'         },
+        { label: 'FAQs',             href: '#faq'              },
+        { label: 'Client Resources', href: '#client-resources' },
+        { label: 'Downloads',        href: '#brochures'        },
+        { label: 'Blog',             href: '#blog'             },
       ],
     },
   ];
@@ -418,6 +417,15 @@ export default function Footer({ hideSignup = false }) {
               Oceanview Life and Annuity Company offers fixed and fixed-indexed annuities designed for long-term retirement security.
             </p>
             <div style={S.socialRow}>
+              {/* X (Twitter) — local footer order: X first, then LinkedIn */}
+              <a href="https://twitter.com/ovlifeannuity" target="_blank" rel="noopener noreferrer" style={S.socialBtn} aria-label="X / Twitter"
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,.12)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.629L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
               {/* LinkedIn */}
               <a href="https://www.linkedin.com/company/oceanview-life-and-annuity/" target="_blank" rel="noopener noreferrer" style={S.socialBtn} aria-label="LinkedIn"
                 onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,.12)'; }}
@@ -425,15 +433,6 @@ export default function Footer({ hideSignup = false }) {
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-              </a>
-              {/* X (Twitter) */}
-              <a href="https://twitter.com/ovlifeannuity" target="_blank" rel="noopener noreferrer" style={S.socialBtn} aria-label="X / Twitter"
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,.12)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.629L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
               </a>
             </div>
