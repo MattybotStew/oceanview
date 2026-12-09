@@ -842,3 +842,10 @@ Created 8 new detail page components in `src/components/`:
 - **Mobile CTA gap:** `.pdt-hero-match .ov-hero-content > :last-child { gap: 24px !important }` (local stacks the buttons 24px apart; PageHero's inline 12px gap is overridden only inside the product scope).
 - Measured against local at 390px: card height, title, and buttons match exactly on Harbourview MYGA and LevelCap. Desktop is unchanged: Harbourview MYGA exact; LevelCap 2px high on the title and buttons.
 - Not measured: the other four product pages' mobile heroes (local heights may differ from 555 too).
+
+## Product hero mobile: top-anchored (2026-12-08, Claude Code, supersedes the fixed-height note above)
+
+- **≤480px, product heroes (`pdt-hero-match`):** the card sizes to its content (`height: auto`), and the text block is static, top-anchored, with padding `var(--pdt-hero-m-py, 32px) 24px`. Local works this way: card heights vary by page.
+- **Per-page:** `heroMobilePadding` (CapLock = 58; its local eyebrow sits 58px from the card top). `heroMobileHeight` is removed.
+- **Measured at 390px against local:** Harbourview MYGA, LevelCap, Sky Harbourview MYGA, CurrentRate FIA and Harbourview FIA match exactly for card height, title and buttons. CapLock is within 1px.
+- Desktop (1440px) unchanged.

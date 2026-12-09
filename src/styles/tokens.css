@@ -2154,5 +2154,10 @@ a { color: inherit; text-decoration: none; }
   .pdt-hero-match .ov-hero-content { gap: 20px; transform: translateY(-50%); }
   .pdt-hero-match .ov-hero-title { margin-top: 30px !important; }
   .pdt-hero-match .ov-hero-content > :last-child { gap: 24px !important; }
-  .pdt-hero-match .ov-hero-card { height: var(--pdt-hero-m-h, 555px); }
+}
+
+/* Product hero mobile: top-anchored, card sizes to content (matches local 390px). */
+@media (max-width: 480px) {
+  .pdt-hero-match .ov-hero-card { height: auto !important; }
+  .pdt-hero-match .ov-hero-content { position: relative !important; top: auto !important; left: 0 !important; transform: none !important; padding: var(--pdt-hero-m-py, 32px) 24px !important; }
 }

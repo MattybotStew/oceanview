@@ -474,7 +474,7 @@ export default function ProductDetailPage({ product }) {
     <main>
 
       {/* ── Hero ──────────────────────────────────────────────────────────── */}
-      <div className={product.heroLocalLayout ? "pdt-hero-match" : undefined} style={product.heroMobileHeight ? { "--pdt-hero-m-h": product.heroMobileHeight + "px" } : undefined}>
+      <div className={product.heroLocalLayout ? "pdt-hero-match" : undefined} style={product.heroMobilePadding ? { "--pdt-hero-m-py": product.heroMobilePadding + "px" } : undefined}>
       <PageHero
         image={product.image}
         imgFocus={product.imgFocus}
