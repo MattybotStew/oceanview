@@ -270,6 +270,8 @@ const PRODUCT = {
       eyebrow: "For financial professionals",
       heading: "Sky Harbourview MYGA Resources",
       sub: "Access materials to support product evaluation and the client conversation.",
+      linkTitleWeight: 400,
+      linkTitleLineHeight: '29px',
       links: [
         { label: "Current Rate Sheet", hash: "client-resources?tab=rates" },
         { label: "Product Spec Sheet", hash: "brochures" },

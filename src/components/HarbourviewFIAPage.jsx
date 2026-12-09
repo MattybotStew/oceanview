@@ -270,6 +270,8 @@ const PRODUCT = {
       eyebrow: "Annuities, Explained",
       heading: "Want to Understand FIAs First?",
       sub: "Learn how FIAs use market indexes as part of an interest-crediting calculation, how caps and participation rates work, what protection means and what to understand before choosing a strategy.",
+      linkTitleLineHeight: '29px',
+      linkDetailLineHeight: '29px',
       links: [
         { label: "How Fixed Indexed Annuities Work", detail: "Learn How Fixed Indexed Annuities Work", hash: "fia-overview" },
       ],
@@ -300,6 +302,8 @@ const PRODUCT = {
       eyebrow: "For Financial Professionals",
       heading: "Harbourview FIA Resources",
       sub: "Access materials to support product evaluation and the client conversation.",
+      linkTitleLineHeight: '29px',
+      linkDetailLineHeight: '29px',
       links: [
         { label: "Current Rate Sheet", detail: "Current caps, participation rates, and fixed rates", hash: "client-resources?tab=rates" },
         { label: "Product Spec Sheet", detail: "Contract specifications and state availability", hash: "brochures" },

@@ -777,8 +777,8 @@ export default function ProductDetailPage({ product }) {
                           style={{ ...S.card, padding: '18px 22px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, textAlign: 'left', cursor: 'pointer', width: '100%' }}
                         >
                           <span>
-                            <span style={{ display: 'block', ...S.itemTitle }}>{link.label}</span>
-                            {link.detail && <span style={{ display: 'block', ...S.itemBody, marginTop: 4 }}>{link.detail}</span>}
+                            <span style={{ display: 'block', ...S.itemTitle, ...(block.linkTitleWeight && { fontWeight: block.linkTitleWeight }), ...(block.linkTitleLineHeight && { lineHeight: block.linkTitleLineHeight }) }}>{link.label}</span>
+                            {link.detail && <span style={{ display: 'block', ...S.itemBody, marginTop: 4, ...(block.linkDetailLineHeight && { lineHeight: block.linkDetailLineHeight }) }}>{link.detail}</span>}
                           </span>
                           <ChevronRight size={16} color="#2494C1" />
                         </button>

@@ -275,6 +275,8 @@ const PRODUCT = {
       eyebrow: "For Financial Professionals",
       heading: "CurrentRate MYGA Resources",
       sub: "Access materials to support product evaluation and the client conversation.",
+      linkTitleWeight: 400,
+      linkTitleLineHeight: '29px',
       links: [
         { label: "Current Rate Information", hash: "client-resources?tab=rates" },
         { label: "Product Brochure", hash: "brochures" },
