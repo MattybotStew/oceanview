@@ -854,3 +854,10 @@ Created 8 new detail page components in `src/components/`:
 
 - Local has a 4px larger eyebrow-to-title gap on LevelCap. Scoped `.pdt-levelcap .pdt-hero-match .ov-hero-title { margin-top: 14px !important }` at ≥721px. The shared 10px margin is kept for every other product page, which already match.
 - Measured at 1440px: LevelCap title and buttons match local exactly. Harbourview MYGA unchanged.
+
+## Post pages: one template for Risk Series and Life Events Series (2026-12-09, Claude Code)
+
+- **New:** `src/components/RiskSeriesArticlePage.jsx` — one template taking a `post` object (title, intro, icon, series label, back hash/label, three sections, CTA). Markup and styles come from the former RRS pages.
+- **Converted to thin wrappers:** RRSMarketRisk, RRSInflationRisk, RRSLongevityRisk, RRSInterestRateRisk, LESApproachingRetirement, LESMarketVolatility, LESFinancialWindfall, LESCareerTransitions. Each holds only its copy and icon.
+- **Verified:** rendered `<main>` HTML for all 8 at 1440 and 390 is byte-identical to the pre-change snapshot.
+- **Not converted:** the three blog articles (`BlogArticlePage`, `BlogProtectionAgentArticlePage`, `BlogProtectionClientArticlePage`). They use a different layout (text column with sticky sidebar, lists, download row), so they still need a decision.
