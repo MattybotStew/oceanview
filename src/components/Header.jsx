@@ -41,18 +41,8 @@ export const NAV_DROPDOWNS = {
         body: "Guaranteed interest rate for a defined period — predictable, tax-deferred growth with no market exposure.",
         links: [
           { label: "Harbourview MYGA",      href: "#harbourview-myga",     desc: "Guaranteed premium, guaranteed yield, and the benefits of tax deferral over a defined term." },
-          { label: "Horizon MYGA",          href: "#horizon-myga",         desc: "A clear path to predictable growth — straightforward guaranteed accumulation with no market exposure." },
+          { label: "CurrentRate MYGA",      href: "#current-rate-fia",     desc: "Designed to stay aligned with todays market." },
           { label: "Sky Harbourview MYGA",  href: "#sky-harbourview-myga", desc: "Guaranteed yield, tax-deferred growth, and a death benefit for beneficiaries included at no extra cost." },
-        ],
-      },
-      {
-        label: "Fixed Annuities with Flexibility",
-        eyebrow: "FLEXIBLE GROWTH",
-        heading: "Fixed Annuities with Flexibility",
-        body: "Guaranteed interest today with options to adjust as your retirement goals evolve.",
-        links: [
-          { label: "Current Rate Fixed Annuity", href: "#current-rate-fia", desc: "Start with a guaranteed rate, then choose your path at renewal — structured growth with built-in flexibility." },
-          { label: "Harbourview FIA",            href: "#harbourview-fia",  desc: "Balanced growth potential linked to market indexes with 100% principal protection and multiple crediting strategies." },
         ],
       },
       {
@@ -61,9 +51,8 @@ export const NAV_DROPDOWNS = {
         heading: "Fixed Indexed Annuities",
         body: "Index-linked interest credits with a zero-percent floor — growth potential with principal protection.",
         links: [
-          { label: "CapLock™ FIA", href: "#caplock",   desc: "Guaranteed cap rate locked for the entire surrender charge period — no annual resets, no uncertainty." },
-          { label: "LevelCap™ FIA", href: "#levelcap", desc: "Steady cap for the full 5- or 7-year surrender-charge period on selected Cap Rate Guarantee Strategies." },
-          { label: "Topsider FIA", href: "#topsider",  desc: "Upside-focused index crediting strategies within a structured, protected framework built for accumulation." },
+          { label: "Harbourview FIA", href: "#harbourview-fia", desc: "Balanced growth potential linked to market indexes with 100% principal protection and multiple crediting strategies." },
+          { label: "CapLock™ FIA",    href: "#caplock",         desc: "Guaranteed cap rate locked for the entire surrender charge period — no annual resets, no uncertainty." },
         ],
         cta: { label: "Compare the full FIA line", href: "#fia-overview" },
       },
@@ -73,23 +62,20 @@ export const NAV_DROPDOWNS = {
     type: "simple",
     dropAlign: "right",
     links: [
-      { label: "Case Studies",     href: "#client-resources?tab=case-studies" },
-      { label: "Downloads",        href: "#client-resources?tab=downloads"    },
-      { label: "Brochures, Applications & Forms", href: "#brochures"          },
-      { label: "Rates",            href: "#client-resources?tab=rates"        },
-      { label: "Comparisons",      href: "#client-resources?tab=comparisons"  },
-      { label: "Glossary",         href: "#client-resources?tab=glossary"     },
-      { label: "FAQ",              href: "#faq"                              },
-      { label: "Contact",          href: "#contact"                          },
+      { label: "Downloads",   href: "#brochures" },
+      { label: "Rates",       href: "#rates" },
+      { label: "Comparisons", href: "#client-resources?tab=comparisons" },
+      { label: "Glossary",    href: "#client-resources?tab=glossary" },
+      { label: "Contact",     href: "#contact" },
     ],
   },
   Insights: {
     type: "simple",
     dropAlign: "right",
     links: [
-      { label: "Retirement Risk Series", href: "#retirement-risk" },
-      { label: "Life Events Series",     href: "#life-events"     },
-      { label: "White Papers",           href: "#white-papers"    },
+      { label: "Protection for What’s Next", href: "#protection-for-whats-next" },
+      { label: "National Senior Games",      href: "#national-senior-games" },
+      { label: "Pickleball",                 href: "#pickleball" },
     ],
   },
 };

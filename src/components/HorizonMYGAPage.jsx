@@ -5,8 +5,9 @@ const PRODUCT = {
   categoryShort: "MYGA",
   name: "Horizon Multi-Year Guaranteed Annuity",
   tagline: "A clear path to predictable, guaranteed growth — with stable, tax-deferred accumulation over a defined term, and no exposure to market fluctuations.",
-  image: "assets/hero-overlay.jpg",
+  image: "assets/local/horizon-myga/hero-caucasian-baby-boomer-motorcycle-couple.jpg",
   heroCtaLabel: "View Key Terms",
+  heroPrimaryId: "key-terms",
 
   stats: [
     { value: "$20K",          label: "Min. Premium",       sectionId: 'key-terms'  },
