@@ -2,6 +2,25 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-08 — Claude Code (Haiku 5.5) — Wrap-up: Horizon, hero H1, product hero layout
+
+**Request:** finish Horizon MYGA style parity; sitewide hero H1 rule; close the product hero layout gaps; keep the PR description current.
+
+**Done (branch homepage-ambest-disclosure, pushed through e02ae5d):**
+- Horizon MYGA: style hooks (riders titles, disclaimer, rate note) and the tracked hero image (42ef826). Comparison at 1440 and 390: 90 matched; only the sidebar active state differs (artifact, left).
+- Hero H1 weight 400, upright accents, sitewide. AGENTS.md (CLAUDE.md symlink) rows updated (b2e7183). Local-only: scoped 400 rule for /disclaimers-2/ and /fia-sales-tools/ (local theme file, not in repo).
+- Product hero layout: mobile card top-anchored and content-sized; per-page CapLock padding 58px; mobile CTA gap 24px (34157da). LevelCap desktop title margin 14px, scoped (e02ae5d).
+- PR #2 description updated for each step.
+
+**Decisions:** hero H1 400 / no italics sitewide (user). Rate figures stay out pending compliance.
+
+**Loose ends:**
+- Rate figures: unverified; compliance sign-off needed before merge.
+- Desktop heroes on Sky, CurrentRate, Harbourview FIA and CapLock not measured against local (mobile only).
+- Sidebar active-state difference on product pages (artifact, not fixed).
+- ProtectionForWhatsNextPage.jsx side-tab findings (L362, L407, L412) predate this work; left standing.
+- Local theme CSS edits (oceanview-wpbakery.css) are not in the repo and not part of any SFTP promote.
+
 ## 2026-12-08 — Claude Code (Haiku 5.5) — Product detail pages: shared styles to local
 
 **Request:** match the six product detail pages (HVM, Sky HVM, CurrentRate, HFIA, CapLock, LevelCap) to local WP, starting with shared styles, then the 390px check, then the Harbourview FIA breakdown and page-specific fixes.
