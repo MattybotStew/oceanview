@@ -881,3 +881,18 @@ Created 8 new detail page components in `src/components/`:
 
 - **Removed (no importers):** `ProductAccordionNav.jsx` (already listed as unused in CLAUDE.md), `RatingBlock.jsx` (merged into `AboutBlock.jsx`).
 - **Left, needs a decision:** `CTAPanel.jsx` (named in DesignPage's design-system docs), `TickerBar.jsx` (documented feature, not imported by `Page.jsx`), `PartnerLandingPage.jsx` (referenced by the Cetera/LPL handoff doc), `WaveShaper.jsx` (no importers, no docs).
+
+## About page rebuilt to local (2026-12-09, Claude Code)
+
+- **CompanyPage.jsx** body rebuilt from local `/about/`: Why Oceanview card + photo, We believe in / Financial professionals receive cards (equal height, stretched), Trusted partner, Rated “A” Excellent, CTA, A.M. Best note. Hero uses `titleStyle` maxWidth 640 to wrap as local does.
+- **Assets:** `public/assets/local/about/` (golf hero, two-men-lunch, couple-tablet, AdobeStock_584791928).
+- **Links and note:** Learn More links 18px / 29px / #1976A0 / 600; A.M. Best note 16px / 25.6px / #374151.
+- **CTA heading** weight 400 (page-scoped headingStyle).
+- **Not done:** site footer (local's email-list block and footer layout differ; shared across pages). CTA heading size 42px vs local 43.2px.
+
+## 2026-12-09 — About A.M. Best note + footer signup (Claude Code, Haiku 5.5)
+- About page A.M. Best note now uses the homepage footnote treatment (centred, 13px, surface tint pill, 40px bottom gap). The `.about-ambest-note` class was removed from tokens.css because nothing uses it.
+- Footer newsletter (shared, every page) matches local: three fields (First Name, Last Name, Email), placeholder text grey (`.ov-footer-form-row input::placeholder` changed from white to rgba(0,0,0,.45)), "Sign Up" button, "Join Our Email List" title, local body copy, uppercase consent line.
+- Footer consent line now matches local computed style: 11px, full opacity (was 12px at 0.6), 0.08em tracking, uppercase, 16.8px line height.
+- About page: both Learn More links are now 18px / 29px / 600 in the repo (first link was 15px). Colours unchanged (#1A3070 first, #1976A0 second). Local first link was then fixed in WordPress (see the local WP entry below).
+- Local WP (`~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/oceanview-wpbakery.css`): appended a 2026-12-09 block for About (page-id-11) — first Learn More link 18px/29px/600, and the A.M. Best note restyled to the homepage footnote. Backup of the pre-edit file: scratchpad `oceanview-wpbakery.css.bak`. Not on WPE staging yet (SFTP pending).

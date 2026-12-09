@@ -128,10 +128,12 @@ const S = {
   consentText: {
     fontFamily: 'PP Mori',
     fontWeight: 600,
-    fontSize: 12,
+    fontSize: 11,
     lineHeight: '16.8px',
     color: '#F2FCFF',
-    opacity: 0.6,
+    opacity: 1,
+    textTransform: 'uppercase',
+    letterSpacing: '0.08em',
     margin: 0,
   },
 
@@ -269,11 +271,11 @@ const S = {
 
 export default function Footer({ hideSignup = false }) {
   const [submitted, setSubmitted] = useState(false);
-  const nameRef = useRef(null);
+  const firstNameRef = useRef(null);
   const emailRef = useRef(null);
 
   const submitNewsletter = () => {
-    if (!nameRef.current.reportValidity() || !emailRef.current.reportValidity()) return;
+    if (!firstNameRef.current.reportValidity() || !emailRef.current.reportValidity()) return;
     setSubmitted(true);
   };
 
@@ -342,23 +344,32 @@ export default function Footer({ hideSignup = false }) {
         <div id="footer-newsletter" style={S.signupRow} className="ov-footer-signup">
           <div style={S.signupLeft}>
             <div style={S.eyebrow}>Stay in the know</div>
-            <h2 style={S.signupTitle}>Smart insights, delivered.</h2>
+            <h2 style={S.signupTitle}>Join Our Email List</h2>
             <p style={S.signupBody}>
-              Product updates, market commentary, and planning ideas from the Oceanview team.
+              Stay connected with Oceanview for consumer-focused insights and news; please note this list is not intended for agents.
             </p>
           </div>
           <div style={S.signupRight} role="form" aria-label="Newsletter signup">
             <div style={S.formRow} className="ov-footer-form-row">
-              <label htmlFor="footer-first-name" className="sr-only">Name</label>
+              <label htmlFor="footer-first-name" className="sr-only">First Name</label>
               <input
-                ref={nameRef}
+                ref={firstNameRef}
                 style={S.input}
-                name="name"
+                name="firstName"
                 id="footer-first-name"
                 autoComplete="given-name"
-                placeholder="Name"
+                placeholder="First Name"
                 onKeyDown={handleEnterKey}
                 required
+              />
+              <label htmlFor="footer-last-name" className="sr-only">Last Name</label>
+              <input
+                style={S.input}
+                name="lastName"
+                id="footer-last-name"
+                autoComplete="family-name"
+                placeholder="Last Name"
+                onKeyDown={handleEnterKey}
               />
               <label htmlFor="footer-email" className="sr-only">Email</label>
               <input
@@ -376,7 +387,7 @@ export default function Footer({ hideSignup = false }) {
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.85')}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
               >
-                {submitted ? 'Signed Up!' : 'Get Started'}
+                {submitted ? 'Signed Up!' : 'Sign Up'}
               </button>
             </div>
             <div style={S.consentRow}>
@@ -384,7 +395,7 @@ export default function Footer({ hideSignup = false }) {
                 <input type="checkbox" style={S.checkbox} />
               </label>
               <p style={S.consentText}>
-                I agree to receive communications from Oceanview Life and Annuity. I understand I can unsubscribe at any time. We respect your privacy. Your information will never be shared.
+                By submitting this form, you agree to receive communications from Oceanview Life and Annuity Company. You may unsubscribe at any time.
               </p>
             </div>
           </div>
