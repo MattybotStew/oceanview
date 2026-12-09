@@ -2,6 +2,13 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (pickleball) — OpenCode (DeepSeek V4.1 Flash) — Pickleball page replaced by the release
+
+- **Removed the old Pickleball landing** (ported `pickleball.json` + `public/assets/local/pickleball/`, 2.4 MB).
+- **`#pickleball` now renders the press release** (`PressReleasePickleballPage`), so Insights → Pickleball follows the local release content. `#press-release-pickleball-2026` remains as an alias.
+- Local `/pickleball/` link mapping still resolves to the `pickleball` route.
+- Verified both routes: correct H1, no overflow, no broken images, no console errors.
+
 ## 2026-12-09 (press release) — OpenCode (DeepSeek V4.1 Flash) — Pickleball title-sponsor page
 
 - New route **`#press-release-pickleball-2026`** (`PressReleasePickleballPage.jsx`) ported verbatim from local `/press_releases_list/oceanview-named-title-sponsor-of-the-2026-oceanview-usa-pickleball-national-championships/` — title, May 12 2026 date, 15 blocks including both pull quotes and the "About Oceanview" section.
@@ -159,6 +166,23 @@ Checked all About sub-page heroes at 1440 against local:
 - Leadership CTA heading is 400 in the repo now; check against local after the CSS change.
 - The local cookie banner covers the bottom of the hero and shifts colour readings, so measure with it hidden.
 - Figma frames for About, Our Story, Leadership and the footer may be out of date with these changes.
+
+## 2026-12-10 (Press release) — OpenCode (DeepSeek V4.1 Flash) — Pickleball press release, 1440 / 1024 / 390
+
+**Ask:** design the press release at `/press_releases_list/oceanview-named-title-sponsor-of-the-2026-oceanview-usa-pickleball-national-championships/`, then "look in repo" — the repo already has it at `#press-release-pickleball-2026` (`PressReleasePickleballPage.jsx` → `ArticleTemplatePage`, layout `post`), so the Figma page follows that design rather than the legacy WP page.
+
+**Frames** (y=0, after Newsroom — 390, 200px gaps):
+| Frame | x | Height | Repo |
+|---|---|---|---|
+| Press Release — 1440 | 23,172 | 3,465 | 3,541 |
+| Press Release — 1024 | 24,812 | 3,818 | 4,052 |
+| Press Release — 390 | 26,036 | 6,886 | 7,092 |
+
+Layout: back link → press-release eyebrow → H1 42/40.96/28 (max 860) → date → body blocks (15/1.7, bold "Announcement:", two blockquotes with a 3px teal rule at 17/1.65) → "About Oceanview Life and Annuity Company" H3 → sticky-style navy sidebar (320, 28/24 padding, 18px PP Editorial, mint Contact Us) → CTA banner ("Explore Oceanview annuities." / View Products) → footer signup → footer. At 390 the sidebar drops below the article at full width, as the repo does.
+
+**New text styles:** Post H1 (three sizes), Post H3 (three sizes), Body/Post, Body/Post Bold (Semibold — PP Mori has no Bold), Body/Post Quote, Body/Sidebar.
+
+**Note:** the earlier draft (built from the WP page) was replaced; heights run ~2–6% short of the browser because PP Mori sets tighter in Figma.
 
 ## 2026-12-10 (overlap audit) — OpenCode (DeepSeek V4.1 Flash) — Artboard spacing audit
 

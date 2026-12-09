@@ -340,6 +340,7 @@ export default function Page() {
       }
       case "insights":          return <InsightsPage />;
       case "professionals":     return <ProfessionalsPage />;
+      case "pickleball":         return <PressReleasePickleballPage />;
       case "press-release-pickleball-2026": return <PressReleasePickleballPage />;
       case "sales-tools":       return <SalesToolsPage />;
       case "agent-faqs":        return <AgentFAQsPage />;

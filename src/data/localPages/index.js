@@ -10,7 +10,6 @@ import joinList from './join-our-email-list.json'
 import legacy from './leave-a-legacy.json'
 import lpl from './lpl-advisor-resources.json'
 import mygaTools from './myga-sales-tools.json'
-import pickleball from './pickleball.json'
 import equalWeight from './products-equal-weight-allocation.json'
 import fixedInterest from './products-fixed-interest-strategy-fia-oceanview.json'
 import msci from './products-msci-world-fixed-indexed-annuity.json'
@@ -32,7 +31,6 @@ export const LOCAL_PAGES = {
   'leave-a-legacy': legacy,
   'lpl-advisor-resources': lpl,
   'myga-sales-tools': mygaTools,
-  'pickleball': pickleball,
   'equal-weight-allocation': equalWeight,
   'fixed-interest-strategy-fia-oceanview': fixedInterest,
   'msci-world-fixed-indexed-annuity': msci,
