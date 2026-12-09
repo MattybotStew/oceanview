@@ -112,6 +112,40 @@ function SurrenderScheduleTable({ terms, rows }) {
   )
 }
 
+function ProductNewsletter({ eyebrow, heading, sub, consent, button }) {
+  const [first, setFirst] = useState('')
+  const [last, setLast] = useState('')
+  const [email, setEmail] = useState('')
+  const [agree, setAgree] = useState(false)
+  const [done, setDone] = useState(false)
+  const field = { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, padding: '12px 14px', border: '1px solid rgba(13,31,78,.2)', borderRadius: 8, background: '#fff', color: '#0D1F4E', width: '100%', boxSizing: 'border-box' }
+  return (
+    <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section ov-section--tight">
+      <div className="ov-container" style={{ maxWidth: 720 }}>
+        <div style={S.eyebrowRow}><div style={S.eyebrowLine} /><span style={S.eyebrow}>{eyebrow}</span></div>
+        <h2 style={S.sectionH2}>{heading}</h2>
+        <p style={{ ...S.sectionSub, marginBottom: 20 }}>{sub}</p>
+        {done ? (
+          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: 'var(--ov-navy-800)', margin: 0 }}>Thanks&mdash;you&apos;re signed up.</p>
+        ) : (
+          <form onSubmit={(e) => { e.preventDefault(); if (first && last && email && agree) setDone(true) }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }} aria-label="Email list signup">
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+              <input type="text" required placeholder="First Name" aria-label="First Name" autoComplete="given-name" value={first} onChange={(e) => setFirst(e.target.value)} style={field} />
+              <input type="text" required placeholder="Last Name" aria-label="Last Name" autoComplete="family-name" value={last} onChange={(e) => setLast(e.target.value)} style={field} />
+            </div>
+            <input type="email" required placeholder="Email" aria-label="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} style={field} />
+            <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontFamily: 'var(--ov-ff-sans)', fontSize: 13, lineHeight: 1.5, color: '#4A5568' }}>
+              <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} style={{ marginTop: 3, flexShrink: 0, accentColor: '#2494C1' }} />
+              <span>{consent}</span>
+            </label>
+            <button type="submit" style={{ alignSelf: 'flex-start', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 15, background: '#70BABF', color: '#0D1F4E', border: 'none', borderRadius: 200, padding: '12px 28px', cursor: 'pointer' }}>{button}</button>
+          </form>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function DefinitionItem({ title, body, last, titleStyle }) {
   return (
     <div style={{ padding: '16px 0', borderBottom: last ? 'none' : '1px solid rgba(13,31,78,.07)' }}>
@@ -802,6 +836,17 @@ export default function ProductDetailPage({ product }) {
         </div>
       </div>
 
+      {product.importantInfo && (
+        <section className="ov-section">
+          <div className="ov-container">
+            <h2 style={S.sectionH2}>Important Information</h2>
+            {product.importantInfo.map((p, i) => (
+              <p key={i} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 12, color: '#4A5568', lineHeight: 1.6, margin: '0 0 12px' }}>{p}</p>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* ── Bottom CTA ────────────────────────────────────────────────────── */}
       <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
         <div className="ov-container">
@@ -815,6 +860,8 @@ export default function ProductDetailPage({ product }) {
           />
         </div>
       </section>
+
+      {product.newsletter && <ProductNewsletter {...product.newsletter} />}
 
     </main>
   )

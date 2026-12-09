@@ -2144,3 +2144,14 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 480px) {
   .pdt-hero-match .ov-hero-content { left: 0; transform: translateY(-50%); width: 100%; padding: 28px 24px !important; }
 }
+
+/* Product hero vertical match to local (pdt-hero-match only): block gaps 20px, title margin above, card height on mobile */
+@media (min-width: 721px) {
+  .pdt-hero-match .ov-hero-content { gap: 20px; }
+  .pdt-hero-match .ov-hero-title { margin-top: 10px !important; }
+}
+@media (max-width: 480px) {
+  .pdt-hero-match .ov-hero-content { gap: 20px; transform: translateY(-50%); }
+  .pdt-hero-match .ov-hero-title { margin-top: 30px !important; }
+  .pdt-hero-match .ov-hero-card { height: 555px; }
+}
