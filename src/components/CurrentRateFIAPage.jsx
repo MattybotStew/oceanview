@@ -43,6 +43,16 @@ const PRODUCT = {
     keyTerms: ["simpleExample"],
   },
 
+  currentRates: {
+    eyebrow: "Current rates",
+    heading: "Current CurrentRate MYGA Rate",
+    sub: "CurrentRate MYGA rates 5 year surrender charge period.",
+    terms: ["5-Year Contract"],
+    ratesByTerm: { "5-Year Contract": "7.15%" },
+    detail: "Approved Guaranteed Renewal Spread 1.00%",
+    effectiveDate: "Effective 2026-12-07. Eligible states: not confirmed.",
+  },
+
   navLabels: {
     currentRates: "Current CurrentRate MYGA Rate",
     contractProvides: "Why Consider CurrentRate MYGA?",

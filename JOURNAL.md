@@ -2,6 +2,17 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (rates) — OpenCode (DeepSeek V4.1 Flash) — rates moved to local's published schedule
+
+- **`src/data/ratesPage.js` rewritten to local `/rates/`** (effective 2026-11-20; CurrentRate 2026-12-07):
+  - Harbourview MYGA 2–10 yr, two bands ($20,000–$69,999 / $70,000+) — values from local.
+  - CurrentRate MYGA 5-Year Contract 7.15%, renewal spread 1.00%.
+  - Sky 3/5/7/10 yr, two bands.
+  - Harbourview FIA fixed row 7.75/7.25/9.00/9.40; CapLock guaranteed caps 9.60/9.55; group labels ("Guaranteed n-yr Caps", "Pars") and effective-date notes from local.
+  - Horizon MYGA, Topsider FIA and the third "Premier" band removed — local's rates page does not publish them.
+- **CurrentRate product page** gains the local rate block (7.15% / 1.00%, effective 2026-12-07) — previously missing entirely.
+- Verified table-for-table against local: identical values.
+
 ## 2026-12-09 (QA sweep) — OpenCode (DeepSeek V4.1 Flash) — 86 routes × 4 widths
 
 Full sweep at 1440 / 1280 / 1024 / 390: overflow, console/page errors, broken images, missing `alt`, tap targets, invalid in-page links, clipped text. Report: `docs/parity/QA-SWEEP.md`; screenshots of 8 key pages at 3 widths in `.review-shots/qa/`.
