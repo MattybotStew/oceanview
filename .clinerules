@@ -26,6 +26,7 @@
 - **Mobile (`tokens.css`, product sidebar block at `≤900`, stats at `≤600`, tabs at `≤540`; product detail only):** sidebar pills 13px / 18.85px, inactive `#6B7280` weight 400; stat values 15px at ≤600; strategy tabs 13px / 20.8px at ≤540. Classes added: `pdt-stat-value`, `pdt-strategy-tab`.
 - **Result (mismatched text groups):** 1440: HVM 20, Sky 14, CR 24, HFIA 32, CapLock 14, LevelCap 23. 390: HVM 21, Sky 15, CR 27, HFIA 33, CapLock 19, LevelCap 27 (were 28, 22, 34, 44, 30, 39).
 - **Strategy links (tail blocks):** `ProductDetailPage.jsx` reads optional per-block `linkTitleWeight`, `linkTitleLineHeight`, `linkDetailLineHeight`. Set on HFIA (`understand-fias`, `fia-resources`: 29px title and detail), CurrentRate and Sky (`for-professionals` / `professionals`: title 400 / 29px). Result: strategy-link rows gone from the 390 and 1440 reports (HFIA 390 31, 1440 30; CR 25 / 22; Sky 13 / 12).
+- **HFIA MVA card (`ProductDetailPage.jsx`, `surrenderSchedule.mva`, HFIA only):** heading `clamp(24px,2vw,28.8px)` / 33.408px / -0.72px; body and note 15px with 25.5px and 22.5px line-height. Result: HFIA 1440 30 → 23, 390 31 → 26. Left at 390: heading line-height 34px and letter-spacing -0.6px (local differs by width).
 - **Open, not changed:** rate-tab default (repo selects first term, local selects "7-Year"); LevelCap 30px line-height; PageHero badge/title and CTABanner title (shared); disclaimer/MVA copy (compliance). Rate figures still unverified.
 
 ### Newly completed (2026-12-08 — Products content matched to local WP, exact)

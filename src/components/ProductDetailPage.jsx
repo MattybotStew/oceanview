@@ -675,10 +675,10 @@ export default function ProductDetailPage({ product }) {
                   {surrenderSchedule.footnote && <p style={S.footnote}>{surrenderSchedule.footnote}</p>}
                   {surrenderSchedule.mva && (
                     <div style={{ marginTop: 20, padding: '24px 28px', background: '#fff', border: '1px solid rgba(36,148,193,.28)', borderRadius: 12 }}>
-                      <h3 style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{surrenderSchedule.mva.heading}</h3>
-                      <p style={{ ...S.itemBody, margin: '12px 0 0' }}>{surrenderSchedule.mva.body}</p>
+                      <h3 style={{ ...S.sectionH2, fontSize: 'clamp(24px,2vw,28.8px)', lineHeight: '33.408px', letterSpacing: '-0.72px' }}>{surrenderSchedule.mva.heading}</h3>
+                      <p style={{ ...S.itemBody, fontSize: 15, lineHeight: '25.5px', margin: '12px 0 0' }}>{surrenderSchedule.mva.body}</p>
                       {surrenderSchedule.mva.note && (
-                        <p style={{ ...S.itemBody, color: '#0D1F4E', fontWeight: 600, margin: '12px 0 0' }}>{surrenderSchedule.mva.note}</p>
+                        <p style={{ ...S.itemBody, fontSize: 15, lineHeight: '22.5px', color: '#0D1F4E', fontWeight: 600, margin: '12px 0 0' }}>{surrenderSchedule.mva.note}</p>
                       )}
                       {surrenderSchedule.mva.linkLabel && (
                         <div style={{ marginTop: 16 }}>
