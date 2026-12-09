@@ -2,6 +2,13 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (pickleball template) — OpenCode (DeepSeek V4.1 Flash) — landing rebuilt to local's template
+
+- The generic LocalPage renderer was the problem: it showed a "Pickleball" hero, a stray image gallery and flattened text.
+- New **`PickleballPage.jsx`** follows local `/pickleball/`: hero (eyebrow "Proud Sponsor of USA Pickleball", "Confidence on the court. / Clarity for what's ahead.", local body, Explore Oceanview CTA), "What is a fixed annuity?" split with check list + photo, "Why Consider Oceanview?" split with photo + tinted 4-item card, products split (MYGA / FIA) with CTA, and the closing "retirement game plan" panel.
+- Route `pickleball` re-added to PAGE_ROUTES explicitly (it had come from LOCAL_PAGES keys, so removing the port dropped it). Press-release route unchanged.
+- Verified 1440/390: template order matches local, no overflow, no broken images, no console errors.
+
 ## 2026-12-09 (pickleball) — OpenCode (DeepSeek V4.1 Flash) — Pickleball page replaced by the release
 
 - **Removed the old Pickleball landing** (ported `pickleball.json` + `public/assets/local/pickleball/`, 2.4 MB).

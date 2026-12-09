@@ -2219,3 +2219,9 @@ html, body { overflow-x: clip; }
   .ov-sales-card { flex-direction: column !important; padding: 24px !important; gap: 20px !important; }
   .ov-sales-card img { width: 100% !important; height: auto !important; aspect-ratio: 280 / 362; }
 }
+
+/* Pickleball landing: split sections stack on tablet/phone. */
+@media (max-width: 900px) {
+  .pk-split { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .pk-split .pk-media { order: -1; }
+}
