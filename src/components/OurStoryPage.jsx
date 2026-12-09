@@ -28,7 +28,7 @@ const MILESTONES = [
     year: '2004',
     heading: 'First Fixed Indexed Annuity',
     body: 'Oceanview introduces its first FIA product, offering clients index-linked growth potential with a guaranteed zero-percent floor. The Harbourview line is born — built around principal protection as a non-negotiable feature.',
-    img: 'assets/hero-beach-couple.jpg',
+    img: 'assets/local/our-story/hero-beach-couple.png',
   },
   {
     year: '2012',
@@ -46,7 +46,8 @@ const MILESTONES = [
     year: '2021',
     heading: 'A (Excellent) rating affirmed',
     body: 'A.M. Best affirms Oceanview\'s Financial Strength Rating of A (Excellent), citing balance-sheet strength, consistent operating performance, and disciplined enterprise risk management. The rating reflects nearly 35 years of conservative, principled growth.',
-    img: 'assets/ambest.png',
+    img: 'assets/local/our-story/ambest-a-rating.png',
+    fit: 'contain',
   },
   {
     year: 'Today',
@@ -69,8 +70,8 @@ function Timeline() {
         {MILESTONES.map((m, i) => (
           <div key={i} style={{ display: 'flex', gap: TL_GAP, alignItems: 'flex-start', flexWrap: 'wrap' }}>
             {m.img && (
-              <div style={{ flex: '0 1 ' + TL_IMG_W + 'px', width: TL_IMG_W, maxWidth: '100%', aspectRatio: '4/3', borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(13,31,78,.08)', flexShrink: 0 }}>
-                <img src={m.img} alt={m.heading} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <div style={{ flex: '0 1 ' + TL_IMG_W + 'px', width: TL_IMG_W, maxWidth: '100%', aspectRatio: '4/3', borderRadius: 14, overflow: 'hidden', border: '1px solid rgba(13,31,78,.08)', flexShrink: 0, ...(m.fit === 'contain' ? { display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fff' } : {}) }}>
+                <img src={m.img} alt={m.heading} loading="lazy" style={m.fit === 'contain' ? { width: 153, height: 114, objectFit: 'contain', display: 'block' } : { width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
             )}
             <div style={{ position: 'relative', flex: '1 1 320px', minWidth: 0, paddingLeft: 32 }}>

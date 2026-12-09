@@ -94,7 +94,7 @@ export default function LeadershipPage() {
   return (
     <div style={{ background: "#fff" }}>
       <PageHero
-        image="assets/hero-couple.jpg"
+        image="assets/local/leadership/hero-older-couple-agent.webp"
         eyebrow="Leadership"
         title="The people behind the promise."
         subtitle="The experienced team driving every product decision, rating, and promise we make to our policyholders."
