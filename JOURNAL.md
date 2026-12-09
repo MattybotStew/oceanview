@@ -2,6 +2,33 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (Figma `OceanView Master`: Product section — 6 pages × 1440/1024/390) — Antigravity (Gemini)
+
+**Ask:** Finish the Product section pages in `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`, `Design` page `1:588`) using Figma Desktop Bridge (`PP Editorial New` & `PP Mori`).
+
+**Done (Figma + 1-line repo cleanup):**
+- **Components page → `Product Detail` section (`y = 14,000`):** created 7 reusable component sets/components bound to existing `OceanView Master` color variables:
+  - `Product / Stat Cell` (`21:4891`, `Size=Desktop/Mobile`)
+  - `Product / Sidebar Nav Item` (`21:4896`, `State=Default/Active`)
+  - `Product / Term Row` (`21:4903`, `First=Yes/No`)
+  - `Product / Definition Item` (`21:4904`)
+  - `Product / Resource Row` (`21:4907`)
+  - `Product / Rate Tab` (`21:4916`, `State=Default/Active`)
+  - `Product / Strategy Row` (`21:4917`)
+- **Existing component polish:** updated `CTA / Banner` (`6:4488` Desktop, `6:4497` Tablet) left copy frame to `layoutSizingHorizontal = "FILL"` so long product CTA button labels (e.g., `"View Current Harbourview MYGA Rates"`) stay cleanly inside the card bounds.
+- **`Design` page (`1:588`) — 18 responsive artboards** placed right after `Products — 390` (`x = 30,120 → 50,644`, `200px` gaps), using instances of `Navigation / Header`, `CTA / Banner`, `Footer / Signup`, `Footer`, and the new `Product Detail` components plus real hero photography uploaded via `figma.createImage`:
+  - `Harbourview MYGA` (`1440`: `21:6439`, `1024`: `21:6970`, `390`: `21:7477`)
+  - `CurrentRate MYGA` (`1440`: `21:7957`, `1024`: `21:8504`, `390`: `21:9027`)
+  - `Sky Harbourview MYGA` (`1440`: `21:9527`, `1024`: `21:10102`, `390`: `21:10653`)
+  - `Harbourview FIA` (`1440`: `21:11177`, `1024`: `21:11879`, `390`: `21:12557`)
+  - `CapLock FIA` (`1440`: `21:13208`, `1024`: `21:13735`, `390`: `21:14238`)
+  - `FIA Overview` (`1440`: `21:14722`, `1024`: `21:14935`, `390`: `21:15124`)
+- **Repo cleanup:** removed leaked raw HTML string `"id=\"pdt-important-information\" style=\"scroll-margin-top:140px;\">"` from `src/components/HarbourviewMYGAPage.jsx` `importantInfo`.
+
+**Verified:** Exported and visually inspected PNGs of `Harbourview MYGA — 390` hero (stacked buttons, no clip), `Harbourview MYGA — 1440` CTA banner (clean bounds), `Harbourview FIA — 1440` hero, and full `FIA Overview — 1440`.
+
+**Next:** Optional unlisted/secondary product pages (`Horizon MYGA`, `LevelCap FIA`, `Topsider FIA`, `S&P 500` / `Nasdaq-100` / `Russell 2000` / `MSCI World` strategy pages, and comparison pages) or move on to Client Resources / Insights / Contact sections on `Design`.
+
 ## 2026-12-09 (Remaining parity sweep: items 1–9 across 23 routes, 1440 / 390) — Antigravity (Gemini)
 
 **Ask:** Complete all 9 actionable remaining repo-to-local parity fixes (`#sales-tools`, `#professionals`, `#individuals`, `#life-events` + 4 LES + 4 RRS articles, `#brochures`, `#renewal-rates`, `#compliance-corner`, 8 minor pages, `#products` 390px polish, and shared `Footer`).

@@ -5,7 +5,18 @@
 
 ## Current Session State
 
-**Last Updated:** 2026-12-09 (Antigravity / Gemini — **Remaining parity sweep (items 1–9) matched to local WP across 23 routes at 1440 & 390**:
+**Last Updated:** 2026-12-09 (Antigravity / Gemini — **Figma `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`): Product Detail component library + all 6 core product pages (`1440 / 1024 / 390`) built**:
+- Connected to Figma Desktop Bridge via `figma-console-mcp` (port `9225`, local `PP Editorial New` & `PP Mori` fonts).
+- Added **`Product Detail`** section on `Components` (`y=14,000`) with 7 new component sets/components (`Product / Stat Cell`, `Product / Sidebar Nav Item`, `Product / Term Row`, `Product / Definition Item`, `Product / Resource Row`, `Product / Rate Tab`, `Product / Strategy Row`) bound to `OceanView Master` variables. Also set `CTA / Banner` (`6:4488`, `6:4497`) left copy column to `FILL` so long CTA button labels never overflow.
+- Built **18 responsive frames** (`1440 / 1024 / 390`, `200px` gaps from `x=30,120 → 50,644`) on `Design` (`1:588`) right after `Products — 390`:
+  - `Harbourview MYGA` (`21:6439`, `21:6970`, `21:7477`) — also removed leaked raw HTML string from `HarbourviewMYGAPage.jsx` `importantInfo` in repo.
+  - `CurrentRate MYGA` (`21:7957`, `21:8504`, `21:9027`)
+  - `Sky Harbourview MYGA` (`21:9527`, `21:10102`, `21:10653`)
+  - `Harbourview FIA` (`21:11177`, `21:11879`, `21:12557`)
+  - `CapLock FIA` (`21:13208`, `21:13735`, `21:14238`)
+  - `FIA Overview` (`21:14722`, `21:14935`, `21:15124`)
+- Visually verified exported PNGs of desktop/mobile heroes, stats bar, CTA banner, and full `FIA Overview — 1440`. Next optional product pages: `Horizon MYGA`, `LevelCap FIA`, `Topsider FIA`, Index Strategies (`S&P 500`, `Nasdaq-100`, `Russell 2000`, `MSCI World`), and Product Comparisons.
+Prior — **Remaining parity sweep (items 1–9) matched to local WP across 23 routes at 1440 & 390**:
 - `#sales-tools` (`SalesToolsPage.jsx`): matched H1 `69px` and removed extra bottom CTABanner (`H: 5729→5386` vs local `5183`; all 17 assets in `public/assets/local/fia-sales-tools/`).
 - `#professionals` (`ProfessionalsPage.jsx`) & `#individuals` (`IndividualsPage.jsx`): matched type scales (`62px`/`57.6px` H1, `43.2px` H2, `20px`/`22px`/`24px` H3, `32px` Important Information H2) and synced local rate-table disclaimers/term labels; confirmed local `/individuals/` keeps footer signup.
 - `#life-events` + 4 LES articles + 4 RRS articles (`LifeEventsPage.jsx`, `ArticleTemplatePage.jsx`, `LES*Page.jsx`): matched `57.6px` H1, `43.2px` H2, `20px` card H3, synced compliance-updated Life Events card & article copy, and added local's `Important Information` disclosure block under Life Events articles.
