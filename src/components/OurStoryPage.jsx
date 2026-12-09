@@ -2,12 +2,12 @@ import CTABanner from './CTABanner.jsx'
 import { Eyebrow } from './common.jsx'
 
 const S = {
-  h2:               { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  h2Light:          { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
+  h2:               { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h2Light:          { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
   accent:           { fontStyle: 'normal', color: '#70BABF' },
   accentBlue:       { fontStyle: 'normal', color: '#2494C1' },
-  body:             { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: '#4A5568', lineHeight: 1.75, margin: 0 },
-  bodyDark:         { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: 'rgba(242,252,255,.65)', lineHeight: 1.75, margin: 0 },
+  body:             { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: '#374151', lineHeight: 1.6, margin: 0 },
+  bodyDark:         { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: 'rgba(242,252,255,.72)', lineHeight: 1.6, margin: 0 },
 }
 
 // ── Timeline ──────────────────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ const MILESTONES = [
     year: '2017',
     heading: 'Thirty years. Still singular.',
     body: 'On our 30th anniversary, Oceanview remains one of the few carriers in the country focused exclusively on fixed annuity solutions. While competitors diversified, we doubled down — expanding the product lineup while maintaining the simplicity our advisors rely on.',
-    img: 'assets/older-couple-1.png',
+    img: 'assets/local/our-story/family-celebrating.png',
   },
   {
     year: '2021',
@@ -76,7 +76,7 @@ function Timeline() {
             <div style={{ position: 'relative', flex: '1 1 320px', minWidth: 0, paddingLeft: 32 }}>
               {/* Dot — centered on the vertical line */}
               <div style={{ position: 'absolute', left: -4.5, top: 6, width: 9, height: 9, borderRadius: '50%', background: '#2494C1', border: '2px solid #fff', boxShadow: '0 0 0 3px rgba(36,148,193,.2)' }} />
-              <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 16, lineHeight: '25.6px', color: '#374151', marginBottom: 8 }}>{m.year}</div>
+              <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 16, lineHeight: '25.6px', letterSpacing: '1.6px', textTransform: 'uppercase', color: '#374151', marginBottom: 8 }}>{m.year}</div>
               <h3 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(18px,1.8vw,24px)', color: '#0D1F4E', letterSpacing: '-0.015em', lineHeight: 1.2, margin: '0 0 10px' }}>{m.heading}</h3>
               <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#374151', lineHeight: 1.7, margin: 0, maxWidth: '62ch' }}>{m.body}</p>
             </div>
@@ -106,10 +106,10 @@ export default function OurStoryPage() {
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>Since 1987</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '18ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.16, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '18ch' }}>
             Our Story
           </h1>
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '52ch' }}>
+          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,18px)', lineHeight: 1.65, color: '#374151', margin: '0 auto', maxWidth: '52ch' }}>
             Nearly four decades of one singular mission — providing Americans with reliable, transparent retirement savings products they can count on for life.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function OurStoryPage() {
         <div className="ov-container">
           <div style={{ display: 'flex', gap: 80, alignItems: 'center', flexWrap: 'wrap' }} className="ov-split-row">
             <div style={{ flex: '1 1 280px', minWidth: 0 }}>
-              <Eyebrow>The Foundation</Eyebrow>
+              <Eyebrow compact>The Foundation</Eyebrow>
               <h2 style={{ ...S.h2, marginBottom: 24 }}>
                 Built on a promise <em style={S.accentBlue}>kept every year.</em>
               </h2>
@@ -147,7 +147,7 @@ export default function OurStoryPage() {
             {STATS.map((s, i) => (
               <div key={i} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '32px 20px', borderLeft: i > 0 ? '1px solid rgba(255,255,255,.07)' : 'none', textAlign: 'center' }}>
                 <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,3.5vw,48px)', color: '#F2FCFF', letterSpacing: '-0.03em', lineHeight: 1 }}>{s.value}</div>
-                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '.1em', textTransform: 'uppercase', color: '#F2FCFF', marginTop: 8 }}>{s.label}</div>
+                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#F2FCFF', marginTop: 8 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -158,7 +158,7 @@ export default function OurStoryPage() {
       <section style={{ background: '#fff' }} className="ov-section">
         <div className="ov-container">
           <div style={{ marginBottom: 56, textAlign: 'center' }}>
-            <Eyebrow style={{ justifyContent: 'center' }}>Our History</Eyebrow>
+            <Eyebrow compact style={{ justifyContent: 'center' }}>Our History</Eyebrow>
             <h2 style={S.h2}>Nearly four decades <em style={S.accentBlue}>in the making.</em></h2>
           </div>
           <Timeline />
@@ -171,7 +171,7 @@ export default function OurStoryPage() {
           <div style={{ display: 'flex', gap: 72, alignItems: 'center', flexWrap: 'wrap' }} className="ov-split-row">
             <div style={{ flex: '1 1 280px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
               <div>
-                <Eyebrow light>Backed by Bayview</Eyebrow>
+                <Eyebrow compact light>Backed by Bayview</Eyebrow>
                 <h2 style={{ ...S.h2Light, marginBottom: 0 }}>
                   Institutional strength.<br /><em style={S.accent}>Independent character.</em>
                 </h2>
@@ -194,11 +194,11 @@ export default function OurStoryPage() {
       <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
         <div className="ov-container">
           <div style={{ maxWidth: 680, margin: '0 auto', textAlign: 'center' }}>
-            <Eyebrow style={{ justifyContent: 'center' }}>Our Mission</Eyebrow>
+            <Eyebrow compact style={{ justifyContent: 'center' }}>Our Mission</Eyebrow>
             <h2 style={{ ...S.h2, marginBottom: 28 }}>
               Empowering Americans toward a <em style={S.accentBlue}>financially secure retirement.</em>
             </h2>
-            <p style={{ ...S.body, fontSize: 17, maxWidth: '58ch', margin: '0 auto' }}>
+            <p style={{ ...S.body, maxWidth: '58ch', margin: '0 auto' }}>
               We partner with financial professionals to deliver straightforward, reliable annuity solutions — products built around competitive rates, financial strength, and a service experience that puts the advisor and client first.
             </p>
           </div>
@@ -212,7 +212,7 @@ export default function OurStoryPage() {
             eyebrow="Meet the Team"
             title="The people behind"
             titleAccent="the promise."
-            headingStyle={{ fontWeight: 400 }}
+            headingStyle={{ fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', letterSpacing: '-0.025em' }}
             body="Our executive team and board bring decades of insurance, finance, and regulatory expertise to every decision we make."
             cta="Meet Our Leadership"
             onClick={() => { window.location.hash = 'leadership'; }}
