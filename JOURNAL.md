@@ -2,6 +2,17 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (Comparison pages vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Keep going on repo-to-local parity — tackled `#harbourview-currentrate-myga-comparison` and `#caplock-harbourview-fia-comparison`.
+
+**Done:**
+- **Asset imported:** `public/assets/local/comparisons/harbourview-fia-hero.jpeg` from local WP, replacing `pwn-advisor-conversation.jpg` and `pwn-client-conversation.jpg`.
+- **`ComparisonPage.jsx` & `tokens.css` (`.cmp-hero-match`):** switched hero from 800px + pill badge to local's compact `1400×460` hero with teal eyebrow, `54px/60px` H1 (`x=120` desktop / `x=44` mobile); aligned H2 (`clamp(30px,2.6vw,34px)`, lh `1.18`, `#1A2452`), intro/product/foundation copy (`16px`, `#374151`), card body (`14px/23.1px`), decision copy (`14px/24px`), and disclosures (`12px/19.2px #333333`).
+- **`src/data/comparisons.js`:** synced MYGA comparison copy verbatim from local (intro card descriptions, start subheading + Harbourview option copy, CurrentRate/risk merged paragraphs, `"Locking vs. adjusting"` eyebrow, and the 5 additional Decision paragraphs; also fixed CurrentRate links to `#current-rate-fia`).
+
+**Verified:** `npm run build` passes; Playwright vs local at **1440px & 390px**: exact hero box (`1400×460`) and hero image on both pages, exact H1 `x=120` (1440) and `x=44` (390), MYGA CSS diffs `42→17` / `44→17`, FIA `38→27` / `40→27`, 0 overflow.
+
 ## 2026-12-09 (Horizon MYGA + Topsider FIA vs local WP, 1440 / 390) — Antigravity (Gemini)
 
 **Ask:** Pass 4 from the product audit — match `#horizon-myga` (`HorizonMYGAPage.jsx`) and `#topsider` (`TopsiderFIAPage.jsx`) to local WP (`/oceanview-horizon/`, `/topsider-fia-landing-page/`).
