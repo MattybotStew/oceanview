@@ -21,6 +21,24 @@
 - **Open (not matched):** eyebrow size (shared `Eyebrow` is 11px / 0.1em; WP is 10px / 1.4px); arrow glyph on text links (WP `›`, repo `→`); hero is ~8px taller on WP; newsletter form sits ~40px higher than WP.
 - **Local WP:** A.M. Best footnote added under the stats row (post 6); a direct DB mistake was reverted from revision 9090.
 
+### Newly completed (2026-12-08 — Products content matched to local WP, exact)
+- **Direction from Matt:** repo `#products` matches local WP content and structure exactly. This replaces the option-5 three-category layout recorded above. Products is now two categories (Fixed Annuities; Fixed Indexed Annuities), five product tabs, and cards in local order. Removed: Horizon MYGA, LevelCap, Topsider, the "Fixed Annuities with Flexibility" category, the lighthouse intro photo, and the "Compare the full FIA line" link.
+- **Verified (Playwright, `full2.cjs` + image/position checks):** text, typography and colours match local at 1440 and 390 (0 differences). Images match local at the same coordinates. Hero bounds 92–892 match. Category pills, product tab row, and the first card row sit within 1–2px of local.
+- **Kept as repo routes, not WP URLs:** "Learn more" links point to the repo's hash routes (`#harbourview-myga`, `#current-rate-fia`, `#harbourview-fia`, `#caplock`), not local's `/products/...` paths.
+- **Local content that looks wrong (matched anyway, flag to Matt):** rate text is 6.10% / 7.15% / 8.50% / 9.60%, which differs from the earlier repo rates (see `docs/RATE_PAGES_INVENTORY.md`). "S&P 500 Anual Point-to-Point w/ Cap" has a typo. Dark-card rate labels are `rgb(55,65,81)` on a dark badge, which is hard to read.
+- **Font:** the Products body paragraphs use `"Manrope", "PP Mori", …` as local does. Manrope isn't loaded in the repo, so it falls back to PP Mori unless installed.
+- **Shared components touched:** `Footer.jsx` logo `height: auto`; `Header.jsx` dark `Logo` 160px wide; `tokens.css` new `.prd-card-full` class (Products only).
+- **Not committed.**
+
+### Newly completed (2026-12-08 — Products colours matched to local WP)
+- **`src/components/ProductsPage.jsx`:** repo colours changed to the local WP values at 1440 and 390 (Playwright, `full2.cjs`): active category chip and mobile picker value `#001F54` (was navy-900 `#0D1F4E`); dark-card eyebrow and "Ideal for individuals who" label `#71BABF`; dark-card "Learn more" `#70BABF`. Tokens (`--ov-teal-400`, `--ov-navy-900`) unchanged, so other pages are unaffected.
+- **Left as is:** `CTABanner.jsx` title letter-spacing −0.5px (local −0.504px). It is a shared component, and the 0.004px gap is not worth changing it for every page.
+- **Local-only (not in repo):** About (page 11) rules in the local theme CSS, which match the repo at 1440 and 390 (heading 42px desktop / 32px ≤720px, body lead 27.2px, check items 23.1px).
+- **Images (Products, matched to local WP at 1440 and 390):** hero and the first two intro photos now use the local WP photos, copied into `public/assets/` as `products-hero-dock-couple.webp`, `products-intro-grandparents.webp`, `products-intro-couple-wildlife.jpg` (the shared `hero-beach-couple.jpg` / `family.png` / `older-couple-1.png` are untouched — other pages use them). Products intro photos are square at all widths (`PS.introImg` aspect 1/1).
+- **Shared logo fixes:** `Footer.jsx` `logoImg` height `auto` (was fixed 40px, which stretched the logo); dark `Logo` in `Header.jsx` is 160px wide (the mobile drawer logo, matching local's `.ov-mobile-drawer-head img`). Both apply sitewide.
+- **Open:** the lighthouse intro photo (`assets/lighthouse.jpg`) in the Fixed Indexed section has no local counterpart. Local's FIA section is the tabbed Harbourview FIA / CapLock panel with no image there. Kept pending a decision.
+- **Not committed.**
+
 ### Newly completed (2026-12-08 — Homepage A.M. Best disclosure)
 - **`StatsStrip.jsx`:** optional `footnote` / `footnoteId` props render a centered 13px note under the grid, styled as a pill (`--ov-surface-tint`, 24px radius, 12px 24px padding).
 - **`HomeV2Page.jsx`:** passes the approved A.M. Best disclosure; trust-strip label is now "Rated by A.M. Best*".

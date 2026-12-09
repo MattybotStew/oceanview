@@ -904,6 +904,10 @@ a { color: inherit; text-decoration: none; }
 @media (min-width: 960px) {
   .prd-cards-3col > * { flex: 1 1 calc(33.33% - 16px) !important; min-width: 0 !important; }
 }
+/* Odd card in a 2-col grid: span the full row (Products "Fixed Annuities" Sky card). */
+@media (min-width: 600px) {
+  .prd-cards-2col > .prd-card-full { flex: 1 1 100% !important; }
+}
 
 /* ============================================================
    PRODUCTS PAGE — Mobile Optimizations

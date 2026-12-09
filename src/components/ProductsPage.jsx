@@ -7,7 +7,7 @@ import { Eyebrow } from './common.jsx'
 
 const PS = {
   // ── Two-level sticky nav ───────────────────────────────────────────────────
-  navOuter:     { background: "#fff", position: "sticky", top: "var(--ov-header-h, 72px)", zIndex: 50, boxShadow: "0 1px 0 #e8e5e5" },
+  navOuter:     { marginTop: 40, background: "#fff", position: "sticky", top: "var(--ov-header-h, 72px)", zIndex: 50, boxShadow: "0 1px 0 #e8e5e5" },
   catRow:       { display: "flex", overflowX: "auto", WebkitOverflowScrolling: "touch", scrollbarWidth: "none" },
   catTab:       { flex: "1 0 0", minWidth: 160, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, padding: "14px 12px 15px", textDecoration: "none", transition: "border-color .15s, background .15s", border: 0, background: "transparent", cursor: "pointer" },
   catTabActive: { borderBottom: "3px solid var(--ov-teal-600)", paddingBottom: 12, background: "rgba(36,148,193,0.08)" },
@@ -26,27 +26,27 @@ const PS = {
 
   // ── Intro row ──────────────────────────────────────────────────────────────
   introRow:  { display: "flex", flexDirection: "column", gap: 32, alignItems: "flex-start" },
-  introImg:  { width: "100%", aspectRatio: "4/3", borderRadius: 20, objectFit: "cover", objectPosition: "center top", display: "block", flexShrink: 0 },
+  introImg:  { width: "100%", aspectRatio: "1 / 1", borderRadius: 20, objectFit: "cover", objectPosition: "center top", display: "block", flexShrink: 0 },
   introText: { display: "flex", flexDirection: "column", gap: 20, flex: 1 },
 
   h2:      { fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(26px, 3vw, 40px)", color: "var(--ov-navy-900)", letterSpacing: "-0.025em", lineHeight: 1.12, margin: 0 },
   h2Dark:  { color: "var(--ov-surface-tint-2)" },
-  body:    { fontFamily: "var(--ov-ff-sans)", fontSize: 15, color: "var(--ov-grey-600)", lineHeight: 1.65, margin: 0 },
-  bodyDark:{ fontFamily: "var(--ov-ff-sans)", fontSize: 15, color: "rgba(242,252,255,.68)", lineHeight: 1.65, margin: 0 },
+  body:    { fontFamily: '"Manrope", "PP Mori", "DM Sans", Inter, system-ui, sans-serif', fontSize: 14, color: "rgb(55, 65, 81)", lineHeight: 1.65, margin: 0 },
+  bodyDark:{ fontFamily: '"Manrope", "PP Mori", "DM Sans", Inter, system-ui, sans-serif', fontSize: 14, color: "rgba(242,252,255,.65)", lineHeight: 1.65, margin: 0 },
 
   // ── Product cards ──────────────────────────────────────────────────────────
   cardsGrid:   { display: "flex", flexDirection: "column", gap: 24 },
-  card:        { background: "#fff", border: "1px solid var(--ov-border-soft)", borderRadius: 16, padding: "clamp(24px, 5vw, 32px)", display: "flex", flexDirection: "column", gap: 16, boxShadow: "0 2px 12px rgba(13,31,78,.04)", height: "100%", boxSizing: "border-box" },
+  card:        { background: "#fff", border: "1px solid var(--ov-border-soft)", borderRadius: 16, padding: "28px 32px 32px", display: "flex", flexDirection: "column", gap: 16, boxShadow: "0 2px 12px rgba(13,31,78,.04)", height: "100%", boxSizing: "border-box" },
   cardHeader:  { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap" },
-  cardEyebrow: { fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--ov-teal-600)", marginBottom: 4 },
-  cardH3:      { fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(18px, 1.8vw, 22px)", color: "var(--ov-navy-900)", letterSpacing: "-0.015em", lineHeight: 1.2, margin: 0 },
-  cardBody:    { fontFamily: "var(--ov-ff-sans)", fontSize: 14, color: "var(--ov-grey-600)", lineHeight: 1.65, margin: 0, flex: 1 },
+  cardEyebrow: { fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--ov-teal-600)", marginBottom: 8 },
+  cardH3:      { fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(18px, 1.8vw, 22px)", color: "var(--ov-navy-900)", letterSpacing: "-0.015em", lineHeight: 1.2, margin: 0, marginBottom: 8.8 },
+  cardBody:    { fontFamily: "var(--ov-ff-sans)", fontSize: 14, color: "var(--ov-grey-600)", lineHeight: 1.65, margin: 0, marginBottom: 14, flex: 1 },
   rateBadge:   { background: "var(--ov-surface-tint)", border: "1px solid var(--ov-border-soft)", borderRadius: 10, padding: "clamp(6px, 1vw, 10px) clamp(10px, 2vw, 14px)", flexShrink: 0, textAlign: "right", display: "flex", flexDirection: "column", gap: 2 },
-  rateBadgeVal:{ fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(18px, 2vw, 22px)", color: "var(--ov-teal-600)", lineHeight: 1 },
+  rateBadgeVal:{ fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: 22, color: "var(--ov-teal-600)", lineHeight: 1 },
   rateBadgeLbl:{ fontFamily: "var(--ov-ff-sans)", fontSize: "clamp(9px, 1vw, 11px)", color: "var(--ov-grey-600)", whiteSpace: "nowrap" },
-  cardBullets: { background: "rgba(36,148,193,.08)", borderRadius: 10, padding: "clamp(12px, 2vw, 16px)" },
-  cbLabel:     { fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--ov-teal-600)", marginBottom: 8 },
-  cbItem:      { display: "flex", gap: 8, alignItems: "flex-start", padding: "clamp(6px, 1vw, 8px) 0", borderTop: "1px solid rgba(36,148,193,.10)" },
+  cardBullets: { background: "rgba(36,148,193,.08)", borderRadius: 10, padding: "14px 18px" },
+  cbLabel:     { fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 10, letterSpacing: "1.2px", textTransform: "uppercase", color: "var(--ov-teal-600)", lineHeight: "16px", marginBottom: 10 },
+  cbItem:      { display: "flex", gap: 8, alignItems: "flex-start", padding: "6px 0 8px", borderTop: "1px solid rgba(36,148,193,.10)" },
   cbText:      { fontFamily: "var(--ov-ff-sans)", fontSize: 13, color: "var(--ov-grey-600)", lineHeight: 1.5, margin: 0 },
 };
 
@@ -73,7 +73,7 @@ function FeatureList({ features, dark }) {
   );
 }
 
-function ProductCard({ eyebrow, heading, body, bullets, rate, rateTerm, href, dark, tint }) {
+function ProductCard({ eyebrow, heading, body, bullets, label, linkText = "Learn more", rate, rateTerm, href, dark, tint }) {
   const cardOverride = dark
     ? { background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.08)', boxShadow: 'none' }
     : tint
@@ -83,13 +83,13 @@ function ProductCard({ eyebrow, heading, body, bullets, rate, rateTerm, href, da
     <div style={{ ...PS.card, ...cardOverride }}>
       <div style={PS.cardHeader}>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ ...PS.cardEyebrow, ...(dark && { color: 'var(--ov-teal-400)' }) }}>{eyebrow}</div>
+          <div style={{ ...PS.cardEyebrow, ...(dark && { color: '#71BABF' }) }}>{eyebrow}</div>
           <h3 style={{ ...PS.cardH3, ...(dark && { color: 'var(--ov-surface-tint-2)' }) }}>{heading}</h3>
         </div>
         {rate ? (
           <div style={{ ...PS.rateBadge, ...(dark && { background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.12)' }) }}>
-            <div style={{ ...PS.rateBadgeVal, ...(dark && { color: 'var(--ov-teal-400)' }) }}>{rate}</div>
-            <div style={{ ...PS.rateBadgeLbl, ...(dark && { color: 'rgba(242,252,255,.65)' }) }}>{rateTerm}</div>
+            <div style={{ ...PS.rateBadgeVal, ...(dark && { color: '#71BABF' }) }}>{rate}</div>
+            <div style={{ ...PS.rateBadgeLbl, ...(dark && { color: 'rgb(55, 65, 81)' }) }}>{rateTerm}</div>
           </div>
         ) : (
           // Invisible spacer to maintain consistent layout when badge is absent
@@ -98,7 +98,7 @@ function ProductCard({ eyebrow, heading, body, bullets, rate, rateTerm, href, da
       </div>
       <p style={{ ...PS.cardBody, ...(dark && { color: 'rgba(242,252,255,.68)' }) }}>{body}</p>
       <div style={{ ...PS.cardBullets, ...(dark && { background: 'rgba(255,255,255,.06)' }) }}>
-        <div style={{ ...PS.cbLabel, ...(dark && { color: 'var(--ov-teal-400)' }) }}>Ideal for individuals who</div>
+        {label && <div style={{ ...PS.cbLabel, ...(dark && { color: '#71BABF' }) }}>{label}</div>}
         {bullets.map((b, i) => (
           <div key={i} style={{ ...PS.cbItem, ...(dark && { borderTop: '1px solid rgba(255,255,255,.08)' }) }}>
             {CHECK}<p style={{ ...PS.cbText, ...(dark && { color: 'rgba(242,252,255,.68)' }) }}>{b}</p>
@@ -107,9 +107,9 @@ function ProductCard({ eyebrow, heading, body, bullets, rate, rateTerm, href, da
       </div>
       {href && <TextLink
         style={{ marginTop: "auto", paddingTop: 8, fontSize: 13 }}
-        color={dark ? 'var(--ov-teal-400)' : undefined}
+        color={dark ? '#70BABF' : undefined}
         onClick={() => { window.location.hash = href.replace('#',''); window.scrollTo({top:0,behavior:'instant'}); }}
-      >Learn more</TextLink>}
+      >{linkText}</TextLink>}
     </div>
   );
 }
@@ -117,7 +117,7 @@ function ProductCard({ eyebrow, heading, body, bullets, rate, rateTerm, href, da
 // ── Data ─────────────────────────────────────────────────────────────────────
 
 const CAT1_FEATURES = [
-  "Guaranteed interest rate locked in for the full term",
+  "Guaranteed interest rates for defined periods, depending on the product",
   "Predictable, tax-deferred accumulation with no market exposure",
   "Straightforward structure — know exactly what to expect",
 ];
@@ -126,26 +126,24 @@ const CAT2_FEATURES = [
   "Built-in flexibility to adjust your approach as goals evolve",
   "Clear, defined structure with options for the future",
 ];
-const CAT3_FEATURES = [
-  "Interest credits linked to a market index — no direct investment",
-  "Zero-percent floor protects principal from market downturns",
-  "Multiple crediting strategies to match different risk profiles",
-];
 
 const PRODUCTS = {
   harbourviewMYGA: {
     href: "#harbourview-myga",
-    eyebrow: "Harbourview MYGA", rate: "5.20%", rateTerm: "5-Year Guaranteed",
+    eyebrow: "Harbourview MYGA", rate: "6.10% High Band", rateTerm: "5-Year Guaranteed",
     heading: "Guaranteed interest with straightforward accumulation",
     body: "A fixed annuity designed for individuals seeking predictable growth through a guaranteed interest rate over a defined period — with no exposure to market volatility.",
     bullets: ["Value predictable growth with a guaranteed interest rate", "Prefer a simple, clearly defined accumulation approach", "Are seeking stability as part of a broader retirement strategy", "Want to limit exposure to market-related variability"],
+    linkText: "Learn more",
   },
-  horizonMYGA: {
-    href: "#horizon-myga",
-    eyebrow: "Horizon MYGA", rate: "5.10%", rateTerm: "7-Year Guaranteed",
+  currentRate: {
+    href: "#current-rate-fia",
+    eyebrow: "CurrentRate MYGA", rate: "7.15%", rateTerm: "First-Year Guaranteed Rate | 5-Year Contract",
     heading: "A clear path to predictable, guaranteed growth",
-    body: "Provides guaranteed interest for a set term, offering stable and predictable growth without exposure to market fluctuations — suited for those who want simplicity and certainty.",
+    body: "Designed with a floating rate interest-crediting approach designed to stay aligned with changing interest rate conditions over time.",
+    label: "Ideal for individuals who are seeking principal protection and tax-deferred growth",
     bullets: ["Are looking for straightforward, guaranteed growth over a set term", "Prioritize clarity and consistency in their retirement planning", "Prefer a fixed interest structure with clearly defined outcomes", "Want an easy-to-understand accumulation solution"],
+    linkText: "Learn More",
   },
   skyHarbourviewMYGA: {
     href: "#sky-harbourview-myga",
@@ -153,48 +151,30 @@ const PRODUCTS = {
     heading: "Guaranteed yield with tax-deferred growth and a built-in death benefit",
     body: "A Multi-Year Guaranteed Annuity that provides a guaranteed rate of return over a set period — with full principal protection, tax-deferred growth, and a death benefit for your beneficiaries included at no extra cost.",
     bullets: ["Want guaranteed returns with no market exposure", "Value the security of a death benefit for beneficiaries", "Prefer tax-deferred growth over a set accumulation period", "Are looking for predictable, clearly defined growth outcomes"],
-  },
-  currentRate: {
-    href: "#current-rate-fia",
-    eyebrow: "Current Rate Fixed Annuity", rate: "4.95%", rateTerm: "3-Year Initial Rate",
-    heading: "Guaranteed growth today with flexibility for the future",
-    body: "Begins with a guaranteed interest rate, providing predictable growth during the initial period — with options to adjust your approach as retirement goals evolve.",
-    bullets: ["Want guaranteed interest during an initial period", "May want flexibility to adjust their growth approach in the future", "Prefer starting with a fixed strategy while keeping options open", "Are planning for retirement in an evolving market environment"],
+    linkText: "Learn more",
   },
   harbourviewFIA: {
     href: "#harbourview-fia",
-    eyebrow: "Harbourview FIA", rate: "9.5%", rateTerm: "S&P 500 Index Cap",
+    eyebrow: "Harbourview FIA", rate: "8.50% 7-Year", rateTerm: "S&P 500 Anual Point-to-Point w/ Cap",
     heading: "Balanced growth potential with principal protection",
     body: "Offers the opportunity for interest credits based on the performance of a market index, while providing protection of principal from market downturns.",
-    bullets: ["Are seeking growth potential linked to a market index", "Value protection of principal from market downturns", "Prefer a balanced, long-term accumulation approach", "Want multiple crediting options within a structured framework"],
-  },
-  levelCap: {
-    href: "#levelcap",
-    eyebrow: "LevelCap", rate: "X.XX%", rateTerm: "S&P 500 cap (placeholder)",
-    heading: "Steady cap. Full term.",
-    body: "With selected Cap Rate Guarantee Strategies, the applicable cap rate is established at policy issue and remains unchanged for the full 5- or 7-year surrender-charge period.",
-    bullets: ["A cap known at issue on selected guarantee strategies", "No annual cap re-declarations on those strategies", "S&P 500, Nasdaq-100, and Russell 2000 Cap Rate Guarantee choices", "Indexed interest is not guaranteed and can be zero"],
+    bullets: ["Are seeking growth potential linked to a market index", "Value protection of principal from market downturns", "Prefer a balanced, long-term accumulation approach", "Want multiple crediting options within a structured framework", "Want guaranteed interest during an initial period"],
+    linkText: "Learn more",
   },
   capLock: {
     href: "#caplock",
-    eyebrow: "CapLock", rate: "11.0%", rateTerm: "Index Cap (Bonus)",
-    heading: "Defined growth parameters with clarity and structure",
-    body: "A fixed indexed annuity designed to provide index-linked interest credits within clearly defined limits — transparency around how interest may be credited.",
-    bullets: ["Prefer clearly defined growth parameters", "Value transparency around how interest may be credited", "Are comfortable with structured limits in exchange for clarity", "Want a disciplined approach to indexed growth potential"],
-  },
-  topsider: {
-    href: "#topsider",
-    eyebrow: "Topsider", rate: null, rateTerm: null,
-    heading: "Upside-focused growth potential with built-in protection",
-    body: "Designed to emphasize upside potential through index-linked interest crediting — for those focused on accumulation within a structured, protected framework.",
-    bullets: ["Are focused on upside growth potential within a protected structure", "Understand that indexed strategies operate within defined limits", "Are comfortable with variability in interest credits year to year", "Want an accumulation-focused indexed annuity option"],
+    eyebrow: "CapLock FIA", rate: "9.60% 5-Year Guarantee*", rateTerm: "S&P 500 Annual Point-to-Point with Cap Guarantee*",
+    heading: "Guaranteed growth today with flexibility for the future",
+    body: "The Oceanview CapLock Fixed Indexed Annuity provides a clear, straightforward way to plan for long-term accumulation with confidence.",
+    label: "Ideal for individuals who are looking for a simple, predictable accumulation path that supports long-term retirement planning.",
+    bullets: ["May want flexibility to adjust their growth approach in the future", "Prefer starting with a fixed strategy while keeping options open", "Are planning for retirement in an evolving market environment"],
+    linkText: "Learn More",
   },
 };
 
 const CATEGORIES = [
-  { id: "fixed-annuities", label: "Fixed Annuities",                  sub: "Predictable growth · guaranteed interest",             href: "#prd-cat-fixed-annuities" },
-  { id: "fixed-with-flex", label: "Fixed Annuities with Flexibility", sub: "Guaranteed today · growth potential",                   href: "#prd-cat-fixed-with-flex" },
-  { id: "fixed-indexed",   label: "Fixed Indexed Annuities",          sub: "CapLock · LevelCap · Topsider",                         href: "#prd-cat-fixed-indexed" },
+  { id: "fixed-annuities", label: "Fixed Annuities",         sub: "Predictable growth · guaranteed interest", href: "#prd-cat-fixed-annuities" },
+  { id: "fixed-indexed",   label: "Fixed Indexed Annuities", sub: "Guaranteed today · growth potential",      href: "#prd-cat-fixed-indexed" },
 ];
 
 const SCROLL_MARGIN = "240px";
@@ -205,14 +185,11 @@ const SCROLL_MARGIN_FILTER = "200px";
 const SPY_LOCK_MS = 900;
 
 const NAV_PRODUCTS = [
-  { label: "Harbourview MYGA",           href: "#prd-harbourview-myga",      cat: "fixed-annuities" },
-  { label: "Horizon MYGA",               href: "#prd-horizon-myga",           cat: "fixed-annuities" },
-  { label: "Sky Harbourview MYGA",       href: "#prd-sky-harbourview-myga",  cat: "fixed-annuities" },
-  { label: "Current Rate Fixed Annuity", href: "#prd-current-rate",          cat: "fixed-with-flex" },
-  { label: "Harbourview FIA",            href: "#prd-harbourview-fia",  cat: "fixed-with-flex" },
-  { label: "CapLock",                    href: "#prd-caplock",          cat: "fixed-indexed" },
-  { label: "LevelCap",                   href: "#prd-levelcap",         cat: "fixed-indexed" },
-  { label: "Topsider",                   href: "#prd-topsider",         cat: "fixed-indexed" },
+  { label: "Harbourview MYGA",       href: "#prd-harbourview-myga",     cat: "fixed-annuities" },
+  { label: "Sky Harbourview MYGA",   href: "#prd-sky-harbourview-myga", cat: "fixed-annuities" },
+  { label: "CurrentRate MYGA",       href: "#prd-current-rate",         cat: "fixed-annuities" },
+  { label: "Harbourview FIA",        href: "#prd-harbourview-fia",      cat: "fixed-indexed" },
+  { label: "CapLock",                href: "#prd-caplock",              cat: "fixed-indexed" },
 ];
 
 const FILTER_NAV = {
@@ -221,20 +198,32 @@ const FILTER_NAV = {
   chipRow: {
     display: "flex",
     gap: 8,
-    padding: "12px 0 10px",
+    padding: "16px 0 15px",
     borderBottom: "1px solid #e8e5e5",
+  },
+  chipSub: {
+    display: "block",
+    fontWeight: 400,
+    fontSize: 12.96,
+    lineHeight: 1.2,
+    color: "rgba(51,51,51,0.7)",
+    textTransform: "none",
+    marginTop: 2,
+    overflow: "hidden",
+    textOverflow: "ellipsis",
   },
   chip: {
     flex: "1 1 0",
     minWidth: 0,
-    padding: "8px 16px",
+    padding: "9px 20px",
     borderRadius: 999,
     border: "1px solid var(--ov-border-soft)",
     background: "#fff",
     fontFamily: "var(--ov-ff-sans)",
     fontWeight: 600,
     fontSize: 13,
-    color: "var(--ov-navy-1000)",
+    textTransform: "uppercase",
+    color: "#001F54",
     cursor: "pointer",
     whiteSpace: "nowrap",
     overflow: "hidden",
@@ -245,7 +234,7 @@ const FILTER_NAV = {
   chipOn: {
     border: "1px solid var(--ov-teal-600)",
     background: "rgba(36,148,193,0.12)",
-    color: "var(--ov-navy-900)",
+    color: "#001F54",
   },
   // Mobile: full-width category picker (avoids crushed 3-col labels)
   pickerWrap: {
@@ -277,7 +266,7 @@ const FILTER_NAV = {
     fontFamily: "var(--ov-ff-sans)",
     fontWeight: 600,
     fontSize: 15,
-    color: "var(--ov-navy-900)",
+    color: "#001F54",
     lineHeight: 1.3,
   },
   pickerMenu: {
@@ -310,7 +299,7 @@ const FILTER_NAV = {
   },
   pickerOptionOn: {
     background: "rgba(36,148,193,0.12)",
-    color: "var(--ov-navy-900)",
+    color: "#001F54",
   },
   // Mobile product row: content-sized tabs that scroll (never crush labels)
   prdRowMobile: {
@@ -457,14 +446,13 @@ export default function ProductsPage({ navVariant = "default" }) {
   return (
     <main>
       <PageHero
-        image="assets/hero-beach-couple.jpg"
+        image="assets/products-hero-dock-couple.webp"
         eyebrow="Our Products"
         title="Annuities designed to"
         titleAccent="protect and grow your savings."
-        subtitle="Explore our full lineup of fixed and fixed-indexed annuities — principal protection guaranteed, competitive rates, and zero market risk."
+        subtitle="Explore our full lineup of fixed and fixed-indexed annuities — principal protection from market-related losses, competitive rates, and long-term growth potential, subject to contract terms"
         ctaPrimary="Compare Products"
-        flat
-        padding="40px 0"
+        onPrimary={() => scrollToId('prd-cat-fixed-annuities')}
       />
 
       {isFilter ? (
@@ -526,6 +514,7 @@ export default function ProductsPage({ navVariant = "default" }) {
                       onClick={() => handleCategoryClick(cat.id)}
                     >
                       {cat.label}
+                      <span style={FILTER_NAV.chipSub}>{cat.sub}</span>
                     </button>
                   );
                 })}
@@ -610,64 +599,41 @@ export default function ProductsPage({ navVariant = "default" }) {
       <section id="prd-cat-fixed-annuities" style={{ ...PS.sectionWhite, scrollMarginTop: scrollMargin }} className="ov-section prd-section">
         <div className="ov-container">
           <div style={PS.introRow} className="prd-intro-row prd-intro-img-right">
-            <img src="assets/family.png" alt="Family planning retirement" loading="lazy" style={PS.introImg} className="prd-intro-img"/>
+            <img src="assets/products-intro-grandparents.webp" alt="Grandmother holds baby's arm while Grandfather holds baby looking at them." loading="lazy" style={PS.introImg} className="prd-intro-img"/>
             <div style={PS.introText}>
               <div>
                 <Eyebrow>Fixed Annuities</Eyebrow>
                 <h2 style={PS.h2}>Predictable growth with <em style={{ fontStyle: "italic", color: "#2494C1" }}>guaranteed interest</em></h2>
               </div>
-              <p style={PS.body}>Fixed annuities provide a guaranteed interest rate for a defined period, offering predictable, tax-deferred growth with no exposure to market fluctuations. Built for those who value simplicity and knowing exactly what to expect.</p>
+              <p style={PS.body}>Fixed annuities offer contractual interest-rate guarantees, providing opportunities for predictable, tax-deferred growth without direct stock-market exposure.</p>
               <FeatureList features={CAT1_FEATURES} />
             </div>
           </div>
           <div style={{ ...PS.cardsGrid, marginTop: 56 }} className="prd-cards-grid prd-cards-2col">
             <div id="prd-harbourview-myga" style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.harbourviewMYGA} tint /></div>
-            <div id="prd-horizon-myga"            style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.horizonMYGA} tint /></div>
-            <div id="prd-sky-harbourview-myga"    style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.skyHarbourviewMYGA} tint /></div>
+            <div id="prd-current-rate"     style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.currentRate} tint /></div>
+            <div id="prd-sky-harbourview-myga" className="prd-card-full" style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.skyHarbourviewMYGA} tint /></div>
           </div>
         </div>
       </section>
 
-      {/* ══ 2 — Fixed Annuities with Flexibility (dark navy) ════════════ */}
-      <section id="prd-cat-fixed-with-flex" style={{ ...PS.sectionDark, scrollMarginTop: scrollMargin }} className="ov-section prd-section">
+      {/* ══ 2 — Fixed Indexed Annuities (dark navy) ═════════════════════ */}
+      <section id="prd-cat-fixed-indexed" style={{ ...PS.sectionDark, scrollMarginTop: scrollMargin }} className="ov-section prd-section">
         <div className="ov-container">
           <div style={PS.introRow} className="prd-intro-row prd-intro-img-left">
-            <img src="assets/older-couple-1.png" alt="Couple planning retirement with flexibility" loading="lazy" style={PS.introImg} className="prd-intro-img"/>
+            <img src="assets/products-intro-couple-wildlife.jpg" alt="Couple looking out at wildlife" loading="lazy" style={PS.introImg} className="prd-intro-img"/>
             <div style={PS.introText}>
               <div>
-                <Eyebrow light>Fixed Annuities with Flexibility</Eyebrow>
-                <h2 style={{ ...PS.h2, ...PS.h2Dark }}>Guaranteed growth today, <em style={{ fontStyle: "italic", color: "#70BABF" }}>with room to adapt.</em></h2>
+                <Eyebrow light compact style={{ lineHeight: "16px" }}>Fixed Indexed Annuities</Eyebrow>
+                <h2 style={{ ...PS.h2, ...PS.h2Dark }}>Index-linked growth potential. <em style={{ fontStyle: "italic", color: "#70BABF" }}>Built-in downside protection.</em></h2>
               </div>
-              <p style={PS.bodyDark}>Guaranteed interest with the ability to pursue additional growth — whether through a flexible fixed rate structure or index-linked crediting with principal protection.</p>
+              <p style={PS.bodyDark}>The opportunity to earn index-linked interest while protecting against losses caused by negative index performance, subject to contract terms.</p>
               <FeatureList features={CAT2_FEATURES} dark />
             </div>
           </div>
           <div style={{ ...PS.cardsGrid, marginTop: 56 }} className="prd-cards-grid prd-cards-2col">
-            <div id="prd-current-rate"    style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.currentRate} dark /></div>
             <div id="prd-harbourview-fia" style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.harbourviewFIA} dark /></div>
-          </div>
-        </div>
-      </section>
-
-      {/* ══ 3 — Fixed Indexed Annuities (tint) ══════════════════════════ */}
-      <section id="prd-cat-fixed-indexed" style={{ ...PS.sectionTint, scrollMarginTop: scrollMargin }} className="ov-section prd-section">
-        <div className="ov-container">
-          <div style={PS.introRow} className="prd-intro-row prd-intro-img-right">
-            <img src="assets/lighthouse.jpg" alt="Fixed indexed annuities" loading="lazy" style={PS.introImg} className="prd-intro-img"/>
-            <div style={PS.introText}>
-              <div>
-                <Eyebrow>Fixed Indexed Annuities</Eyebrow>
-                <h2 style={PS.h2}>Growth potential linked to market indexes, <em style={{ fontStyle: "italic", color: "#2494C1" }}>principal protected.</em></h2>
-              </div>
-              <p style={PS.body}>Fixed indexed annuities credit interest based on the performance of a market index — while a zero-percent floor ensures your clients never lose principal to market downturns.</p>
-              <FeatureList features={CAT3_FEATURES} />
-              <TextLink onClick={() => { window.location.hash = 'fia-overview'; }}>Compare the full FIA line</TextLink>
-            </div>
-          </div>
-          <div style={{ ...PS.cardsGrid, marginTop: 56 }} className="prd-cards-grid prd-cards-2col">
-            <div id="prd-caplock"   style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.capLock}/></div>
-            <div id="prd-levelcap"  style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.levelCap}/></div>
-            <div id="prd-topsider" style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.topsider}/></div>
+            <div id="prd-caplock"         style={{ scrollMarginTop: scrollMargin }}><ProductCard {...PRODUCTS.capLock} dark /></div>
           </div>
         </div>
       </section>
@@ -676,9 +642,10 @@ export default function ProductsPage({ navVariant = "default" }) {
       <section className="ov-section" style={{ background: "#fff" }}>
         <div className="ov-container">
           <CTABanner
-            eyebrow="Get Started"
             title="Find the right annuity"
             titleAccent="for your clients."
+            headingStyle={{ letterSpacing: "-0.504px" }}
+            accentStyle={{ letterSpacing: "-0.504px" }}
             body="Our team can help you match the right product to your client's retirement timeline, risk profile, and income goals."
             cta="Contact Sales"
             onClick={() => { window.location.hash = 'contact'; }}

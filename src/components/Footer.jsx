@@ -157,7 +157,7 @@ const S = {
   },
   logoImg: {
     width: 214,
-    height: 40,
+    height: 'auto',
   },
   blurb: {
     fontFamily: 'PP Mori',

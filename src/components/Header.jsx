@@ -671,7 +671,7 @@ export function Logo({ dark = false }) {
       <img
         src="assets/oceanview-logo-white.png"
         alt="Oceanview"
-        style={{ ...S.logoImage, filter: dark ? "brightness(0)" : "none" }}
+        style={{ ...S.logoImage, ...(dark && { width: 160 }), filter: dark ? "brightness(0)" : "none" }}
         onError={e => { e.target.style.display = "none"; e.target.parentElement.innerText = "Oceanview"; }}
       />
     </div>
