@@ -262,5 +262,5 @@ const PRODUCT = {
 }
 
 export default function LevelCapFIAPage() {
-  return <ProductDetailPage product={PRODUCT} />
+  return <div className="pdt-levelcap"><ProductDetailPage product={PRODUCT} /></div>
 }

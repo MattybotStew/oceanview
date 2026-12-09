@@ -741,6 +741,18 @@ a { color: inherit; text-decoration: none; }
   .pdt-strategy-tab { font-size: 13px !important; line-height: 20.8px !important; }
 }
 
+/* LevelCap only: local sets 30px line-height on these product-detail labels */
+.pdt-levelcap .pdt-term-label,
+.pdt-levelcap .pdt-item-title,
+.pdt-levelcap .pdt-strategy-name,
+.pdt-levelcap .pdt-strategy-badge,
+.pdt-levelcap .pdt-stat-label,
+.pdt-levelcap .pdt-strategy-tab,
+.pdt-levelcap .pdt-eyebrow-flag,
+.pdt-levelcap .pdt-compare-title,
+.pdt-levelcap .pdt-key-features,
+.pdt-levelcap .pdt-table-year { line-height: 30px !important; }
+
 /* ─── Blog Article ───────────────────────────────────────────── */
 @media (max-width: 900px) {
   .ov-article-layout { flex-direction: column !important; }

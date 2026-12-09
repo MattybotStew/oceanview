@@ -67,14 +67,14 @@ function StrategyRow({ name, term, last }) {
     '2-Year Term':    { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
     'Risk-Controlled':{ bg: 'rgba(112,186,191,.15)',  color: '#2494C1' },
     'Annual':         { bg: 'rgba(36,148,193,.08)',   color: '#2494C1' },
-    'Guaranteed Cap': { bg: 'rgba(225,196,59,.15)',   color: '#8B6F00' },
+    'Guaranteed Cap': { bg: 'rgba(225,196,59,.15)',   color: '#8A6D00' },
   }
   const tc = termColors[term] || { bg: 'rgba(13,31,78,.06)', color: '#4A5568' }
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 20px', background: '#fff', borderBottom: last ? 'none' : '1px solid rgba(13,31,78,.07)', gap: 16 }}>
-      <span style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#0D1F4E' }}>{name}</span>
+      <span className="pdt-strategy-name" style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#0D1F4E' }}>{name}</span>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-        <span style={{ background: tc.bg, color: tc.color, borderRadius: 200, padding: '4px 12px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 12, lineHeight: '19.2px', letterSpacing: 'normal', whiteSpace: 'nowrap' }}>{term}</span>
+        <span className="pdt-strategy-badge" style={{ background: tc.bg, color: tc.color, borderRadius: 200, padding: '4px 12px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 12, lineHeight: '19.2px', letterSpacing: 'normal', whiteSpace: 'nowrap' }}>{term}</span>
         <ChevronRight size={14} color="#9CA3AF" />
       </div>
     </div>
@@ -88,7 +88,7 @@ function SurrenderScheduleTable({ terms, rows }) {
       <div style={{ minWidth: `${60 + terms.length * colW + 48}px` }}>
         {/* Header row */}
         <div style={{ display: 'grid', gridTemplateColumns: `60px ${terms.map(() => `${colW}px`).join(' ')}`, background: 'var(--ov-navy-1000)', padding: '0 24px', borderRadius: '12px 12px 0 0' }}>
-          <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', padding: '14px 0' }}>Year</div>
+          <div className="pdt-table-year" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', padding: '14px 0' }}>Year</div>
           {terms.map(t => (
             <div key={t} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.75)', padding: '14px 0', textAlign: 'center' }}>{t}</div>
           ))}
@@ -115,7 +115,7 @@ function SurrenderScheduleTable({ terms, rows }) {
 function DefinitionItem({ title, body, last }) {
   return (
     <div style={{ padding: '16px 0', borderBottom: last ? 'none' : '1px solid rgba(13,31,78,.07)' }}>
-      <div style={{ ...S.itemTitle, marginBottom: 6 }}>{title}</div>
+      <div className="pdt-item-title" style={{ ...S.itemTitle, marginBottom: 6 }}>{title}</div>
       <p style={{ ...S.itemBody, margin: 0 }}>{body}</p>
     </div>
   )
@@ -468,7 +468,7 @@ export default function ProductDetailPage({ product }) {
                 }}
               >
                 <div className="pdt-stat-value" style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 22, color: '#71BABF', letterSpacing: '-0.44px', lineHeight: '22px' }}>{s.value}</div>
-                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 10, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.55)', marginTop: 5, lineHeight: '16px' }}>{s.label}</div>
+                <div className="pdt-stat-label" style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 10, fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase', color: 'rgba(242,252,255,.55)', marginTop: 5, lineHeight: '16px' }}>{s.label}</div>
               </button>
             ))}
           </div>
@@ -506,7 +506,7 @@ export default function ProductDetailPage({ product }) {
                 <SectionHead {...contractProvides} />
                 <div style={{ ...S.card }}>
                   <div style={{ ...S.cardInner, paddingBottom: 8 }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#2494C1', marginBottom: 12 }}>Key Features</div>
+                    <div className="pdt-key-features" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#2494C1', marginBottom: 12 }}>Key Features</div>
                     {contractProvides.items.map((item, i) => (
                       <CheckItem key={item.title} {...item} first={i === 0} />
                     ))}
@@ -521,7 +521,7 @@ export default function ProductDetailPage({ product }) {
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }} className="lpl-pillars-grid">
                     {[lockSplit.guaranteed, lockSplit.notGuaranteed].map(col => (
                       <div key={col.title} style={{ ...S.card, padding: '24px 28px' }}>
-                        <div style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
+                        <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
                         <p style={S.itemBody}>{col.body}</p>
                       </div>
                     ))}
@@ -579,7 +579,7 @@ export default function ProductDetailPage({ product }) {
               {capDistinction && (
                 <section id="pdt-cap-vs-interest" style={{ scrollMarginTop: 160 }}>
                   <div style={{ border: '2px solid #8B6F00', borderRadius: 12, background: '#FFF8E6', padding: '28px 28px 8px' }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10 }}>
+                    <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10 }}>
                       {capDistinction.complianceLabel || 'Important distinction'}
                     </div>
                     <h2 style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
@@ -599,7 +599,7 @@ export default function ProductDetailPage({ product }) {
               {allocationWarning && (
                 <section id="pdt-allocation-warning" style={{ scrollMarginTop: 160 }}>
                   <div style={{ borderLeft: '4px solid #B45309', background: '#FFF7ED', borderRadius: 12, padding: '24px 28px', border: '1px solid rgba(180,83,9,.35)', borderLeftWidth: 4 }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
+                    <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
                       {allocationWarning.eyebrow || 'Allocation warning'}
                     </div>
                     <h2 style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{allocationWarning.heading}</h2>
