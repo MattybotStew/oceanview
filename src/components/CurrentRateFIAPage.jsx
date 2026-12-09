@@ -316,5 +316,5 @@ const PRODUCT = {
 }
 
 export default function CurrentRateFIAPage() {
-  return <ProductDetailPage product={PRODUCT} />
+  return <div className="pdt-currentrate"><ProductDetailPage product={PRODUCT} /></div>
 }

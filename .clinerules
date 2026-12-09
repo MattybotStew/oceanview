@@ -869,3 +869,10 @@ Created 8 new detail page components in `src/components/`:
 - **Blog wrappers** (`BlogArticlePage`, `BlogProtectionAgentArticlePage`, `BlogProtectionClientArticlePage`) now hold only their copy and actions. Component names are unchanged, so `Page.jsx` is untouched.
 - **Verified:** rendered `<main>` HTML for all 11 post pages at 1440 and 390 is byte-identical to the pre-change snapshots.
 - Not committed yet.
+
+## Product hero desktop: CurrentRate and CapLock (2026-12-09, Claude Code)
+
+- **CurrentRate FIA:** page root wrapped in `.pdt-currentrate`. At ≥721px its hero wrapper uses 20px side padding (local card inset is 20px, not 35px). Card is 1400px, text starts 140px, matching local.
+- **CapLock FIA:** page root wrapped in `.pdt-caplock`. Title max-width 622px at ≥721px, so the title wraps as local does (local title box is 622px; repo's 640px box fit the line).
+- **Measured at 1440px:** CurrentRate and CapLock match local for card, title, subtitle and buttons. Sky Harbourview MYGA and Harbourview FIA also match. Harbourview MYGA and LevelCap are unchanged.
+- **Mobile 390px:** unchanged for all six product heroes (CapLock within 1px, as before).

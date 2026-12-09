@@ -241,5 +241,5 @@ const PRODUCT = {
 }
 
 export default function CapLockFIAPage() {
-  return <ProductDetailPage product={PRODUCT} />
+  return <div className="pdt-caplock"><ProductDetailPage product={PRODUCT} /></div>
 }
