@@ -1,0 +1,308 @@
+[
+ {
+  "route": "disclaimers",
+  "localPath": "/disclaimers-2/",
+  "repoDoc": 5858,
+  "localDoc": 3266,
+  "heightDelta": -2592,
+  "text": {
+   "repo": 34,
+   "local": 12,
+   "pairs": 0,
+   "repoOnly": 34,
+   "localOnly": 12
+  },
+  "images": {
+   "repo": 0,
+   "local": 1,
+   "matched": 0,
+   "sameHashes": 0,
+   "nameMatched": 0,
+   "repoOnly": 0,
+   "localOnly": 1,
+   "aspectBad": []
+  },
+  "repoOnlyText": [
+   {
+    "tag": "P",
+    "text": "Important disclosures regarding Oceanview products, materials, and services. Please read carefully before making any financial decisions.",
+    "y": 271
+   },
+   {
+    "tag": "P",
+    "text": "Annuities issued by Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202 www.oceanviewstg.wpengine.com. In California, doing business as Oceanview Life and Annuity Insurance Company www.oceanviewstg.wpengine.com.",
+    "y": 437
+   },
+   {
+    "tag": "P",
+    "text": "HARBOURVIEW ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF OR ANY OTHER FEDERAL GOVERNMENTAL AGENCY. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM PAYING ABILITY OF THE ISSUING INSURANCE COMPANY.",
+    "y": 526
+   },
+   {
+    "tag": "P",
+    "text": "A.M. Best Rating as of December 11, 2024, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. The outlook assigned to these Credit Ratings is stable.",
+    "y": 631
+   },
+   {
+    "tag": "P",
+    "text": "Contracts purchased in an IRA or other tax-qualified plan provide no additional tax-deferral benefit, since they are already afforded tax-deferred status. All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualified retirement plan. For non-qualified annuities, tax deferral is not available to corporations and certain other entities.",
+    "y": 696
+   },
+   {
+    "tag": "P",
+    "text": "Annuities are generally designed as long-term retirement solutions and have certain limitations. They are generally not intended to replace emergency funds, serve as income for day-to-day expenses, or support short-term savings goals. Please review the contract for full details.",
+    "y": 810
+   },
+   {
+    "tag": "P",
+    "text": "The IRS may impose a penalty for withdrawals prior to age 59 ½.",
+    "y": 899
+   },
+   {
+    "tag": "P",
+    "text": "This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is not providing investment advice for any individual or in any individual situation, and therefore nothing in this correspondence should be read as such.",
+    "y": 940
+   },
+   {
+    "tag": "P",
+    "text": "Neither Oceanview Life and Annuity Company nor any of its representatives may provide tax or legal advice.",
+    "y": 1029
+   },
+   {
+    "tag": "P",
+    "text": "While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist.",
+    "y": 1070
+   },
+   {
+    "tag": "P",
+    "text": "Guarantees are based on the claims-paying ability of the issuing insurance company. The multi-year guarantee annuity product with form number ICC19 OLA SPDA, or variations of such, are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California; NAIC# 68446). May not be available in all states. Not available in the state of New York or North Carolina. Policy form numbers and provisions may vary. Rates are guaranteed depending on the guarantee pe",
+    "y": 1296
+   },
+   {
+    "tag": "P",
+    "text": "Guarantees are based on the claims-paying ability of the issuing insurance company. The fixed annuity product with form number ICC26 OLA SPDA – CurrentRate, or variations of such, are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California; NAIC# 68446). May not be available in all states. Not available in the state of New York or North Carolina. Policy form numbers and provisions may vary. Rates are guaranteed depending on the guarantee per",
+    "y": 1435
+   },
+   {
+    "tag": "P",
+    "text": "FOR FINANCIAL PROFESSIONALS USE ONLY. Not to be distributed to the general public. Oceanview’s Multi-Year Guaranteed Annuity Contract [ICC19 OLA SPDA], product riders and state variations. Policy form numbers and provisions may vary. May not be available in all states. Rates are guaranteed depending on the guarantee period selected at policy issue, subject to contract terms. For clients of our Multi-Year Guaranteed Annuity contract, within 30 days prior to the end of the Initial Interest Guarant",
+    "y": 1605
+   },
+   {
+    "tag": "P",
+    "text": "FOR FINANCIAL PROFESSIONALS USE ONLY. Not to be distributed to the general public. Oceanview’s Fixed Annuity Contract [ICC26 OLA SPDA – CurrentRate], product riders and state variations. Policy form numbers and provisions may vary. May not be available in all states. Rates are guaranteed depending on the guarantee period selected at policy issue, subject to contract terms. For clients of our Fixed Annuity contract, within 30 days prior to the end of the Initial Interest Guarantee Period, we will",
+    "y": 1792
+   },
+   {
+    "tag": "P",
+    "text": "As each client and prospective client’s financial needs differ, care should be taken in making any recommendation to purchase an annuity. Therefore, nothing in this document should be read as investment advice.",
+    "y": 1955
+   },
+   {
+    "tag": "P",
+    "text": "Issue age for all deferred annuities is the age of the last birthday of the Owner. If joint owners, age of oldest determines commission payout.",
+    "y": 2020
+   },
+   {
+    "tag": "P",
+    "text": "Guarantees are based on the claims-paying ability of the issuing insurance company. The Single Premium Fixed Indexed Annuity Contract [ICC19 OLA FIA], or variations of such are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California). May not be available in all states. Not available in the state of New York or North Carolina. Product features, limitations and availability may vary.",
+    "y": 2247
+   },
+   {
+    "tag": "P",
+    "text": "Interest credited to a FIA is not the same as direct investment performance in any index or the stock market. Interest credits are determined in accordance with the contract provisions and may be limited by caps, participation rates, spreads, or other limitations. Past index performance does not predict future results.",
+    "y": 2361
+   },
+   {
+    "tag": "P",
+    "text": "Funds allocated to an index do not directly participate or invest in the stock market or any index.",
+    "y": 2481
+   },
+   {
+    "tag": "P",
+    "text": "Rates, renewal caps, and declared interest rates, will always follow contract provisions relative to minimums and maximums stated. Oceanview determines, at its discretion, the rates, renewal caps and, declared interest rates above the contractual minimums that are guaranteed.",
+    "y": 2522
+   },
+   {
+    "tag": "P",
+    "text": "Withdrawals in excess of any Free Partial Withdrawal amounts are subject to a Surrender Charge and Market Value Adjustment (MVA). The MVA may have the effect of increasing or decreasing the Surrender Value of the withdrawal depending on the market interest rate changes.",
+    "y": 2611
+   },
+   {
+    "tag": "H3",
+    "text": "Index Strategy Disclosures",
+    "y": 2709
+   },
+   {
+    "tag": "P",
+    "text": "The S&P 500 Annual Point to Point with Cap Rate, S&P 500 Annual Point to Point with Participation Rate, (hereafter Indices or Index) is a product of S&P Dow Jones Indices LLC or its affiliates (“SPDJI”) and S&P Opco (hereafter, Third Party Licensor), and has been licensed for use by Oceanview Life and Annuity Company (hereafter Licensee). Standard & Poor’s® and S&P® are registered trademarks of Standard & Poor’s Financial Services LLC (“S&P”) and Dow Jones® is a registered trademark of Dow Jones",
+    "y": 2732
+   },
+   {
+    "tag": "P",
+    "text": "Nasdaq®, Nasdaq-100 Index®, Nasdaq-100®, NDX®, are registered trademarks of Nasdaq, Inc. (which with its affiliates is referred to as the “Corporations”) and are licensed for use b Oceanview Life and Annuity and affiliated companies. The Product has not been passed on by the Corporations as to their legality or suitability. The Product is not issued, endorsed, sold, promoted by the Corporations. The Corporations make no warranties and bear no liability with respect to the product.",
+    "y": 3360
+   },
+   {
+    "tag": "P",
+    "text": "London Stock Exchange Group plc and its group undertakings (collectively, the “LSE Group”). FTSE Russell is a trading name of certain of the LSE Group companies. “FTSE®” “Russell®”, “FTSE Russell®”, “FTSE4Good®” are trademarks of the relevant LSE Group companies and are used by any other LSE Group company under license. The FIAX Russell 2000® Index (the “Index”) h been licensed for use by Oceanview Life and Annuity Company and affiliated companies (“Oceanview”). Oceanview products are not in any",
+    "y": 3499
+   },
+   {
+    "tag": "P",
+    "text": "This material is intended to provide educational information only regarding the features and mechanics of the product and is intended for use with the general public. It should not be considered, and does not constitute, personalized investment advice. Oceanview Life and Annuity Insurance Company is not an investment adviser nor registered as such with the SEC or any state securities regulatory authority. It’s not acting in any fiduciary capacity with respect to any contract and/or investment.",
+    "y": 3864
+   },
+   {
+    "tag": "P",
+    "text": "Information and interactive sales tools are made available to you as resources for your independent use and are not intended to provide investment advice. Oceanview cannot and does not guarantee their applicability or accuracy in regards to your individual circumstances. All examples are hypothetical and are for illustrative purposes only. We encourage you to seek personalized advice from qualified professionals regarding all finance issues.",
+    "y": 4003
+   },
+   {
+    "tag": "P",
+    "text": "The estimates provided are not binding and subject to additional considerations, including taxes that may result in a higher or lower payout. Joint and survivor life options may reduce the current income payment upon the death of the primary annuitant(s). An income annuity has no cash value. Once issued, it cannot be revoked, and the initial investment is not refundable and cannot be withdrawn or exchanged for another annuity.",
+    "y": 4117
+   },
+   {
+    "tag": "P",
+    "text": "All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualiﬁed retirement plan. Neither Oceanview Life and Annuity Company nor any of its representatives may provide tax or legal advice. While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist.",
+    "y": 4231
+   },
+   {
+    "tag": "H3",
+    "text": "Financial Calculator",
+    "y": 4353
+   },
+   {
+    "tag": "P",
+    "text": "This material is intended to provide educational information regarding the features and mechanics of the product and is intended for use with the general public. It should not be considered, and does not constitute, personalized investment advice. Oceanview Life and Annuity Insurance Company is not an investment adviser nor registered as such with the SEC or any state securities regulatory authority. It’s not acting in any fiduciary capacity with respect to any contract and/or investment.",
+    "y": 4376
+   },
+   {
+    "tag": "P",
+    "text": "Information and interactive calculators are made available to you as self-help tools for your independent use and are not intended to provide investment advice. Oceanview cannot and does not guarantee their applicability or accuracy in regards to your individual circumstances. All examples are hypothetical and are for illustrative purposes. We encourage you to seek personalized advice from qualified professionals regarding all personal finance issues.",
+    "y": 4515
+   },
+   {
+    "tag": "P",
+    "text": "Estimates provided are not binding and subject to additional considerations, including taxes that may result in a higher or lower payout. Joint and survivor life options may reduce the current income payment upon the death of the primary annuitant. An income annuity has no cash value. Once issued, it cannot be revoked, and the initial investment is not refundable and cannot be withdrawn or exchanged for another annuity.",
+    "y": 4629
+   },
+   {
+    "tag": "P",
+    "text": "© 2026 Oceanview Life and Annuity Company. All rights reserved. Content subject to change without notice.",
+    "y": 4824
+   }
+  ],
+  "localOnlyText": [
+   {
+    "tag": "H1",
+    "text": "Attributions and Disclaimers with Respect to Credit Suisse",
+    "y": 314
+   },
+   {
+    "tag": "P",
+    "text": "The Credit Suisse Retiree Balanced Index and “Credit Suisse”, are service marks of Credit Suisse Group AG, Credit Suisse International, or one of their affiliates (collectively, “Credit Suisse”). Credit Suisse has no relationship to Oceanview Life and Annuity or its affiliates (“Oceanview” or “OVLAC”), other than the licensing of the Credit Suisse Retiree Balanced Index and its service marks for use in connection with the Harbourview Fixed Index Annuity (the “Product”), and is not a party to any",
+    "y": 810
+   },
+   {
+    "tag": "P",
+    "text": "The rules of the Credit Suisse Retiree Balanced Index may be amended by Credit Suisse International (the “Index Creator”). An amendment to the rules may result from, without limitation, a change to the construction or calculation rules for the Index or from the Index Creator determining that a change to the rules is required or desirable in order to update them or to address an error, omission or ambiguity. No assurance can be given that any such amendment would not affect parties to this docume",
+    "y": 950
+   },
+   {
+    "tag": "P",
+    "text": "The end-of-day value of the Credit Suisse Retiree Balanced Index is published subject to the provisions in the rules of the Index. Neither the Index Creator nor any of its affiliates is obliged to publish any information regarding the index other than as stipulated in the rules of these indices.",
+    "y": 1060
+   },
+   {
+    "tag": "P",
+    "text": "While volatility controls may result in less fluctuation in rates of return as compared to indices without volatility controls, they may also reduce the overall rate of return as compared to products not subject to volatility controls.",
+    "y": 1140
+   },
+   {
+    "tag": "P",
+    "text": "The Product is not in any way sponsored, endorsed, sold or promoted by Credit Suisse and Credit Suisse does not make any warranty or representation whatsoever, expressly or impliedly, either as to the results to be obtained from the use of the Credit Suisse Retiree Balanced Index (“the Index”), the figure at which the said Index stands at any particular time on any particular day or otherwise, or the advisability of or results to be obtained by using, investing in, or trading the Product. Credit",
+    "y": 1220
+   },
+   {
+    "tag": "P",
+    "text": "The Index is compiled, maintained and calculated by Credit Suisse. However, Credit Suisse shall not be liable (whether in negligence or otherwise) to any person for any error in the Index and Credit Suisse shall not be under any obligation to advise any person of any error therein.",
+    "y": 1360
+   },
+   {
+    "tag": "P",
+    "text": "Credit Suisse has not published or approved this document and accepts no responsibility for its contents or use.",
+    "y": 1440
+   },
+   {
+    "tag": "P",
+    "text": "The Index is the exclusive property of and currently sponsored by the Index Creator. The Product is not in any way sponsored, endorsed or promoted by Credit Suisse. Credit Suisse has no obligation to take the needs of any person into consideration in composing, determining or calculating the Index (or causing the Index to be calculated). In addition, Credit Suisse makes no warranty or representation whatsoever, express or implied, as to the results to be obtained from the use of the Index and/or",
+    "y": 1490
+   },
+   {
+    "tag": "P",
+    "text": "Tax Disclaimer: CSSU does not provide any tax advice. Any tax statement herein regarding any US federal tax is not intended or written to be used, and cannot be used, by any taxpayer for the purpose of avoiding any penalties. Any such statement herein was written to support the marketing or promotion of the transaction(s) or matter(s) to which the statement relates. Each taxpayer should seek advice based on the taxpayer’s particular circumstances from an independent tax advisor. Notwithstanding ",
+    "y": 1690
+   },
+   {
+    "tag": "P",
+    "text": "Credit Suisse Retiree Balanced Index is the property of Credit Suisse, which has contracted with S&P Opco, LLC (a subsidiary of S&P Dow Jones Indices LLC) (“S&P Dow Jones Indices”) to license the use of the S&P U.S. GICS Indices in connection with the Index. The S&P U.S. GICS Indices are the property of S&P Dow Jones Indices, its affiliates and/or their third party licensors. S&P Dow Jones Indices, its affiliates and their third party licensors shall have no liability for any errors or omissions",
+    "y": 1920
+   },
+   {
+    "tag": "P",
+    "text": "The Product is not sponsored, endorsed, sold or promoted by S&P Dow Jones Indices, its affiliates, or their third party licensors and neither S&P Dow Jones Indices, its affiliates nor their third party licensors make any representation regarding the advisability of investing in the Credit Suisse Retiree Balanced Index.",
+    "y": 2060
+   }
+  ],
+  "imgRepoOnly": [],
+  "imgLocalOnly": [
+   {
+    "kind": "bg",
+    "hash": "1111111011111111111111111111010101100101111100000110000000000000",
+    "src": "https://oceanview.local/wp-content/uploads/2020/04/home-hero.jpg?id=25",
+    "name": "home-hero.jpg",
+    "w": 1230,
+    "h": 498,
+    "x": 105,
+    "y": 137,
+    "alt": ""
+   }
+  ]
+ },
+ {
+  "route": "privacy",
+  "localPath": "/privacy/",
+  "repoDoc": 7203,
+  "localDoc": 7236,
+  "heightDelta": 33,
+  "text": {
+   "repo": 79,
+   "local": 78,
+   "pairs": 78,
+   "repoOnly": 1,
+   "localOnly": 0
+  },
+  "images": {
+   "repo": 0,
+   "local": 0,
+   "matched": 0,
+   "sameHashes": 0,
+   "nameMatched": 0,
+   "repoOnly": 0,
+   "localOnly": 0,
+   "aspectBad": []
+  },
+  "repoOnlyText": [
+   {
+    "tag": "P",
+    "text": "© 2026 Oceanview Life and Annuity Company. All rights reserved. This notice applies to oceanviewlife.com and all Oceanview digital properties.",
+    "y": 6148
+   }
+  ],
+  "localOnlyText": [],
+  "imgRepoOnly": [],
+  "imgLocalOnly": []
+ }
+]

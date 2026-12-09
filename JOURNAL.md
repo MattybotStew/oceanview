@@ -2,6 +2,356 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (QA sweep) — OpenCode (DeepSeek V4.1 Flash) — 86 routes × 4 widths
+
+Full sweep at 1440 / 1280 / 1024 / 390: overflow, console/page errors, broken images, missing `alt`, tap targets, invalid in-page links, clipped text. Report: `docs/parity/QA-SWEEP.md`; screenshots of 8 key pages at 3 widths in `.review-shots/qa/`.
+
+**Found and fixed:**
+- **Horizontal overflow at 390 on 6 routes** (`downloads`, `renewal-rates`, `agent-portal`, `design`, `harbourview-myga`, `sky-harbourview-myga`). Cause: the closed mobile drawer is parked at `translateX(100%)`, which Chrome counts in `scrollWidth` on those routes. Fix: `html, body { overflow-x: clip }` (clip, not hidden, so `position: sticky` keeps working). Re-checked: 0 overflow.
+- **Tap targets**: buttons/CTA pills/summaries under 44px on phone (Read Bio 31px, Download PDF 31px, newsroom pagination 35px, etc.). Fix: `≤767px` min-height 44 for `button`, `.ov-btn`, `a.ov-btn`, `summary` (inline `.ov-text-link` CTAs excluded as prose links). Counts dropped e.g. client-resources 56→41, newsroom 27→9, board 10→1.
+
+**Final state:** 0 overflow, 0 console errors, 0 broken images, 0 invalid in-page links, 0 missing `alt` at all four widths. Remaining <44px targets are inline text-link buttons and the hidden skip link. Clipped: only SR-only H1s (`pm-sr-only`) and product-card titles that wrap normally — not defects.
+
+## 2026-12-09 (heading audit) — OpenCode (DeepSeek V4.1 Flash) — sitewide h1–h6: 400, upright, colour check
+
+Crawled **86 routes / 1,049 headings** at 1440.
+- **Before:** 45 violations — 20 CTA-banner `h2` at 800 and 25 footer "Join Our Email List" `h2` at 500. No italics in any heading itself, but accent `<em>` children were italic.
+- **Fix:** new sitewide rule at the end of `tokens.css` — `#app h1–h6` **and all their descendants** are `font-weight: 400 !important; font-style: normal !important` (inline styles lose, accents included). The footer signup title therefore becomes 400; local renders 400 there too.
+- **After:** **0 violations** — every heading 400 / normal.
+- **Colours:** five values sitewide, all intentional — `#0D1F4E` (723), `#F2FCFF` on dark (296), `#233D7C` (14, local h2 navy on Leadership), `#1A2452` (10, home card titles — verified identical on local), `#2494C1` (6, accent/eyebrow only; now just the internal `#nav-dropdowns` demo).
+- **Professionals fix:** the two category `h3`s ("Fixed Annuities", "Fixed Indexed Annuities") were 11px teal uppercase; local renders 22px navy display. Now `#0D1F4E`, 22px, 400.
+
+## 2026-12-09 (about heroes) — OpenCode (DeepSeek V4.1 Flash) — About sub-page hero images
+
+Checked all About sub-page heroes at 1440 against local:
+- **About** — repo `hero-golf-men.webp` and local `three-men-walking-talking-at-golf-course…webp` are the **same image** (perceptual-hash distance 0). No change.
+- **Leadership** — repo `hero-older-couple-agent.webp` and local `oceanveiw_life_annuity_older-couple-meeting-with-agent.webp` are the **same image** (hash 0). Repo hero kept (Matt's earlier call).
+- **Board of Directors** — was `lighthouse.jpg`; now local's `sunset-beach-ocean-pinks-blues…webp` (`public/assets/local/board/hero-sunset-beach.webp`).
+- **Newsroom** — was `two.jpg`; now local's newsroom hero (`public/assets/local/newsroom/hero-newsroom.jpg`, from `/wp-content/uploads/2026/10/`).
+- **Our Story** — neither repo nor local has an image hero (centered text hero). Consistent.
+- **Board CTA heading** — "Backed by experienced leadership built for the long term." set to **font-weight 400** (was the 800 default); verified 400 at 1440. Local renders 43.2px vs repo 42px; size left as is (weight was the ask).
+
+## 2026-12-09 (content pass 2) — OpenCode (DeepSeek V4.1 Flash) — legal pages + sales tools from local
+
+**Direction:** Matt — keep going until all pages match, copying local verbatim.
+
+- **Privacy (`PrivacyPage.jsx`) rewritten from local's September 1, 2026 notice** (all 59 blocks, verbatim). Re-audit: **0 local blocks missing** (1 repo-only shell line). Subsection titles detected from short paragraphs and rendered as `h3`.
+- **Disclaimers (`DisclaimersPage.jsx`) rewritten from local's page** (43 blocks verbatim, incl. local's staging URLs and truncated sentences, per instruction). Still short: local additionally shows **Credit Suisse Retiree Balanced Index attributions** that only appear after interacting with the page; they are not yet ported. Re-audit: +12 local / -34 repo because the visible block set differs (tab/accordion content).
+- **`#sales-tools`** renders the ported local page (`LOCAL_PAGES['sales-tools']`), replacing the custom `SalesToolsPage`. Images went 0 → 9 of local's 17 (ported JSON is incomplete).
+- Image fixes and the full audit are in the entry below and `docs/parity/`.
+
+**Next:** live rates (professionals / rates / individuals / 5 product pages), Credit Suisse attributions, remaining imagery, blog/sales-tools port regeneration.
+
+## 2026-12-09 (audit) — OpenCode (DeepSeek V4.1 Flash) — content + image audit vs local (57 routes)
+
+**Ask:** run an image and content audit for the repo against local.
+
+**Method:** Playwright sweep of all 57 routes in `src/data/localPages/linkMap.json` at 1440px. Text = visible blocks inside page content (header/footer/nav/forms/drawer excluded), aligned with an LCS. Images = every `<img>` + non-gradient background, matched by filename **or** 8×8 perceptual hash (±12 bits) with an aspect guard. Reports in `docs/parity/` (`README.md`, `content-1440.json`, `CONTENT-1440.md`, `CONTENT-CLASSIFIED-1440.md`).
+
+**Images fixed this pass (local photography imported into `public/assets/local/…`):**
+- `agent-faqs` → sailboat hero · `agent-portal` → woman-on-phone · `client-resources` → two-women-contract · `faq` → AdobeStock 842798687 · `topsider` → sailboat hero
+- `individuals` → elder-woman-in-backyard
+- `our-story` → 1987 lighthouse + Bayview beach couple (now 4:3 crop, local)
+- `compliance-corner` → local hero file imported, but the repo hero is 800px tall vs local's 440px, so it still scores as unmatched (layout, not image).
+
+**Audit findings — content (not styling):**
+- **Rates are placeheld in the repo:** `professionals`, `rates`, `individuals`, `sky-harbourview-myga`, `harbourview-myga`, `harbourview-fia`, `caplock`, `current-rate-fia` show `Effective [DATE]` / `[Select Guarantee Period]` where local has live rates and effective dates. Largest single source of missing text; compliance-held.
+- **Editorial/legal:** `privacy` (repo Jan 1 2025 vs local Sep 1 2026 notice), `sales-tools` (repo's own MYGA/FIA tools page vs local `/fia-sales-tools/`, 17 images), `blog` / `professional-blog` (different article sets and thumbnails), `client-resources` (product cards vs brochure grid), `disclaimers` (local has an image block).
+- Remaining image gaps after this pass: `blog`, `professional-blog`, `insights`, `sales-tools`, `national-senior-games`, `cetera-landing`, `lpl-landing`, `protection-for-whats-next`, `retirement-risk`, LES/RRS heroes.
+
+**Verified:** `npm run build` passes; targeted re-audit shows 7 of the 8 touched pages now match local image-for-image (the 8th is the hero-height difference above).
+
+**Content direction (Matt): "local for content".** First migration: `#sales-tools` now renders the ported local page (`LOCAL_PAGES['sales-tools']` → `fia-myga-sales-tools.json`) instead of the custom `SalesToolsPage`; images on that route went 0 → 9 of local's 17 (the ported JSON itself is incomplete and needs a re-extract). Local's `disclaimers` page was reviewed for porting and has defects that need client sign-off before copying: staging URLs (`www.oceanviewstg.wpengine.com`) and truncated words ("…are licensed for use b Oceanview", "…Index h been licensed", "…sold, or promo Russell").
+
+## 2026-12-09 (nav) — OpenCode (DeepSeek V4.1 Flash) — sitewide navigation links matched to local WP
+
+**Ask:** all repo pages to match local — scoped by Matt to **navigation links**.
+
+**Footer (`Footer.jsx`) — rebuilt to local's four columns, exact labels and order:**
+- **Individuals:** Products · Rates · Client Resources · Downloads · For Individuals
+- **Financial Professionals:** Rates · Products · Sales Tools · State Approval Charts · Get Appointed Now · Contact · Agent Portal
+- **About Oceanview:** About · Leadership · Board of Directors · Insights · Newsroom · Contact
+- **Resources:** Insights · FAQs · Client Resources · Downloads · Blog
+- Replaced the repo's old Products / Company / Client Resources / Insights columns (which still listed Horizon MYGA, LevelCap, Topsider, Case Studies, Cookies Preferences, White Papers, etc.).
+- Hrefs remapped to repo routes (`#products`, `#rates`, `#client-resources`, `#brochures`, `#individuals`, `#sales-tools`, `#state-approval`, `#get-appointed-now`, `#contact`, `#agent-portal`, `#about`, `#leadership`, `#board`, `#insights`, `#newsroom`, `#faq`, `#blog`). All targets exist.
+- Social order now X then LinkedIn, matching local (same hrefs).
+- Legal row already matched: Privacy Notice · Disclaimers · Accessibility · Sitemap · Contact.
+
+**Header (`Header.jsx`):** desktop mega-menus already matched local (About 5 links, Products 5 + Compare the full FIA line, Client Resources 5, Insights 3, Blog, Individuals/Professionals). Only fix needed: the mobile drawer rendered **Blog as a `<button>`**; it is now a real anchor (`#blog`) like local. Drawer keeps all five product links (local's drawer shows only two under a non-linking "Fixed Annuities" — treated as a stale WP menu, Matt decision). Sitemap stays `/oceanview/sitemap.xml` (Matt decision; repo has no /sitemap/ page).
+
+**Verified:** footer DOM compared to local column-for-column (headings, labels, order, legal links) — identical. `npm run build` passes. Footer screenshots checked at 1440 and 390.
+
+## 2026-12-09 (later) — OpenCode (DeepSeek V4.1 Flash) — repo matched to local WP: Leadership, Homepage, product chrome
+
+**Direction:** local WP is the reference and the repo adapts. **Exception (Matt): the repo Leadership hero is correct — left untouched, grain included.**
+
+**Leadership (`LeadershipPage.jsx`, `tokens.css`):**
+- Team grid now **4 / 2 / 1** columns (`≤1100` two, `≤560` one, 40px gap) via `.lead-team-grid`, matching local `.ov-team-grid`. Card geometry verified equal: body 268×355 at 1440, 458×245 at 1024, 356×267 at 390.
+- Sections use `var(--ov-section-py)` (80/64/48/36) instead of 100/60 and 60/120. H2 margin 16.8, body margin 17, eyebrow row 10 — local's rhythm.
+- Intro paragraph changed to local copy ("…supporting our ability to meet long-term obligations to policyholders.").
+- Added the missing **10th team member, Matthew Baker, Chief Marketing Officer**, with local bio.
+- **Not copied (local defects):** local pins H2/CTA to 42px at every width via page-id-12 (repo keeps the responsive clamp, Matt's call); local footer signup title renders 43.2/400 because `.ov-ds h2 !important` beats `.ov-footer-signup-title` (repo keeps 28/500, Matt's call).
+
+**Homepage (`HomeV2Page.jsx`, `tokens.css`):**
+- Product subhead → `var(--ov-teal-300)` (#71BABF, was #70BABF).
+- Resource card title tracking -0.3px (was -0.4).
+- Signup button 15px / 24px, no tracking; consent line #4A5568 with 0.08em.
+- Product cards `min-width: 0` so the one-column grid no longer overflows at **320px**.
+- Newsletter "40px higher" is upstream only: the band is 283px tall on both; the offset comes from the repo hero being 40px shorter than local. No change (hero stays repo-correct).
+
+**Product detail pages (`ProductDetailPage.jsx`):**
+- Document-link rows: titles now 18px / 29px / #2B3A4F (were 14px), matching local's 18px link + 14px label.
+- CurrentRate `importantInfo` paragraphs 14px / 1.65 (were 12 / 1.6).
+- Style diff per page after the pass (sequence alignment, 1440 / 390): HVM 2/2, Sky 17/18, CR 19/19, HFIA 6/6, CapLock 0/1, LevelCap 0/0. Sky/CR counts are mostly the same element counted twice (button wrapper), not separate defects.
+- **Remaining page-height gap is content:** local rate tables and extra disclosures are not in the repo (compliance-held). Repo is short by HVM 1,274 · Sky 1,781 · CR 637 · HFIA 2,603 · CapLock 2,372 · LevelCap 531.
+
+**Sitewide footer fix:** `≤1100` the signup grid columns are `minmax(0,488px) minmax(0,538px)` and the form row wraps. Removes the pre-existing document overflow at 1024/960/900 (1050/1090 wide before).
+
+**Verified:** `npm run build` passes. No horizontal overflow on Leadership, Home and Products at 1440 / 1280 / 1100 / 1024 / 960 / 900 / 390 / 320. Leadership grid screenshots match local at 1440.
+
+**Open:** rate tables and disclosures need compliance sign-off; `Learn How MYGAs Work.` is a 14px paragraph in the repo but an 18px link card on local; local footer title and the 42px heading pin remain local bugs.
+
+## 2026-12-09 (About, footer, Our Story, Leadership) — Claude Code (Haiku 5.5) — match local to repo / repo to local
+
+**Ask:** match the About, Our Story and Leadership pages between the repo (`npm run dev`, hash routes) and local WordPress (`oceanview.local`) for text, images, styles and colours; footer signup on every page to match local.
+
+**Commits pushed to `homepage-ambest-disclosure`:** `e1179e6` (About rebuilt to local, footer signup), `fc1508e` and `c1ddd93` (`.clinerules` notes), `ea3916b` (Our Story type and colours, heading accents upright, footer disclaimer), `f080bae` (Our Story and Leadership images). Later local-only work is listed below; `JOURNAL.md` itself is not committed.
+
+**Decisions (repo):**
+- Heading accents are upright, not italic, across the site (repo rule). Body quotes and notes keep their italics.
+- Footer signup (shared, every page): three fields (First Name, Last Name, Email), Sign Up, local title and copy, consent line 11px at full opacity, disclaimer `#F2FCFF` at full opacity. Routes that hide the signup are unchanged.
+- CTA heading weight is 400 on About, Our Story and Leadership. The shared CTA banner default (800) is unchanged.
+- Our Story: title 57.6px, H2 43.2px (1.1 line height), body `#374151` at 1.6, timeline years 16px uppercase, stat labels 1.2px. The 2004 card and AMBEST use local's files (AMBEST at 153×114 `contain`).
+- Leadership hero uses local's older-couple photo (`public/assets/local/leadership/`). `PageHero` has a new optional `contentStyle` prop (not used elsewhere). The Leadership page passes left padding 40 and the headline maxWidth 640 so the copy wraps like local.
+- The About A.M. Best note is the homepage footnote style (13px, centred, tint pill, 40px bottom gap).
+
+**Local WordPress (not in this repo; CSS in `theme/oceanviewlife/oceanview-wpbakery.css`, page-scoped blocks for `page-id-11` About, `page-id-12` Leadership):** About first Learn More link 18px/29px/600; About A.M. Best row padding and white background; Leadership hero grain and copy gap 40. Backups are in the scratchpad (`oceanview-wpbakery.css.before-*`).
+
+**Corrections to earlier notes:** earlier "matches" for images and fonts were based on file names, sizes and the first font name. They were wrong. Checks are now by rendered pixels and computed box styles. Several photos are the same image with a different crop or shape (2004 card, AMBEST).
+
+**Open:**
+- Local "Backed by Bayview" image still needs the repo photo (`public/assets/AdobeStock_1231908414@0.3x.jpg`) set in WordPress; a CSS swap didn't work.
+- Local Leadership hero has no grain texture; the repo has one.
+- Leadership CTA heading is 400 in the repo now; check against local after the CSS change.
+- The local cookie banner covers the bottom of the hero and shifts colour readings, so measure with it hidden.
+- Figma frames for About, Our Story, Leadership and the footer may be out of date with these changes.
+
+## 2026-12-10 (overlap audit) — OpenCode (DeepSeek V4.1 Flash) — Artboard spacing audit
+
+**Ask:** check for artboard overlaps.
+
+**Design page:** 20 artboards, **0 overlaps**. Three spacing defects fixed — `Newsroom — 1440` and `Newsroom — 1024` were touching (0px gap), and `Board — 390 → Newsroom — 1440` had a 974px gap. All 20 frames are now re-spaced in page order with a uniform 200px gap (Homepage ×5 → About ×3 → Our Story ×3 → Leadership ×3 → Board ×3 → Newsroom ×3), last frame ending at x = 22,972.
+
+**Components page:** two section overlaps found and fixed — `Footer` overlapped `Overlays` (890 × 656) and `Overlays` overlapped `Page Blocks` (890 × 218). Sections resized to their content and re-stacked with 140px gaps; now 0 overlaps across the seven sections.
+
+## 2026-12-10 (Newsroom) — OpenCode (DeepSeek V4.1 Flash) — Newsroom, 1440 / 1024 / 390
+
+**Ask:** build the Newsroom page next.
+
+**Frames** (y=0, after Board — 390):
+| Frame | x | Height | Repo |
+|---|---|---|---|
+| Newsroom — 1440 | 20,492 | 5,665 | 6,497 |
+| Newsroom — 1024 | 21,932 | 5,741 | 6,467 |
+| Newsroom — 390 | 23,132 | 8,652 | 10,261 |
+
+Sections: hero (no CTA, as the repo) → six-tab category bar (All active; horizontally clipped at 390 to show the scroll) → search field → five articles (category rule, date, title, body, Read more + Download rate sheet pills) → pagination → client-resources band (rates with tabs and the 3×7 rate table, brochures 4/2/1-up, applications, service forms) → CTA → footer signup → footer. Mobile hero uses the hugging Mobile variant (312px).
+
+**Deliberate simplification:** the brochures/applications cards show the real titles and actions but omit the per-card body copy (not in the source I could read without inventing text), so the band is ~1,500px shorter than the browser at 1440. Rate figures and article copy are the real strings.
+
+**Also fixed while checking:** Newsroom hero CTA hidden (repo hero has none), product-card action pills stacked so they no longer overflow a 285px card, header pill opacities, and a stray page-level Forms row removed.
+
+## 2026-12-10 (mobile overlays) — OpenCode (DeepSeek V4.1 Flash) — Overlay + scrim check
+
+**Ask:** make sure the mobile overlays are correct.
+
+**Drawer overlay (`Drawer — open (390)`):** verified — 390×844 frame, 50% black scrim full-bleed and beneath the drawer, drawer 320 wide right-aligned (x=70) at full viewport height. Both `Navigation / Drawer` variants normalised to 320×844 (they were 964) so the component matches the viewport it is placed in; closed content 842/844, expanded (Products submenu open) 842/844 — nothing clipped, CTA pills still pinned bottom.
+
+**Hero scrims on 390:** `Leadership — 390` and `Board — 390` had lost the navy gradient — their per-instance image fill override replaced the card's fill list, leaving the photo unscrimmed. Re-applied the component's gradient (0.82 → 0.40 → 0). All five mobile heroes now carry their overlay: About / Leadership / Board gradient, Homepage solid 0.88, Our Story has no photo hero.
+
+## 2026-12-10 (mobile heroes) — OpenCode (DeepSeek V4.1 Flash) — 390 heroes are content-hugging
+
+**Ask:** mobile hero heights should hug so they stay flexible.
+
+**Change:** `Hero / Page` → `Size=Mobile` is now content-driven. The hero card is auto-layout (fixed 350 width, hugging height) with the photo and the nav scrim as stacked fills rather than a fixed overlay frame, the copy in flow with 28/20 padding, and the white shaper pinned to the bottom edge by an absolute `MAX` constraint. The component hugs at 390. Every mobile instance inherits it, and each page's eyebrow now sizes to its label (`BOARD OF DIRECTORS` was wrapping at a fixed 67px).
+
+**Resulting 390 hero heights:** Homepage 494 · About 424 · Our Story 351 (already hugging) · Leadership 393 · Board 447. Frames below reflow automatically.
+
+**Note:** 768/1024/1440 heroes are still fixed by their Desktop/Tablet variants — only the mobile variant was asked to hug.
+
+## 2026-12-10 (Board) — OpenCode (DeepSeek V4.1 Flash) — Board of Directors, 1440 / 1024 / 390
+
+**Ask:** build the Board of Directors page next.
+
+**New component:** `Card / Board Member` (Page Blocks) — Size=Desktop (373) / Tablet (460, used at 1024) / Mobile (358). Teal rule, Name and Bio properties (220-char preview), plus a Read Bio button.
+
+**Frames** (y=0, after Leadership — 390):
+| Frame | x | Height | Repo |
+|---|---|---|---|
+| Board — 1440 | 16,264 | 3,393 | 3,405 |
+| Board — 1024 | 17,904 | 3,634 | 3,758 |
+| Board — 390 | 19,128 | 6,971 | 7,067 |
+
+Sections: sunset-beach hero ("Independent oversight. Proven expertise." + Leadership CTA) → 3/2/1-column board grid on tint (9 cards, 48/40 gaps, rows equal-height) → CTA banner ("Backed by experienced leadership built for the long term.") → footer signup → footer. New text styles: Board Name (22/18.432/18), Board Bio 14/23.52, Label/Read Bio.
+
+**Note:** `figma_import_image` was removed from the toolset mid-session, so the hero photo was uploaded through `upload_assets` + a curl POST (imageHash `35d2a2be…`), then the placement node was deleted.
+
+**Follow-up:** Board CTA heading set to weight 400. Figma already used PP Editorial New Regular (`Display/Page H2`, weight 400); the repo's `BoardPage.jsx` was missing `headingStyle={{ fontWeight: 400 }}`, so `CTABanner` was falling back to its 800 default — added, verified at 1440 (PP Editorial New, 42px, weight 400), `npm run build` passes.
+
+## 2026-12-10 (QA pass) — OpenCode (DeepSeek V4.1 Flash) — Components + details audit
+
+**Ask:** fix components and details across all Figma pages.
+
+**Audit (14 frames + all component masters):** three defects found.
+- Our Story — 1440 and 1024: footer social buttons squashed to 44 × 15 → restored to 44 × 44.
+- Leadership — 1024: signup consent line collapsed to one 10px line → un-collapsed.
+- Re-audit now returns **0 issues**: no header/frame width mismatch, no collapsed text, no squashable fixed-size frames.
+
+**Components page tidy:**
+- Every set re-laid into a consistent grid (24px padding/gap); wide sets (Footer, Hero/Page, CTA, Signup) now run in a single row instead of a tall column — Footer 3742×2341, Hero/Page 2950×868, CTA 2614×451, Signup 2950×523.
+- Seven sections — Navigation, Buttons, Cards, Content & Data, Page Blocks, Overlays, Footer — stacked with no overlaps. Navigation preview band widened to hold the resized Item/Link/Pill sets; the drawer demo moved beside the drawer set.
+- 23 top-level components/sets (12 component sets holding 51 variants, 11 standalone components).
+
+**Frame sizes after the pass:** Homepage 5366 / 5395 / 5234 / 6712 / 9070 · About 4433 / 4537 / 8146 · Our Story 5067 / 4983 / 9307 · Leadership 5159 / 4775 / 11536.
+
+## 2026-12-10 (Leadership) — OpenCode (DeepSeek V4.1 Flash) — Leadership page, 1440 / 1024 / 390
+
+**Ask:** build Leadership next, flowing right of Our Story.
+
+**New component:** `Card / Leader` (Page Blocks) — Size=Desktop (373, 495 portrait) / Tablet (293, 388) / Mobile (358, 475). Gradient portrait with initials, then Name / Role / Bio props. Replaces nine hand-built cards.
+
+**Frames** (y=0, after Our Story — 390):
+| Frame | x | Height | Repo |
+|---|---|---|---|
+| Leadership — 1440 | 12,810 | 5,159 | 5,206 |
+| Leadership — 1024 | 14,450 | 4,775 | 4,771 |
+| Leadership — 390 | 15,674 | 11,536 | 11,717 |
+
+Sections: page hero (photo + "The people behind the promise." + Board of Directors CTA) → intro on white (100/60 padding, H2 + 800px lead) → team grid on tint (3 columns at 1440/1024, 1 at 390, 40px gaps, 9 cards) → CTA banner on tint ("Decades of expertise behind every decision.") → footer signup → footer. New text styles: `Display/Leader Name`, `Label/Leader Role`, `Body/Leader Bio`, `Display/Leader Initials`, `Body/Leader Intro`, plus H2 1024/390 variants.
+
+**Open:** initials portraits are placeholders (the repo has `img: null` for every member); leadership hero text starts 40px further left than the repo (`contentStyle paddingLeft: 40` is a component-internal padding we can't override per instance).
+
+## 2026-12-10 (Our Story) — OpenCode (DeepSeek V4.1 Flash) — Our Story page, 1440 / 1024 / 390
+
+**Ask:** build Our Story at 1440/1024/390 and flow it to the right of About.
+
+**Frames** (same row, y=0, 200px gaps, after About — 390):
+| Frame | x | Height | Repo |
+|---|---|---|---|
+| Our Story — 1440 | 9,356 | 5,067 | 5,181 |
+| Our Story — 1024 | 10,996 | 4,983 | 4,929 |
+| Our Story — 390 | 12,220 | 9,307 | 9,238 |
+
+Sections: centered hero (eyebrow + "Our Story" 57.6/40.96/32 + 52ch lead) → Foundation split (accent italic H2 + 3 paragraphs on tint) → 4-up navy stats strip → centred timeline header + 7-milestone timeline (220×165 image, year, H3, body; 1px teal rail + 9px dots on desktop/tablet, stacked with no rail at 390) → Bayview navy split → centred Mission block on tint → CTA banner ("The people behind the promise.") → footer signup → footer.
+
+**Notes:** 8 new images imported (lighthouse, couple-walking, hero-beach-couple, four, family-celebrating, ambest, family, AdobeStock Bayview). New text styles: `Display/Story H1` (+1024/390 variants), `Display/Story H3`, `Body/Story`, `Body/Timeline`, `Label/Year`, `Label/Stat`, `Display/Story Stat` (+30px 390 variant). Stray build nodes removed; 11 frames, no overlaps.
+
+**Open:** 390 stat cells are shorter than the repo (173 vs 261); timeline runs ~6% short at 1440/1024 (body wrap); CTA at 390 is ~50px taller.
+
+**Fix:** the About — 1024 and Our Story — 1024 header instances were still 390px wide inside the 1024 frames (they read as a narrow compact header). All headers on the Design page are now resized to their frame width; About — 1024 shows the full-width compact header with the hamburger at the right edge.
+
+## 2026-12-09 (About) — OpenCode (DeepSeek V4.1 Flash) — About page + page blocks
+
+**Ask:** do the About page at 1440 / 1024 / 390 only, and use components where needed (this three-width convention applies to all remaining pages).
+
+**New components (`Page Blocks` section):**
+- `Hero / Page` — Size=Desktop (1440×820, card 1400×800) / Tablet (1024×600, 984×580) / Mobile (390×540, 350×520). Photo card + navy scrim + white shaper; props `Eyebrow`, `Title`, `Subtitle`; CTA label overrides on the nested Button; image is a fill override on the Card.
+- `CTA / Banner` — Desktop / Tablet / Mobile; props `Eyebrow`, `Title`, `Body`.
+- `Footer / Signup` — Desktop (2-col) / Tablet (2-col) / Mobile (stacked) navy newsletter band for inner pages.
+- `Note / AM Best` — Desktop 800 / Tablet 800 / Mobile 310 disclosure pill, `Text` property.
+
+**About pages** (continue the same row to the right of Homepage — 200px gaps, y=0):
+| Frame | x | Height | Repo |
+|---|---|---|---|
+| About — 1440 | 5,902 | 4,433 | 4,533 |
+| About — 1024 | 7,542 | 4,537 | 4,608 |
+| About — 390 | 8,766 | 8,146 | 8,374 |
+
+Sections: header → page hero (shaper) → Why Oceanview check card + photo → two check cards → trusted partner → financial strength → CTA banner → A.M. Best note → footer signup → footer. Checklist cards stay inline (mixed bold-lead + body styling per item) — the rest are component instances.
+
+**Loose ends:** checklist card heights run ~30–60px short of the repo at 1440/1024 (PP Mori wrapping); CTA banner is ~70px taller at 1024/390; About 390 hero title wraps one word earlier than the browser. New images imported: hero-golf-men, two-men-lunch, couple-tablet, adobestock (About assets).
+
+**Follow-up:** global footer disclaimer set to white at 100% opacity in all four `Footer` variants (was 42%), so every page inherits it. Also restored the footer social buttons to 44×44 after a layout pass had squashed the instances to 44×15.
+
+## 2026-12-09 (last) — OpenCode (DeepSeek V4.1 Flash) — 768 frame, drawer states, overlay
+
+**Ask:** drawer expanded state + overlay, and a 768 tablet frame.
+
+**Done (Figma):**
+- **768 breakpoint** — `Homepage — 768` (768×6,712 vs repo 6,726). Compact header, 728×580 hero with new `Display/Hero 768` (30.72), 2×2 stats (352 cells, 22px values), every grid stacked at 704, 704-wide cards, rates panel 355 copy + button, single-column newsletter. New `Footer` variant `Size=768` (2-column grid at 340/340, 44px link rows, 1,149 tall).
+- **Drawer states** — `Navigation / Drawer` is now a set: `State=Closed` (964) and `State=Expanded` (964) with the Products submenu open (Fixed Annuities / Fixed Indexed Annuities groups, five product links), chevron flipped up. Height stays 964 so the CTAs still pin to the bottom.
+- **Overlay demo** — `Drawer — open (390)`: 390×844 viewport, 50% black scrim, drawer instance at 320×844 on the right.
+- Components page: 6 sections, 16 components/sets; 37 text styles, 97 variables, 3 effect styles; zero overlaps.
+
+**Loose ends:** 768 footer is 1,149 vs 1,278 (link-section row heights differ); 768 audience cards +62 (body wraps one line more); drawer expanded keeps a fixed 964 height rather than hugging its content.
+
+**Follow-up:** Design page frames rearranged left→right by descending width (1440 → 1280 → 1024 → 768 → 390) at y=0 with 200px gaps; layers panel order matches the canvas. No overlaps.
+
+## 2026-12-09 (final) — OpenCode (DeepSeek V4.1 Flash) — 1280 breakpoint, footer + drawer components
+
+**Ask:** add the 1280 breakpoint and componentise the footer / nav drawer.
+
+**Done (Figma):**
+- **1280 breakpoint** — `Homepage — 1280` (1280×5,395 vs repo 5,444). Uses a new `Navigation / Header Narrow` (11.5px nav, 10px padding, 2px gaps, 4px pill wrappers) built from `Size=Narrow` variants added to `Navigation / Item` and `Navigation / Link`, plus `Navigation / Audience Pill Narrow`. Hero 1240×800 with new 51.2/15.36 type styles, 4-up stats (30.72 values, 260 cells), 1,040 container, 510 cards, 334 resource cards, 640 copy in the rates panel, 472/520 newsletter columns. Footer reuses the Desktop variant resized to 1280.
+- **Footer component** — the three footers became `Footer` variants `Size=Desktop / Tablet / Mobile` (733 / 742 / 2,293). All four homepage frames now use instances; heights unchanged.
+- **Drawer component** — `Navigation / Drawer` (320×964): dark logo (new navy logo asset), close, five nav rows with chevrons + dividers, audience pills pinned to the bottom by a flex spacer. Lives in a new `Overlays` section.
+- Components page is now six sections — Navigation, Buttons, Cards, Content & Data, Footer, Overlays — with no overlaps: 15 components/sets.
+- New text styles: `Label/UI Nav Narrow`, `Display/Hero 1280`, `Body/Hero 1280`, `Display/Stat 1280`, `Label/UI Drawer`.
+
+**Loose ends:** 1280 Resources is 651 vs 693 (resource card titles wrap to one line less at 334px). Drawer is the open state only (no expanded-section or overlay variant). Footer variants are fixed-width per breakpoint (they are instances at their native width).
+
+## 2026-12-09 (later still) — OpenCode (DeepSeek V4.1 Flash) — Stats variants + Tokens specimen
+
+**Ask:** turn the stats into size variants and add the Tokens specimen sheet.
+
+**Done (Figma):**
+- `Stats / Item` is now a component set with `Size=Desktop` (300, 36/40 pad, 34px value), `Size=Tablet` (480, 28/30.72, 24.576px) and `Size=Mobile` (358, 22px bottom pad, 22px value). The tablet 2×2 grid and the mobile 1-column list are instances now, not inline frames; mobile cells 2–4 are wrapped in a frame that carries the 10% top divider and the 22px gap.
+- `Tokens` page has a full specimen sheet (`Foundations — Tokens`, 1440×5,079): cover, colour primitives (6-up swatches, bound to the variables), semantic swatches with hex + CSS var, all 31 text styles with size/line-height/tracking/family and a live sample, the 10 spacing steps as bars, 5 radius tiles, layout tokens, and the 3 elevation styles on cards.
+- Fixed two clipped footnote pills found during the check (tablet 552px, mobile 278px inner width).
+
+**Loose ends:** the specimen is a static sheet (no auto-update if tokens change — it reads the variables at build time). Tablet Why +32, mobile Resources −74 / newsletter −40 / footer −89 remain font-metric wrap differences.
+
+## 2026-12-09 (later) — OpenCode (DeepSeek V4.1 Flash) — Desktop QA, component cleanup, tablet + mobile
+
+**Request:** check desktop against the repo, make it right, then do mobile and tablet; clean up the component library.
+
+**Desktop QA (compared Figma export vs Playwright render at 1440, section by section):**
+- Hero: eyebrow now has the 18px rule + 8px gap; title accent is teal-300 on "the retirement ahead.".
+- Section eyebrows: all now include the rule; fixed wrong labels (Resources "RETIREMENT RESOURCES", Rates "CURRENT RATES", Why "WHY OCEANVIEW").
+- Accents: audience and "focused" now teal-600 (light-surface) not teal-300.
+- Stats: values wrap like the repo, 4 equal 185px cells with 10% navy left dividers, footnote pill.
+- Product cards: italic 19px subhead, body 0.72 opacity; ghost buttons restored; cards equalised (334/261/213) with the CTA pinned to the bottom via a flex spacer.
+- Resource cards: 15/24 body, 15/600 link; sections 700/740/664/674/384/284/733 vs repo 694/739/661/670/382/283/735 (total 5366 vs 5349).
+- Footer: 1152 grid (236 + 4×197, 32 gap), logo 165×43, 13/21.45 blurb, legal row, 732 vs 735.
+- Paint bindings: bound 81 previously-unbound fills/strokes to the Primitives variables by exact colour match.
+
+**Component cleanup:** variant sets un-stacked into grids (Nav Item 290×80, Nav Link 220×78, Button 495×194, Eyebrow 724×64); page reorganised into four named sections — Navigation, Buttons, Cards, Content & Data — with zero overlaps/overflow; navy preview bands behind white-on-dark components; descriptions on all 14 components.
+
+**Responsive frames (same Design page):**
+- `Homepage — 1024` (5234 vs repo 5187): compact header, hero 580 card, stats 2×2 (480 cells), 470 cards, 308 resource cards, footer 195/163 columns.
+- `Homepage — 390` (9070 vs repo 9233): hero 350×520 with stacked full-width buttons, single-column stats (22px values), all grids stacked 358, stacked rates panel, stacked signup form, footer 1 column with 44px link rows.
+
+**Decisions:** tablet/mobile headings keep the desktop sizes (56 / 43.2) because that is what the repo renders; only hero title and stat values scale. Stats were built inline for tablet/mobile (the component is desktop-sized); cards/pillars are instances resized to each grid width with FILL text so they reflow.
+
+**Loose ends:** tablet Why +32 and mobile Resources −74 / newsletter −40 / footer −89 are font-metric wrap differences (PP Mori/PP Editorial in Figma). Stats for tablet/mobile are not components yet. `Tokens` page still has no specimen sheet.
+
+## 2026-12-09 — OpenCode (DeepSeek V4.1 Flash) — Figma master file: tokens, components, homepage
+
+**Request:** turn the `OceanView Master` Figma file (`YWbg8kcKxOgiI0BetMlCyq`) into a master design file with components and tokens, starting with the homepage.
+
+**Done (Figma only — no repo code changed):**
+- Foundations: fixed `Layout/container` 1600→1440 and `gutter` 120→40 to match `tokens.css`; added `fz/eyebrow`; created 22 text styles (`Display/Hero`, `Display/H2`, `Display/Card…`, `Body/Lead`, `Body/Base`, `Body/Pillar`, `Body/Legal`, `Label/UI Nav`, `Label/UI Button`, `Label/Footer Heading`, …) and 3 effect styles (`Elevation/Card`, `Cover`, `Button`). Existing variables (Primitives 35, Semantic 15, Typography 26, Spacing 10, Radius 5, Layout 6) reused, not duplicated.
+- Components page: `Brand / Logo`, `Navigation / Item` (State), `Navigation / Link` (State), `Navigation / Audience Pill`, `Navigation / Header`, `Button / Pill` (Style × Size), `Card / Audience`, `Card / Product`, `Card / Resource`, `Content / Eyebrow` (Tone), `Content / Pillar`, `Content / Text Link`, `Stats / Item`. All use variable-bound paints/radii and the text styles; header/tab labels exposed as component properties.
+- Design page (`1:588`): `Homepage — 1440` (1440×5358) built from those instances — header, hero (image + 85° navy scrim), stats + A.M. Best footnote, audience cards, product cards, pillars, resources, rates CTA, newsletter form, footer. Reference: repo `HomeV2Page.jsx`/`Footer.jsx` at 1440 (repo page is 5349px).
+
+**Decisions:** build the homepage from the repo implementation (the Figma `Design` page was empty; `Archive` holds a 1571px capture of the live site). Match repo metrics exactly where measured (nav 109/140/209/128/74 + pills 122/153, buttons 260/164, cards 590/388, sections 694/739/661/670/382/283, footer 732).
+
+**Loose ends:**
+- `Tokens` page is still empty — no specimen sheet yet.
+- Component library is local only; publishing needs the Figma UI.
+- Product card heights differ slightly from the repo (304/331 vs 333) because PP Mori wraps differently in Figma.
+- Only the desktop 1440 frame exists; no 1280/1024/390 variants.
+
 ## 2026-12-08 — Claude Code (Haiku 5.5) — Wrap-up: Horizon, hero H1, product hero layout
 
 **Request:** finish Horizon MYGA style parity; sitewide hero H1 rule; close the product hero layout gaps; keep the PR description current.
