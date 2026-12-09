@@ -579,7 +579,7 @@ export default function ProductDetailPage({ product }) {
               {capDistinction && (
                 <section id="pdt-cap-vs-interest" style={{ scrollMarginTop: 160 }}>
                   <div style={{ border: '2px solid #8B6F00', borderRadius: 12, background: '#FFF8E6', padding: '28px 28px 8px' }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 700, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10 }}>
+                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10 }}>
                       {capDistinction.complianceLabel || 'Important distinction'}
                     </div>
                     <h2 style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
@@ -599,7 +599,7 @@ export default function ProductDetailPage({ product }) {
               {allocationWarning && (
                 <section id="pdt-allocation-warning" style={{ scrollMarginTop: 160 }}>
                   <div style={{ borderLeft: '4px solid #B45309', background: '#FFF7ED', borderRadius: 12, padding: '24px 28px', border: '1px solid rgba(180,83,9,.35)', borderLeftWidth: 4 }}>
-                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 700, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
+                    <div style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
                       {allocationWarning.eyebrow || 'Allocation warning'}
                     </div>
                     <h2 style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{allocationWarning.heading}</h2>
