@@ -2,7 +2,7 @@
 import { PillMint, PillGhost } from './Buttons.jsx'
 import HeroShaper from './HeroShaper.jsx'
 
-export default function PageHero({ image, imgFocus, badge, eyebrow, title, titleAccent, subtitle, ctaPrimary, onPrimary, ctaSecondary, onSecondary, flat = false, padding = "20px 0 0" }) {
+export default function PageHero({ image, imgFocus, badge, badgeStyle, eyebrow, title, titleAccent, titleStyle, subtitle, ctaPrimary, onPrimary, ctaSecondary, onSecondary, flat = false, padding = "20px 0 0" }) {
   return (
     <div className="ov-hero-wrapper" style={{ }}>
       <section style={{ padding }}>
@@ -26,7 +26,7 @@ export default function PageHero({ image, imgFocus, badge, eyebrow, title, title
             <div className="ov-hero-content">
               {badge && (
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'transparent', border: '1px solid rgba(255,255,255,.55)', borderRadius: 200, padding: '5px 12px', marginBottom: 4, alignSelf: 'flex-start' }}>
-                  <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#F2FCFF', whiteSpace: 'nowrap' }}>{badge}</span>
+                  <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#F2FCFF', whiteSpace: 'nowrap', ...badgeStyle }}>{badge}</span>
                 </div>
               )}
               {eyebrow && (
@@ -37,7 +37,7 @@ export default function PageHero({ image, imgFocus, badge, eyebrow, title, title
                 </span>
               </div>
             )}
-            <h1 className="ov-hero-title" style={{ fontFamily: "var(--ov-ff-display)", fontWeight: 800, fontSize: "clamp(28px, 5.5vw, 63px)", lineHeight: 1.1, color: "#F2FCFF", margin: 0 }}>
+            <h1 className="ov-hero-title" style={{ fontFamily: "var(--ov-ff-display)", fontWeight: 800, fontSize: "clamp(28px, 5.5vw, 63px)", lineHeight: 1.1, color: "#F2FCFF", margin: 0, ...titleStyle }}>
               {title && <>{title}{titleAccent && <><br /></>}</>}
               {titleAccent && <em style={{ fontStyle: 'italic', color: '#70BABF' }}>{titleAccent}</em>}
             </h1>

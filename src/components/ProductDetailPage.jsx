@@ -442,6 +442,8 @@ export default function ProductDetailPage({ product }) {
         image={product.image}
         imgFocus={product.imgFocus}
         badge={product.categoryShort || product.category}
+        badgeStyle={{ letterSpacing: '1.4px', color: '#70BABF' }}
+        titleStyle={{ fontWeight: 400, fontSize: 'clamp(28px, 4vw, 57.6px)', letterSpacing: '-0.025em' }}
         title={product.heroTitle || product.name}
         subtitle={product.heroSubtitle || product.tagline}
         ctaPrimary={product.heroCtaLabel || 'Explore Strategies'}
