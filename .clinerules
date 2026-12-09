@@ -896,3 +896,5 @@ Created 8 new detail page components in `src/components/`:
 - Footer consent line now matches local computed style: 11px, full opacity (was 12px at 0.6), 0.08em tracking, uppercase, 16.8px line height.
 - About page: both Learn More links are now 18px / 29px / 600 in the repo (first link was 15px). Colours unchanged (#1A3070 first, #1976A0 second). Local first link was then fixed in WordPress (see the local WP entry below).
 - Local WP (`~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/oceanview-wpbakery.css`): appended a 2026-12-09 block for About (page-id-11) — first Learn More link 18px/29px/600, and the A.M. Best note restyled to the homepage footnote. Backup of the pre-edit file: scratchpad `oceanview-wpbakery.css.bak`. Not on WPE staging yet (SFTP pending).
+- Local About (page-id-11): zeroed padding on the A.M. Best note's row so spacing matches the repo (CTA box→note 101px, note→footer 40px). Note stays an editable WPBakery text block.
+- Local About: A.M. Best note row background set to #fff (was #f9f9f9) to match the repo.
