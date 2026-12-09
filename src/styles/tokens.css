@@ -2284,3 +2284,42 @@ html, body { overflow-x: clip; }
   .fia-overview-page .fia-overview-card-p { line-height: 24px !important; }
   .fia-overview-page .fia-overview-bullet { font-size: 16px !important; line-height: 24px !important; }
 }
+
+/* Client Resources / Board / Newsroom hero alignment (match local WP) */
+@media (min-width: 721px) {
+  .cr-hero-match .ov-hero-wrapper,
+  .board-hero-match .ov-hero-wrapper,
+  .newsroom-hero-match .ov-hero-wrapper { padding: 0 20px; }
+  .cr-hero-match .ov-hero-card { height: 800px; }
+  .cr-hero-match .ov-hero-content,
+  .board-hero-match .ov-hero-content,
+  .newsroom-hero-match .ov-hero-content { left: 120px; }
+  .cr-hero-match .ov-hero-title,
+  .board-hero-match .ov-hero-title,
+  .newsroom-hero-match .ov-hero-title { font-size: 57.6px !important; line-height: 1.1 !important; }
+}
+.cr-brochure-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.cr-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.cr-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+@media (max-width: 1100px) {
+  .cr-brochure-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .cr-three-col,
+  .cr-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cr-brochure-grid { grid-template-columns: 1fr; }
+}

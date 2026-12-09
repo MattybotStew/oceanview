@@ -350,7 +350,7 @@ export default function Page() {
       case "agent-faqs":        return <AgentFAQsPage />;
       case "contact":           return <ContactPage />;
       case "blog":               return <BlogPage />;
-      case "professional-blog":  return <BlogPage heading="Financial Professional Blog" />;
+      case "professional-blog":  return <BlogPage heading="Financial Professional Blog" variant="professional" />;
       case "blog-annuity-timing": return <BlogArticlePage />;
       case "blog-retirement-protection-agent": return <BlogProtectionAgentArticlePage />;
       case "blog-retirement-protection-client": return <BlogProtectionClientArticlePage />;

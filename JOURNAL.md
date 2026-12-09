@@ -2,6 +2,29 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (Insights, Client Resources, Blogs, Contact & loose ends vs local WP, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Complete all three remaining repo-to-local parity batches (`#insights`, `#client-resources`, `#blog`, `#professional-blog`, `#contact`, `#retirement-risk`, `#harbourview-fia`, `#board`, `#newsroom`).
+
+**Done:**
+- **Assets imported (17 local WP photos):**
+  - `public/assets/local/insights/` (10 photos: featured hiking couple + all 9 insight cards).
+  - `public/assets/local/professional-blog/` (6 photos: CD Maturity + 5 advisor posts).
+  - `public/assets/local/retirement-risk/three-women-laughing.webp` (1 photo replacing placeholder).
+- **`InsightsPage.jsx`:** matched featured H1 (`43.2px` / `30px` at `x=120`), subtitle, and 9-card grid (`Retirement Risk`, `Life Events`, `Research`) with in-body category badges & verbatim local copy (flag: local WP has `"4 Artices"` typo on Market Risk card).
+- **`ClientResourcesPage.jsx` & `tokens.css`:** added `.cr-hero-match` (`57.6px` H1 at `x=140`, `800px` hero card) + `.cr-brochure-grid` / `.cr-three-col` / `.cr-two-col`; wired sticky `Rates` tab to `#rates` (exported `RatesTab`/`DownloadsTab` kept intact); rebuilt Brochures & Spec Sheets as 10-card 4-col grid with Salesforce PDF URLs; replaced Service Forms with all 25 real local PDF pills; synced Comparisons (wired `#how-oceanview-mygas-compare`), Glossary definitions (`Fixed Annuity`, `Required Minimum Distribution`), and 2-card Case Studies & White Papers section (`H: 6790 vs 6932` at 1440, `12162 vs 12128` at 390).
+- **`BlogPage.jsx` & `Page.jsx`:** added `variant="professional"` prop — `#blog` carries local's 11 filter categories, 12 text-only page-1 posts + `Older Posts →` archive toggle; `#professional-blog` carries `CD Maturity` H1 (`40px`, `x=120`) featured hero and 6 thumbnail cards with no category bar.
+- **`ContactPage.jsx`:** matched local `/contact/` (`64px` H1 at `x=503`, `Department Contacts` 3-card band with `tel:`/`mailto:` links, `#contact-form` `43.2px` H2; removed prototype-only 4-tab bar).
+- **`RetirementRiskPage.jsx`:** wired local photo + verbatim alt, H1 `57.6px` (`x=355`), H2 `43.2px`, H3 `20px`, and CTA `"Help manage retirement risks with one solution."`.
+- **`HarbourviewFIAPage.jsx` & `ProductDetailPage.jsx`:** added `MSCI World Index` and `Equal Weight` tabs under `creditingStrategies` and new `Allocation Options Available` section (`#pdt-allocation-options`, 6 strategy links) in `sectionOrder` & sidebar nav (20/20 H2s matched).
+- **`BoardPage.jsx` & `NewsroomPage.jsx`:** fixed duplicate `headingStyle` JSX warning in `BoardPage.jsx`, switched roots to `<main>`, aligned desktop heroes (`57.6px`) via `.board-hero-match` / `.newsroom-hero-match`, and rebuilt `#newsroom` to local's 4 real press releases (`43.2px` H2s) + `Compliance Corner` + 2-card `Applications` band (`H: 4981 vs 4858`, was `7022`).
+
+**Verified:** `npm run build` passes with **0 warnings**; Playwright across all 9 pages at **1440px & 390px**: `0` horizontal overflow, `0` broken images, exact heading counts and desktop H1 alignment.
+
+**Open / flagged for Matt:**
+- Local typo `"Retirement Risk Series 4 Artices"` on `#insights` Market Risk card (kept verbatim for parity; quick fix if desired).
+- Remaining minor sitewide items from earlier passes: shared `Footer` height gap (935px vs 1063px), `#products` 390px card/CTA spacing + dark-card badge contrast.
+
 ## 2026-12-09 (Partner microsites vs local WP, 1440 / 390) — Antigravity (Gemini)
 
 **Ask:** Match `#cetera-landing` and `#lpl-landing` to local WP (`/cetera-landing-page/`, `/lpl-landing-page/`).

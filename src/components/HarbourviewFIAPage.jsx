@@ -155,11 +155,41 @@ const PRODUCT = {
         ],
       },
       {
+        label: "MSCI World Index",
+        strategies: [
+          { name: "Annual Point-to-Point With Cap", term: "1-Year Term" },
+          { name: "Annual Point-to-Point With Participation Rate", term: "1-Year Term" },
+          { name: "Two-Year Point-to-Point With Participation Rate", term: "2-Year Term" },
+          { name: "Monthly Average With Cap", term: "1-Year Term" },
+          { name: "Risk-Control Index Strategies", term: "Risk-Controlled" },
+        ],
+      },
+      {
         label: "Fixed Interest",
         strategies: [
           { name: "Fixed Interest Strategy", term: "Annual" },
         ],
       },
+      {
+        label: "Equal Weight",
+        strategies: [
+          { name: "Equal Weight Allocation", term: "Equal Weight" },
+        ],
+      },
+    ],
+  },
+
+  allocationOptions: {
+    eyebrow: "Allocation options",
+    heading: "Allocation Options Available",
+    sub: "Premium can be allocated across the following crediting strategies.",
+    items: [
+      { title: "S&P 500®", detail: "Crediting strategies linked to the S&P 500® Index", hash: "sp500-strategy" },
+      { title: "Nasdaq-100®", detail: "Crediting strategies linked to the Nasdaq-100® Index", hash: "nasdaq-strategy" },
+      { title: "Russell 2000®", detail: "Crediting strategies linked to the Russell 2000® Index", hash: "russell-strategy" },
+      { title: "MSCI World Index", detail: "Crediting strategies linked to the MSCI World Index", hash: "msci-world" },
+      { title: "Fixed Interest", detail: "A fixed rate declared by Oceanview, not tied to index performance", hash: "harbourview-fia" },
+      { title: "Equal Weight Allocation", detail: "Automatically allocates evenly across four index-linked strategies", hash: "sp500-strategy" },
     ],
   },
 
@@ -251,7 +281,7 @@ const PRODUCT = {
     disclaimerStyle: { fontSize: 12, lineHeight: "19.2px" },
   },
 
-  sectionOrder: ["creditingStrategies", "rateGuarantee", "simpleExample"],
+  sectionOrder: ["creditingStrategies", "allocationOptions", "rateGuarantee", "simpleExample"],
 
   currentRates: {
     eyebrow: "Current rates",
@@ -281,6 +311,7 @@ const PRODUCT = {
 
   navLabels: {
     creditingStrategies: "Crediting approaches",
+    allocationOptions: "Allocation Options Available",
     rateGuarantee: "Choosing a strategy",
     simpleExample: "Understand the cap",
   },

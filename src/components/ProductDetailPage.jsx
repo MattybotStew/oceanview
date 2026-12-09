@@ -278,6 +278,37 @@ function CreditingStrategiesBlock({ creditingStrategies, activeTab, setActiveTab
   )
 }
 
+function AllocationOptionsSection({ allocationOptions }) {
+  return (
+    <>
+      <SectionHead {...allocationOptions} />
+      <div style={{ ...S.card }}>
+        <div style={{ padding: '4px 28px' }}>
+          {allocationOptions.items.map((item, i) => (
+            <button
+              key={item.title}
+              type="button"
+              onClick={() => item.hash && goHash(item.hash)}
+              style={{
+                width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                gap: 16, padding: '18px 0', background: 'none', border: 'none',
+                borderTop: i === 0 ? 'none' : '1px solid rgba(13,31,78,.07)',
+                textAlign: 'left', cursor: item.hash ? 'pointer' : 'default',
+              }}
+            >
+              <div>
+                <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 18, color: '#0D1F4E', lineHeight: 1.3 }}>{item.title}</div>
+                <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 14, color: '#4A5568', lineHeight: 1.5, marginTop: 2 }}>{item.detail}</div>
+              </div>
+              <span aria-hidden="true" style={{ fontSize: 20, color: '#2494C1', flexShrink: 0 }}>›</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
+  )
+}
+
 function RateGuaranteeSection({ rateGuarantee }) {
   return (
     <>
@@ -321,6 +352,7 @@ const ALL_NAV_SECTIONS = [
   { id: 'allocation-warning',  label: 'Allocation warning',          key: 'allocationWarning'   },
   { id: 'rate-guarantee',      label: 'Guaranteed rate details',     key: 'rateGuarantee'       },
   { id: 'crediting-strategies',label: 'Choose your growth approach', key: 'creditingStrategies' },
+  { id: 'allocation-options',  label: 'Allocation Options Available', key: 'allocationOptions'  },
   { id: 'key-terms',           label: 'Key terms and specifications', key: 'keyTerms'            },
   { id: 'surrender-schedule',  label: 'Surrender charge schedule',   key: 'surrenderSchedule'   },
   { id: 'riders',              label: 'Built-in benefit provisions',  key: 'riders'              },
@@ -467,7 +499,7 @@ export default function ProductDetailPage({ product }) {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const { stats, contractProvides, currentRates, whatIs, lockSplit, howItWorks, simpleExample, whyGuaranteedCap, capDistinction, allocationWarning, rateGuarantee, creditingStrategies, keyTerms, surrenderSchedule, riders, surrenderOptions, incomeOptions, cta } = product
+  const { stats, contractProvides, currentRates, whatIs, lockSplit, howItWorks, simpleExample, whyGuaranteedCap, capDistinction, allocationWarning, rateGuarantee, creditingStrategies, allocationOptions, keyTerms, surrenderSchedule, riders, surrenderOptions, incomeOptions, cta } = product
   const deferred = new Set(product.sectionOrder || [])
   const afterHow = product.insertAfter?.howItWorks || []
   const movedKeys = new Set(Object.values(product.insertAfter || {}).flat())
@@ -677,6 +709,13 @@ export default function ProductDetailPage({ product }) {
                   return (
                     <section key={key} id="pdt-crediting-strategies" style={{ scrollMarginTop: 160 }}>
                       <CreditingStrategiesBlock creditingStrategies={creditingStrategies} activeTab={activeTab} setActiveTab={setActiveTab} />
+                    </section>
+                  )
+                }
+                if (key === 'allocationOptions' && allocationOptions) {
+                  return (
+                    <section key={key} id="pdt-allocation-options" style={{ scrollMarginTop: 160 }}>
+                      <AllocationOptionsSection allocationOptions={allocationOptions} />
                     </section>
                   )
                 }
