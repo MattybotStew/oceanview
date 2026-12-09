@@ -1,4 +1,4 @@
-import RiskSeriesArticlePage from "./RiskSeriesArticlePage.jsx"
+import ArticleTemplatePage from "./ArticleTemplatePage.jsx"
 
 const POST = {
   "hash": "retirement-risk",
@@ -87,5 +87,5 @@ const POST = {
 }
 
 export default function RRSInflationRiskPage() {
-  return <RiskSeriesArticlePage post={POST} />
+  return <ArticleTemplatePage post={POST} />
 }

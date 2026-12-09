@@ -1,4 +1,4 @@
-import RiskSeriesArticlePage from "./RiskSeriesArticlePage.jsx"
+import ArticleTemplatePage from "./ArticleTemplatePage.jsx"
 
 const POST = {
   "hash": "life-events",
@@ -87,5 +87,5 @@ const POST = {
 }
 
 export default function LESCareerTransitionsPage() {
-  return <RiskSeriesArticlePage post={POST} />
+  return <ArticleTemplatePage post={POST} />
 }
