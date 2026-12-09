@@ -291,7 +291,7 @@ const PRODUCT = {
         "Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently.",
         "Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding your individual circumstances.",
         "Sky Harbourview is an insurance product. It is not guaranteed by any bank or credit union, is not insured by the FDIC, NCUA/NCUSIF or any other federal government agency, is not a deposit and may lose value.",
-        "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.",
+        { text: "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.", style: { lineHeight: "23.1px" } },
       ],
     },
   ],

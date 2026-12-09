@@ -24,7 +24,7 @@ const S = {
 
 // ── Sub-components ────────────────────────────────────────────────────────────
 
-function SectionHead({ eyebrow, heading, sub }) {
+function SectionHead({ eyebrow, heading, sub, subStyle }) {
   return (
     <div style={{ marginBottom: 28 }}>
       <div style={S.eyebrowRow}>
@@ -32,7 +32,7 @@ function SectionHead({ eyebrow, heading, sub }) {
         <span style={S.eyebrow}>{eyebrow}</span>
       </div>
       <h2 style={S.sectionH2}>{heading}</h2>
-      {sub && <p style={S.sectionSub}>{sub}</p>}
+      {sub && <p style={{ ...S.sectionSub, ...subStyle }}>{sub}</p>}
     </div>
   )
 }
@@ -112,10 +112,10 @@ function SurrenderScheduleTable({ terms, rows }) {
   )
 }
 
-function DefinitionItem({ title, body, last }) {
+function DefinitionItem({ title, body, last, titleStyle }) {
   return (
     <div style={{ padding: '16px 0', borderBottom: last ? 'none' : '1px solid rgba(13,31,78,.07)' }}>
-      <div className="pdt-item-title" style={{ ...S.itemTitle, marginBottom: 6 }}>{title}</div>
+      <div className="pdt-item-title" style={{ ...S.itemTitle, marginBottom: 6, ...titleStyle }}>{title}</div>
       <p style={{ ...S.itemBody, margin: 0 }}>{body}</p>
     </div>
   )
@@ -584,7 +584,7 @@ export default function ProductDetailPage({ product }) {
               {capDistinction && (
                 <section id="pdt-cap-vs-interest" style={{ scrollMarginTop: 160 }}>
                   <div style={{ border: '2px solid #8B6F00', borderRadius: 12, background: '#FFF8E6', padding: '28px 28px 8px' }}>
-                    <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10, ...capDistinction.complianceStyle }}>
+                    <div className={`pdt-eyebrow-flag ${capDistinction.complianceClass || ''}`} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10, ...capDistinction.complianceStyle }}>
                       {capDistinction.complianceLabel || 'Important distinction'}
                     </div>
                     <h2 className="pdt-box-heading" style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
@@ -680,7 +680,7 @@ export default function ProductDetailPage({ product }) {
                   {surrenderSchedule.footnote && <p style={S.footnote}>{surrenderSchedule.footnote}</p>}
                   {surrenderSchedule.mva && (
                     <div style={{ marginTop: 20, padding: '24px 28px', background: '#fff', border: '1px solid rgba(36,148,193,.28)', borderRadius: 12 }}>
-                      <h3 style={{ ...S.sectionH2, fontSize: 'clamp(24px,2vw,28.8px)', lineHeight: '33.408px', letterSpacing: '-0.72px' }}>{surrenderSchedule.mva.heading}</h3>
+                      <h3 className={surrenderSchedule.mva.headingClass} style={{ ...S.sectionH2, fontSize: 'clamp(24px,2vw,28.8px)', lineHeight: '33.408px', letterSpacing: '-0.72px' }}>{surrenderSchedule.mva.heading}</h3>
                       <p style={{ ...S.itemBody, fontSize: 15, lineHeight: '25.5px', margin: '12px 0 0' }}>{surrenderSchedule.mva.body}</p>
                       {surrenderSchedule.mva.note && (
                         <p style={{ ...S.itemBody, fontSize: 15, lineHeight: '22.5px', color: '#0D1F4E', fontWeight: 600, margin: '12px 0 0' }}>{surrenderSchedule.mva.note}</p>
@@ -731,7 +731,7 @@ export default function ProductDetailPage({ product }) {
 
               {tailBlocks.map(block => (
                 <section key={block.id} id={`pdt-${block.id}`} style={{ scrollMarginTop: 160 }}>
-                  <SectionHead eyebrow={block.eyebrow} heading={block.heading} sub={block.sub} />
+                  <SectionHead eyebrow={block.eyebrow} heading={block.heading} sub={block.sub} subStyle={block.subStyle} />
                   {block.paragraphs && (
                     <div style={{ ...S.card, padding: '8px 28px 16px', marginBottom: block.items || block.columns ? 16 : 0 }}>
                       {block.paragraphs.map((p, i) => {

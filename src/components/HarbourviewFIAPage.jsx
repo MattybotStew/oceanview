@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  ctaHeadingStyle: { fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
   hideSidebarCta: true,
   category: "Fixed Indexed Annuity",
   categoryShort: "Harbourview FIA",
@@ -204,6 +205,7 @@ const PRODUCT = {
     ],
     footnote: "Surrender-charge percentages may vary by state.",
     mva: {
+      headingClass: "pdt-mva-heading-hfia",
       heading: "What is an MVA?",
       body: "A Market Value Adjustment may apply to withdrawals that are subject to surrender charges. The MVA can increase or decrease the surrender value of an applicable withdrawal depending on changes in market interest rates and the formula described in the contract.",
       note: "The MVA does not apply in California.",
@@ -245,6 +247,7 @@ const PRODUCT = {
       { title: "Joint and Last Survivor with 10-Year Period Certain", body: "Payments based on two lives, with a 10-year period certain." },
     ],
     disclaimer: "This material is intended for general educational purposes and does not provide individualized investment, tax or legal advice or recommend the purchase or replacement of any financial product. Harbourview Fixed Indexed Annuity is a single-premium deferred fixed indexed annuity designed for long-term retirement purposes. Product features, crediting strategies, rates, caps, participation rates, guarantees, surrender provisions, form numbers and availability may vary by state. Funds allocated to an index-linked strategy do not directly participate in or invest in the stock market or any index. Index performance does not include dividends that may be paid on securities comprising an index. Indexed interest depends on the performance of the selected index, applicable crediting strategy and contract terms and may be zero. Caps, participation rates and other crediting terms may limit the amount of indexed interest credited. Positive index performance does not guarantee that interest will be credited. Protection from negative index performance applies to the applicable indexed-interest calculation and should not be interpreted to mean that every withdrawal or surrender will return the full contract value. Withdrawals, surrender charges, a Market Value Adjustment and other contract provisions can affect the amount received. Certain caps, participation rates and other crediting terms may change according to the contract and are subject to applicable contractual minimums and maximums. Guarantees are subject to the claims-paying ability of Oceanview Life and Annuity Company. Withdrawals in excess of applicable free-withdrawal amounts may be subject to surrender charges and a Market Value Adjustment. An MVA may increase or decrease the amount received depending on market interest-rate changes and the contract formula. MVA provisions do not apply in California. The Terminal Illness and Nursing Home Confinement Waivers are subject to the eligibility requirements, definitions, timing provisions, documentation requirements and claim approval stated in the contract. Withdrawals reduce contract value and may affect future interest and other benefits. Taxable distributions may be subject to ordinary income tax. Certain taxable distributions before age 59½ may also be subject to an additional federal tax unless an exception applies. Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently. Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding individual circumstances. Annuities are products of the insurance industry. They are not guaranteed by a bank or credit union, are not insured by the FDIC, NCUA/NCUSIF or any other federal government agency, are not deposits and may lose value. Harbourview Fixed Indexed Annuity contracts, including generic policy form ICC19 OLA FIA and state variations, are issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.",
+    disclaimerStyle: { fontSize: 12, lineHeight: "19.2px" },
   },
 
   sectionOrder: ["creditingStrategies", "rateGuarantee", "simpleExample"],
@@ -262,6 +265,7 @@ const PRODUCT = {
       eyebrow: "Annuities, Explained",
       heading: "Want to Understand FIAs First?",
       sub: "Learn how FIAs use market indexes as part of an interest-crediting calculation, how caps and participation rates work, what protection means and what to understand before choosing a strategy.",
+      subStyle: { fontSize: 14, lineHeight: "23.8px" },
       linkTitleLineHeight: '29px',
       linkDetailLineHeight: '29px',
       links: [

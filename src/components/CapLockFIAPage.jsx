@@ -199,8 +199,8 @@ const PRODUCT = {
     heading: "Built-in benefit provisions",
     sub: "The following riders are included at no additional charge, activated after the first contract anniversary.",
     items: [
-      { title: "Nursing Home Confinement No Charge", body: "After the first contract anniversary, if the contract owner is confined to a nursing home for at least 90 consecutive days (or 90 days with no more than a 6-month break), any applicable MVA or surrender charges are waived on any withdrawal. Confinement must be medically necessary and prescribed by a qualified physician. Proof required during or within 90 days of confinement." },
-      { title: "Terminal Illness No Charge",         body: "After the first contract anniversary, if the contract owner is terminally ill and not expected to live more than 12 months, any applicable MVA and surrender charges are waived on any withdrawal. Terminal illness must be diagnosed by a qualified physician after the contract's issue date." },
+      { title: "Nursing Home Confinement No Charge", titleStyle: { lineHeight: "23.1px" }, body: "After the first contract anniversary, if the contract owner is confined to a nursing home for at least 90 consecutive days (or 90 days with no more than a 6-month break), any applicable MVA or surrender charges are waived on any withdrawal. Confinement must be medically necessary and prescribed by a qualified physician. Proof required during or within 90 days of confinement." },
+      { title: "Terminal Illness No Charge", titleStyle: { lineHeight: "23.1px" },         body: "After the first contract anniversary, if the contract owner is terminally ill and not expected to live more than 12 months, any applicable MVA and surrender charges are waived on any withdrawal. Terminal illness must be diagnosed by a qualified physician after the contract's issue date." },
     ],
     footnote: "*Waiver of surrender and MVA charges based on final review of claim.",
   },

@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  ctaHeadingStyle: { fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
   hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",
   categoryShort: "CurrentRate® MYGA",
@@ -133,6 +134,7 @@ const PRODUCT = {
   },
 
   capDistinction: {
+    complianceClass: "pdt-cap-flag-cr",
     complianceStyle: { lineHeight: "28px" },
     complianceLabel: "What to Consider",
     heading: "Rate Responsiveness Has a Tradeoff",
@@ -237,7 +239,7 @@ const PRODUCT = {
       eyebrow: "Annuities, Explained",
       heading: "How Multi-Year Guaranteed Annuities Work",
       sub: "Learn how fixed annuities and MYGAs work, including interest crediting, guarantees, withdrawals and what happens later in the life of the contract.",
-      paragraphs: ["Learn How MYGAs Work"],
+      paragraphs: [{ text: "Learn How MYGAs Work", style: { color: "#0D1F4E", lineHeight: "29px" } }],
     },
     {
       id: "compare-harbourview",
@@ -246,7 +248,7 @@ const PRODUCT = {
       heading: "Comparing a Traditional MYGA Approach?",
       paragraphs: [
         "If knowing the applicable rate for the entire selected guarantee period is more important than annual rate responsiveness, explore Harbourview MYGA.",
-        "Explore Harbourview MYGA. Compare Harbourview & CurrentRate.",
+        { text: "Explore Harbourview MYGA. Compare Harbourview & CurrentRate.", style: { fontSize: 18, fontWeight: 600, color: "#1976A0", lineHeight: "29px" } },
       ],
     },
     {

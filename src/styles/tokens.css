@@ -2128,3 +2128,9 @@ a { color: inherit; text-decoration: none; }
   .pm-support__card { min-width: 0; }
   .pm-support__action, .pm-local__contact-link { max-width: 100%; overflow-wrap: anywhere; }
 }
+
+/* Per-page mobile (390) matches, scoped by data class names */
+@media (max-width: 600px) {
+  .pdt-cap-flag-cr { line-height: 28px !important; }
+  .pdt-mva-heading-hfia { line-height: 34px !important; letter-spacing: -0.6px !important; }
+}

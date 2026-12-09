@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  ctaHeadingStyle: { fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
   hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",
   categoryShort: "Harbourview MYGA",
@@ -187,6 +188,7 @@ const PRODUCT = {
         {
           title: "CurrentRate MYGA",
           kicker: "Annual Rate Responsiveness",
+          kickerStyle: { fontWeight: 400, color: "#4A5568" },
           body: "Know the first-year rate and the contract-defined methodology that determines the credited rate annually beginning in year two. May be worth considering when the client priority is: “I want some connection to future interest rates.”",
         },
       ],
@@ -264,7 +266,7 @@ const PRODUCT = {
         "Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently.",
         "Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding your individual circumstances.",
         "Annuities are products of the insurance industry. They are not guaranteed by a bank or credit union, are not insured by the FDIC, NCUA/NCUSIF or any other federal government agency, are not deposits and may lose value.",
-        "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.",
+        { text: "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.", style: { lineHeight: "23.1px" } },
       ],
     },
   ],
