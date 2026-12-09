@@ -804,6 +804,7 @@ export default function ProductDetailPage({ product }) {
             title={cta.heading}
             body={cta.sub}
             cta={cta.buttonLabel}
+            headingStyle={{ fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', letterSpacing: '-0.025em' }}
             onClick={() => { window.location.hash = 'contact'; }}
           />
         </div>
