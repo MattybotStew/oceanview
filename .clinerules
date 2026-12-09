@@ -835,3 +835,10 @@ Created 8 new detail page components in `src/components/`:
 - **AGENTS.md / CLAUDE.md** — hero H1 rows updated: weight 400 and no accent italics, as decided sitewide.
 - **Local WP only (outside repo):** `/disclaimers-2/` (page-id-2156) and `/fia-sales-tools/` (page-id-3110) had 900-weight H1s. Added a scoped `font_bold` H1 rule to the local theme's `oceanview-wpbakery.css` (backup: scratchpad `oceanview-wpbakery.css.bak3`). Both now compute to 400.
 - Rate figures remain held pending compliance.
+
+## Product hero layout closeout (2026-12-08, Claude Code)
+
+- **Mobile card height** is now per page: `heroMobileHeight` on the product data (Harbourview MYGA 557, LevelCap 553); default 555. Applied via the `--pdt-hero-m-h` CSS variable on the `pdt-hero-match` wrapper.
+- **Mobile CTA gap:** `.pdt-hero-match .ov-hero-content > :last-child { gap: 24px !important }` (local stacks the buttons 24px apart; PageHero's inline 12px gap is overridden only inside the product scope).
+- Measured against local at 390px: card height, title, and buttons match exactly on Harbourview MYGA and LevelCap. Desktop is unchanged: Harbourview MYGA exact; LevelCap 2px high on the title and buttons.
+- Not measured: the other four product pages' mobile heroes (local heights may differ from 555 too).

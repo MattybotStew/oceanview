@@ -2153,5 +2153,6 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 480px) {
   .pdt-hero-match .ov-hero-content { gap: 20px; transform: translateY(-50%); }
   .pdt-hero-match .ov-hero-title { margin-top: 30px !important; }
-  .pdt-hero-match .ov-hero-card { height: 555px; }
+  .pdt-hero-match .ov-hero-content > :last-child { gap: 24px !important; }
+  .pdt-hero-match .ov-hero-card { height: var(--pdt-hero-m-h, 555px); }
 }
