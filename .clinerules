@@ -876,3 +876,8 @@ Created 8 new detail page components in `src/components/`:
 - **CapLock FIA:** page root wrapped in `.pdt-caplock`. Title max-width 622px at ≥721px, so the title wraps as local does (local title box is 622px; repo's 640px box fit the line).
 - **Measured at 1440px:** CurrentRate and CapLock match local for card, title, subtitle and buttons. Sky Harbourview MYGA and Harbourview FIA also match. Harbourview MYGA and LevelCap are unchanged.
 - **Mobile 390px:** unchanged for all six product heroes (CapLock within 1px, as before).
+
+## Component cleanup (2026-12-09, Claude Code)
+
+- **Removed (no importers):** `ProductAccordionNav.jsx` (already listed as unused in CLAUDE.md), `RatingBlock.jsx` (merged into `AboutBlock.jsx`).
+- **Left, needs a decision:** `CTAPanel.jsx` (named in DesignPage's design-system docs), `TickerBar.jsx` (documented feature, not imported by `Page.jsx`), `PartnerLandingPage.jsx` (referenced by the Cetera/LPL handoff doc), `WaveShaper.jsx` (no importers, no docs).
