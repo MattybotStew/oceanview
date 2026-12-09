@@ -2,6 +2,8 @@ import { useState } from 'react'
 import Hero from './Hero.jsx'
 import { Eyebrow } from './common.jsx'
 import { PillMint, PillGhost, TextLink } from './Buttons.jsx'
+import { BandTable, StrategyTable } from './RatesPage.jsx'
+import { MYGA_PRODUCTS, FIA_PRODUCTS } from '../data/ratesPage.js'
 
 function go(hash) {
   window.location.hash = hash
@@ -9,7 +11,7 @@ function go(hash) {
 
 const TRUST = [
   { value: 'A (Excellent)', label: 'AM Best Financial Strength Rating*' },
-  { value: '$XX.X Billion', label: 'Total Assets*' },
+  { value: '$14.0 Billion', label: 'Total Assets*' },
   { value: 'Focused on Annuities', label: 'Fixed & Fixed Indexed Solutions' },
 ]
 
@@ -251,15 +253,18 @@ export default function IndividualsPage() {
           <p style={{ ...body, maxWidth: '68ch', marginBottom: 32 }}>
             Review current rates and crediting terms across Oceanview fixed and fixed indexed annuities. A current rate or cap is one part of the decision. Consider your goals, time horizon, liquidity needs and how you want this portion of your retirement savings to work.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20, marginBottom: 28 }} className="ov-concern-grid">
-            {RATES.map((r) => (
-              <div key={r.title} style={card}>
-                <h3 style={h3}>{r.title}</h3>
-                <p style={{ ...body, fontSize: 13, letterSpacing: '.04em', textTransform: 'uppercase', fontWeight: 600 }}>{r.label}</p>
-                <div style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 40, color: '#0D1F4E', letterSpacing: '-0.03em', lineHeight: 1 }}>{r.rate}</div>
-                <p style={body}>{r.term}</p>
-                <p style={{ ...body, fontSize: 13 }}>Effective [DATE]</p>
-                {r.note && <p style={{ ...body, fontSize: 14 }}>{r.note}</p>}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 40, marginBottom: 28 }}>
+            {[
+              { p: MYGA_PRODUCTS.find(x => x.id === 'harbourview-myga'), label: 'Current APY' },
+              { p: MYGA_PRODUCTS.find(x => x.id === 'currentrate-myga'), label: 'Current First-Year Declared Rate' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'harbourview-fia'), label: 'Current S&P 500® Annual Point-to-Point Cap Rate' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'caplock-fia'), label: 'Current Guaranteed S&P 500® Annual Point-to-Point Cap Rate' },
+            ].filter(({ p }) => p).map(({ p, label }) => (
+              <div key={p.id}>
+                <h3 style={{ ...h3, marginBottom: 6 }}>{p.name}</h3>
+                <p style={{ ...body, fontSize: 13, letterSpacing: '.04em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 14 }}>{label}</p>
+                {p.bands ? <BandTable product={p} /> : <StrategyTable product={p} />}
+                <p style={{ ...body, fontSize: 13, marginTop: 12 }}>{p.note}</p>
               </div>
             ))}
           </div>

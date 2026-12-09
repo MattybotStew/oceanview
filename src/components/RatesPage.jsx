@@ -26,7 +26,7 @@ function RateSheetLink({ label = 'Download rate sheet' }) {
   )
 }
 
-function BandTable({ product }) {
+export function BandTable({ product }) {
   return (
     <div style={{ overflowX: 'auto', borderRadius: 12, border: '1px solid rgba(13,31,78,.09)', background: '#fff' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 640 }}>
@@ -51,7 +51,7 @@ function BandTable({ product }) {
   )
 }
 
-function StrategyTable({ product }) {
+export function StrategyTable({ product }) {
   return (
     <div style={{ overflowX: 'auto', borderRadius: 12, border: '1px solid rgba(13,31,78,.09)', background: '#fff' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 680 }}>

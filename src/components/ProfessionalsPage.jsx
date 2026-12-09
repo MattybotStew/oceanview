@@ -1,4 +1,6 @@
 import { TextLink, PillMint, PillGhost } from './Buttons.jsx'
+import { BandTable, StrategyTable } from './RatesPage.jsx'
+import { MYGA_PRODUCTS, FIA_PRODUCTS } from '../data/ratesPage.js'
 import CTABanner from './CTABanner.jsx'
 import { Eyebrow } from './common.jsx'
 import {
@@ -155,8 +157,21 @@ export default function ProfessionalsPage() {
           <p style={{ ...S.body, maxWidth: '62ch', marginBottom: 32 }}>
             Review current Oceanview rates and crediting terms across our fixed and fixed indexed annuity portfolio.
           </p>
-          <div className="ov-portal-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
-            {RATES.map((r) => <RateCard key={r.name} {...r} />)}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
+            {[
+              { p: MYGA_PRODUCTS.find(x => x.id === 'harbourview-myga'), label: 'Current APY' },
+              { p: MYGA_PRODUCTS.find(x => x.id === 'currentrate-myga'), label: 'Current First-Year Declared Rate' },
+              { p: MYGA_PRODUCTS.find(x => x.id === 'sky-harbourview-myga'), label: 'Current APY' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'harbourview-fia'), label: 'Current S&P 500® Annual Point-to-Point Cap Rate' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'caplock-fia'), label: 'Current Guaranteed S&P 500® Annual Point-to-Point Cap Rate' },
+            ].filter(({ p }) => p).map(({ p, label }) => (
+              <div key={p.id}>
+                <h3 style={{ ...S.h3, marginBottom: 6 }}>{p.name}</h3>
+                <p style={{ ...S.label, marginBottom: 14 }}>{label}</p>
+                {p.bands ? <BandTable product={p} /> : <StrategyTable product={p} />}
+                <p style={{ ...S.body, fontSize: 13, marginTop: 12 }}>{p.note}</p>
+              </div>
+            ))}
           </div>
           <div style={{ marginTop: 28 }}>
             <PillMint onClick={() => go('products')}>View All Current Rates</PillMint>
