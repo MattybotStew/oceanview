@@ -829,3 +829,9 @@ Created 8 new detail page components in `src/components/`:
 - **ProductDetailPage.jsx** — the rate-guarantee note `<p>` now spreads `...rateGuarantee.rateNoteStyle` (optional, default unchanged). Only pages that define it are affected.
 - Verified with `full3.cjs` at 1440 and 390: 90 matched, no text-style differences except the sidebar active state (`Income payment options`), which is left as an artifact.
 - Rate figures were not added. Horizon rate copy is unchanged.
+
+## Hero H1 rule closed out (2026-12-08, Claude Code)
+
+- **AGENTS.md / CLAUDE.md** — hero H1 rows updated: weight 400 and no accent italics, as decided sitewide.
+- **Local WP only (outside repo):** `/disclaimers-2/` (page-id-2156) and `/fia-sales-tools/` (page-id-3110) had 900-weight H1s. Added a scoped `font_bold` H1 rule to the local theme's `oceanview-wpbakery.css` (backup: scratchpad `oceanview-wpbakery.css.bak3`). Both now compute to 400.
+- Rate figures remain held pending compliance.

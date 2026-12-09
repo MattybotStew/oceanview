@@ -87,8 +87,8 @@ it wins on source order. **No PHP, no mu-plugin, no new stylesheet, no DB change
 | Audience pills | outline, **21.92px** label in the 44px control |
 | Section intros | **630px** measure, deck **18px**, 40px dead gap gone |
 | Section eyebrow | **11px** @ `0.1em` / 17.6px line — **hero** eyebrow stays **10px** @ 1.4px |
-| Hero H1 | **800**; `clamp(28px, 8vw, 63px)` home, `clamp(28px, 5.5vw, 63px)` inner pages |
-| Accent italics | restored — headings + `.ov-accent` only; `<em>` in body copy stays upright |
+| Hero H1 | **400** (sitewide decision 2026-12-08, repo + local; was 800); `clamp(28px, 8vw, 63px)` home, `clamp(28px, 5.5vw, 63px)` inner pages |
+| Accent italics | **none** — hero accents are upright (`fontStyle: normal`), sitewide decision 2026-12-08; `<em>` in body copy also stays upright |
 | Hero stack rhythm | gap **40** → 28 (≤1100) → 20 (≤720) → 16 (≤480); card padding 28/20 ≤480 |
 | Footer | **37.6px** link step; signup = Name + Email + Sign Up on one row |
 | Buttons | already at parity — 43.8/61px vs prototype 44.5/61.5px (0.7px, **left alone**, see G7) |
