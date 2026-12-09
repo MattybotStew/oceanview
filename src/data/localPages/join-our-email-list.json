@@ -1,0 +1,65 @@
+{
+ "slug": "join-our-email-list",
+ "id": "join-our-email-list",
+ "title": "Consumer Inquiry",
+ "hero": {
+  "title": "Consumer Inquiry | Oceanview Life and Annuity Company",
+  "eyebrow": null,
+  "lead": "\"*\" indicates required fields"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "items": [
+    {
+     "type": "sub",
+     "t": "For Sales And Product Information"
+    },
+    {
+     "type": "sub",
+     "t": "1-833-656-7455"
+    },
+    {
+     "type": "link",
+     "t": "1-833-656-7455",
+     "href": "tel:1-833-656-7455"
+    },
+    {
+     "type": "sub",
+     "t": "1331 17th St., Suite 1050, Denver, CO 80202"
+    },
+    {
+     "type": "p",
+     "t": "Disclaimer: Applications should be sent by the methods below, not to this address"
+    },
+    {
+     "type": "sub",
+     "t": "For Policy Information or Agent Appointments"
+    },
+    {
+     "type": "sub",
+     "t": "1-888-295-3815"
+    },
+    {
+     "type": "link",
+     "t": "1-888-295-3815",
+     "href": "tel:1-888-295-%203815"
+    },
+    {
+     "type": "sub",
+     "t": "1-888-417-3702"
+    },
+    {
+     "type": "sub",
+     "t": "P.O. Box 830 Grimes, IA 50111-0830"
+    },
+    {
+     "type": "sub",
+     "t": "Overnight - Attn: Oceanview 1851 SE Miehe Dr Grimes, IA 50111"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "blocksIn": 13
+}

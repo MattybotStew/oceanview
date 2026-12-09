@@ -1,0 +1,189 @@
+{
+ "slug": "products/equal-weight-allocation",
+ "id": "products-equal-weight-allocation",
+ "title": "Equal Weight Allocation Option",
+ "hero": {
+  "title": "Equal Weight\nAllocation Option",
+  "eyebrow": null,
+  "lead": "With the Equal Weight allocation option from Oceanview Life, we offer a simplified way to allocate among available crediting strategies within the annuity."
+ },
+ "sections": [
+  {
+   "heading": null,
+   "items": [
+    {
+     "type": "sub",
+     "t": "A Simplier Way to Allocate Across Strategies"
+    },
+    {
+     "type": "p",
+     "t": "Choosing how to allocate across crediting strategies can feel overwhelming. The Equal Weight option offers a straightforward approach- automatically allocating your premium evenly across four available crediting strategies, each linked to a specified index:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "S&P 500®",
+      "Nasdaq-100®",
+      "Russell 2000®",
+      "MSCI World Index"
+     ]
+    },
+    {
+     "type": "p",
+     "t": "Each receives a 25% allocation, resulting in an equal allocation across the selected strategies at the time of allocation. Index performance is used to determine interest credits, subject to applicable caps, spreads, or other limitations. This allocation does not represent direct investment in any index or guarantee diversification or investment performance."
+    },
+    {
+     "type": "link",
+     "t": "Download Spec Sheet",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000004Oo1N/bzYmVZfoirSqBIdTqJKU260cs0.X.oGjt2D_hPMXw8E"
+    },
+    {
+     "type": "sub",
+     "t": "Download Our Client Brochure"
+    },
+    {
+     "type": "p",
+     "t": "Why Choose a Fixed Index Annuity? Download our Pre-Retirement and Retirement Planning Tool to Learn More."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000005NleT/ISTBE3iEZCusPX0Kw2yhO0orYuaQ2vRFL4H_kKn1EYc"
+    },
+    {
+     "type": "link",
+     "t": "Nasdaq-100 Crediting Strategy (FIA)",
+     "href": "/products/nasdaq-100-fixed-indexed-annuity/"
+    },
+    {
+     "type": "sub",
+     "t": "Nasdaq-100 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "link",
+     "t": "Russell 2000 Crediting Strategy (FIA)",
+     "href": "/products/russell-2000-fixed-indexed-annuity/"
+    },
+    {
+     "type": "sub",
+     "t": "Russell 2000 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "link",
+     "t": "Harbourview (MYGA)",
+     "href": "/products/harbourview-fixed-annuity-series/"
+    },
+    {
+     "type": "sub",
+     "t": "Harbourview (MYGA)"
+    },
+    {
+     "type": "link",
+     "t": "Sky Harbourview (MYGA)",
+     "href": "/products/sky-harbourview-fixed-annuity-series/"
+    },
+    {
+     "type": "sub",
+     "t": "Sky Harbourview (MYGA)"
+    },
+    {
+     "type": "link",
+     "t": "Harbourview (FIA)",
+     "href": "/products/harbourview-fixed-indexed-annuity/"
+    },
+    {
+     "type": "sub",
+     "t": "Harbourview (FIA)"
+    },
+    {
+     "type": "link",
+     "t": "S&P 500 Crediting Strategy (FIA)",
+     "href": "/products/sp-500-fixed-indexed-annuity/"
+    },
+    {
+     "type": "sub",
+     "t": "S&P 500 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "sub",
+     "t": "Nasdaq-100 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "sub",
+     "t": "Russell 2000 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "sub",
+     "t": "Harbourview (MYGA)"
+    },
+    {
+     "type": "sub",
+     "t": "Sky Harbourview (MYGA)"
+    },
+    {
+     "type": "sub",
+     "t": "Harbourview (FIA)"
+    },
+    {
+     "type": "sub",
+     "t": "S&P 500 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "sub",
+     "t": "Nasdaq-100 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "sub",
+     "t": "Russell 2000 Crediting Strategy (FIA)"
+    },
+    {
+     "type": "list",
+     "items": [
+      "1"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "2"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "3"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "4"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "5"
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "6"
+     ]
+    }
+   ]
+  }
+ ],
+ "images": [
+  "/assets/local/products-equal-weight-allocation/01-stacked-zen-rocks-on-the-beach-market-value-adjustment.webp",
+  "/assets/local/products-equal-weight-allocation/02-Oceanview_Equal-Weight-Allocation-Option_OnePager-1-pdf.jpg",
+  "/assets/local/products-equal-weight-allocation/03-box-image5.jpg",
+  "/assets/local/products-equal-weight-allocation/04-Box-Image6.jpg",
+  "/assets/local/products-equal-weight-allocation/05-Box1-Image.jpg",
+  "/assets/local/products-equal-weight-allocation/06-Box2-Image.jpg",
+  "/assets/local/products-equal-weight-allocation/07-Box3-Image.jpg",
+  "/assets/local/products-equal-weight-allocation/08-box-image4.png"
+ ],
+ "blocksIn": 53
+}

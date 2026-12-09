@@ -70,6 +70,8 @@ import HowMygasComparePage from './HowMygasComparePage.jsx'
 import ComplianceCornerPage from './ComplianceCornerPage.jsx'
 import RatesPage from './RatesPage.jsx'
 import { mygaComparison, fiaComparison } from '../data/comparisons.js'
+import LocalPage from './LocalPage.jsx'
+import { LOCAL_PAGES } from '../data/localPages/index.js'
 
 const STUB_ROUTES = {
   // Top-level nav
@@ -131,6 +133,7 @@ const PAGE_ROUTES = new Set([
   // legacy aliases kept for any existing links
   "harbourview", "sky-harbourview", "fia-harbourview",
   ...Object.keys(STUB_ROUTES),
+  ...Object.keys(LOCAL_PAGES),
 ]);
 
 export default function Page() {
@@ -256,7 +259,7 @@ export default function Page() {
       "compliance-corner": "Compliance Corner is Oceanview's compliance e-newsletter — download every issue from the archive.",
       "rates": "Current MYGA and FIA rates for every Oceanview product — guaranteed rates, caps and participation rates in one place.",
     };
-    document.title = titles[route] || "Oceanview Life and Annuity";
+    document.title = titles[route] || (LOCAL_PAGES[route] ? `${LOCAL_PAGES[route].title} — Oceanview` : "Oceanview Life and Annuity");
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement('meta');
@@ -273,6 +276,7 @@ export default function Page() {
   };
 
   const renderPage = () => {
+    if (LOCAL_PAGES[route]) return <LocalPage data={LOCAL_PAGES[route]} />;
     if (STUB_ROUTES[route]) {
       const { title, eyebrow } = STUB_ROUTES[route];
       return <StubPage title={title} eyebrow={eyebrow} />;
