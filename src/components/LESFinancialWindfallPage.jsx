@@ -5,7 +5,7 @@ const POST = {
   "series": "Life Events Series",
   "icon": "Gift",
   "title": "Financial Windfall",
-  "intro": "Inheritance, sale proceeds, or settlement funds — sudden wealth requires thoughtful management. A MYGA locks in today's rates immediately, while an FIA provides growth potential and principal safety while clients take time to plan.",
+  "intro": "Inheritance, sale proceeds, or settlement funds — sudden wealth requires thoughtful management. A MYGA offers a guaranteed interest rate for a selected period, while an FIA provides index-linked growth potential and protection against losses caused by negative index performance for clients with longer-term financial objectives.",
   "s1": {
     "eyebrow": "Inheritance, Sale Proceeds, or Settlement Funds",
     "heading": {
@@ -15,7 +15,7 @@ const POST = {
     },
     "body": [
       "A financial windfall — whether from an inheritance, the sale of a business or property, or a legal settlement — is a moment of both opportunity and risk. The funds arrive all at once, often large enough to meaningfully change a retirement plan, but the recipient may not have an immediate strategy for deploying them. The pressure to act quickly can lead to decisions that are hard to undo.",
-      "The smartest first move with a windfall is often the simplest: park it somewhere safe that still earns a competitive return, giving the recipient time to make a thoughtful long-term plan. A MYGA serves exactly this purpose — immediate principal protection from day one, a guaranteed rate, and a defined term that creates a natural planning window."
+      "The first step with a windfall is to consider how the funds will be used. For money intended for long-term savings, a MYGA can provide principal protection and a competitive guaranteed interest rate, allowing clients to plan for the future with greater certainty."
     ],
     "factsTitle": "Windfall Management Principles",
     "facts": [

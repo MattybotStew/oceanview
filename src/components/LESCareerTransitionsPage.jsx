@@ -5,7 +5,7 @@ const POST = {
   "series": "Life Events Series",
   "icon": "Briefcase",
   "title": "Career Transitions",
-  "intro": "Job changes, retirement, and 401(k) rollovers represent some of the largest single-event asset movements in a client's financial life. A direct rollover to an IRA-held annuity provides continuity and eliminates reinvestment risk.",
+  "intro": "Job changes, retirement, and 401(k) rollovers represent some of the largest single-event asset movements in a client's financial life. A direct rollover to an IRA-held annuity can provide continued tax-deferred treatment while offering principal protection and potential growth opportunities.",
   "s1": {
     "eyebrow": "Job Changes, Retirement, and 401(k) Rollovers",
     "heading": {
@@ -15,7 +15,7 @@ const POST = {
     },
     "body": [
       "A job change or retirement is more than a career event — it is a financial event that often involves moving a lifetime of accumulated retirement savings. The 401(k) rollover is one of the largest single-asset decisions a client will ever make, and the destination for those funds will shape their retirement for decades.",
-      "When a client leaves an employer, they typically have several options: leave the funds in the old plan, roll them into a new employer's plan, take a taxable distribution, or roll them into an IRA. For clients seeking guaranteed accumulation and principal protection, an IRA-held annuity provides a destination that eliminates reinvestment risk and offers competitive guaranteed rates."
+      "When a client leaves an employer, they typically have several options: leave the funds in the old plan, roll them into a new employer's plan, take a taxable distribution, or roll them into an IRA. For clients seeking guaranteed accumulation and principal protection, an IRA-held annuity provides a destination that can offer competitive guaranteed interest rates and help reduce exposure to market volatility."
     ],
     "factsTitle": "Key Rollover Considerations",
     "facts": [
@@ -32,7 +32,7 @@ const POST = {
       "accent": "shapes the next 20 years.",
       "after": ""
     },
-    "intro": "A 401(k) rollover is not just a transfer — it is a decision about what role those assets will play in retirement. Here is why the default option is rarely the best one.",
+    "intro": "A 401(k) rollover is not just a transfer — it is a decision about what role those assets will play in retirement. Here is why the available options deserve careful consideration.",
     "cards": [
       {
         "title": "The Default Problem",
@@ -61,7 +61,7 @@ const POST = {
       "accent": "not with uncertainty.",
       "after": ""
     },
-    "body": "Oceanview MYGAs and FIAs are available as IRA-held annuities, making them an ideal destination for a 401(k) rollover. The Horizon MYGA offers competitive guaranteed rates for clients who want predictable accumulation with no market risk. The Harbourview FIA provides index-linked growth potential with the same zero-floor protection — for clients who want to stay connected to market upside while protecting their rollover from losses.",
+    "body": "Oceanview MYGAs and FIAs are available as IRA-held annuities, offering an option for clients seeking principal protection, contractual guarantees, and long-term retirement accumulation. The Horizon MYGA offers competitive guaranteed rates for clients who want predictable accumulation with no market risk. The Harbourview FIA provides index-linked growth potential with the same zero-floor protection — for clients who want to stay connected to market upside while protecting their rollover from losses.",
     "items": [
       "Horizon MYGA: competitive guaranteed rates, principal protected, IRA-eligible",
       "Harbourview FIA: zero-floor protection with index-linked growth, IRA-eligible",

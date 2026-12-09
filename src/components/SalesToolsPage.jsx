@@ -1,5 +1,4 @@
 // SalesToolsPage.jsx — Sales Tools (mirrors local /fia-sales-tools/)
-import CTABanner from './CTABanner.jsx'
 
 const S = {
   card: { background: '#F2F2F2', borderRadius: 8, padding: 40, display: 'flex', gap: 40, alignItems: 'flex-start', boxSizing: 'border-box' },
@@ -51,7 +50,7 @@ export default function SalesToolsPage() {
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>For Professionals</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px, 4.5vw, 62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto', maxWidth: '18ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px, 4.8vw, 69px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto', maxWidth: '18ch' }}>
             FIA Sales Tools and Resources
           </h1>
           <img src="assets/local/fia-sales-tools/hero.png" alt="FIA sales tools" style={{ width: '100%', maxWidth: 1230, height: 'auto', display: 'block', margin: '32px auto 0', borderRadius: 8 }} />
@@ -63,19 +62,6 @@ export default function SalesToolsPage() {
           <div className="ov-sales-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 20 }}>
             {FIA_TOOLS.map(t => <ResourceCard key={t.title} {...t} />)}
           </div>
-        </div>
-      </section>
-
-      <section className="ov-section" style={{ background: 'var(--ov-surface-tint)' }}>
-        <div className="ov-container">
-          <CTABanner
-            eyebrow="Support"
-            title="Need additional"
-            titleAccent="support?"
-            body="Our Sales & Marketing team is available to help you find the right materials. Reach us at 1-833-656-7455."
-            cta="View Agent FAQs"
-            onClick={() => { window.location.hash = 'agent-faqs' }}
-          />
         </div>
       </section>
     </main>

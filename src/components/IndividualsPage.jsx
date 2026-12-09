@@ -128,7 +128,7 @@ const card = {
 const h3 = {
   fontFamily: 'var(--ov-ff-display)',
   fontWeight: 400,
-  fontSize: 22,
+  fontSize: 20,
   color: '#0D1F4E',
   letterSpacing: '-0.015em',
   lineHeight: 1.2,
@@ -192,8 +192,9 @@ function EmailSignup() {
 
 export default function IndividualsPage() {
   return (
-    <main>
-      <Hero
+    <main className="ind-page">
+      <div className="ind-hero-match">
+        <Hero
         staticSlide={0}
         slideOverride={{
           eyebrow: '',
@@ -209,6 +210,7 @@ export default function IndividualsPage() {
         onPrimary={() => go('client-resources?tab=rates')}
         onSecondary={() => go('products')}
       />
+      </div>
 
       <section style={{ background: '#fff' }}>
         <div className="ov-container">
@@ -226,7 +228,7 @@ export default function IndividualsPage() {
       <section style={{ background: 'var(--ov-surface-tint)' }} className="ov-section">
         <div className="ov-container">
           <Eyebrow style={{ marginBottom: 12 }}>Oceanview Annuities</Eyebrow>
-          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: '0 0 14px', maxWidth: '22ch' }}>
+          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 14px', maxWidth: '22ch' }}>
             Explore solutions designed for different retirement needs.
           </h2>
           <p style={{ ...body, maxWidth: '68ch', marginBottom: 32 }}>
@@ -247,7 +249,7 @@ export default function IndividualsPage() {
       <section style={{ background: '#fff' }} className="ov-section">
         <div className="ov-container">
           <Eyebrow style={{ marginBottom: 12 }}>Current Rates</Eyebrow>
-          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: '0 0 14px' }}>
+          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 14px' }}>
             See what’s available today.
           </h2>
           <p style={{ ...body, maxWidth: '68ch', marginBottom: 32 }}>
@@ -255,16 +257,19 @@ export default function IndividualsPage() {
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 40, marginBottom: 28 }}>
             {[
-              { p: MYGA_PRODUCTS.find(x => x.id === 'harbourview-myga'), label: 'Current APY' },
-              { p: MYGA_PRODUCTS.find(x => x.id === 'currentrate-myga'), label: 'Current First-Year Declared Rate' },
-              { p: FIA_PRODUCTS.find(x => x.id === 'harbourview-fia'), label: 'Current S&P 500® Annual Point-to-Point Cap Rate' },
-              { p: FIA_PRODUCTS.find(x => x.id === 'caplock-fia'), label: 'Current Guaranteed S&P 500® Annual Point-to-Point Cap Rate' },
-            ].filter(({ p }) => p).map(({ p, label }) => (
+              { p: MYGA_PRODUCTS.find(x => x.id === 'harbourview-myga'), label: 'Current APY', term: 'Select Guarantee Period' },
+              { p: MYGA_PRODUCTS.find(x => x.id === 'currentrate-myga'), label: 'Current First-Year Declared Rate', term: '5-Year Contract', extra: 'Beginning in year two, the annual rate is determined using the contract-defined 1-Year U.S. Treasury component plus a 1.00% guaranteed spread, subject to the guaranteed minimum.' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'harbourview-fia'), label: 'Current S&P 500 Annual Point-to-Point Cap Rate', term: 'Select Available Term', extra: 'The cap is the maximum indexed interest that may be credited for the applicable strategy and crediting period. It is not a guaranteed rate of return. Indexed interest depends on S&P 500 performance and contract terms.', footnote: '*1st year Special Rates reduced in subsequent years' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'caplock-fia'), label: 'Current Guaranteed S&P 500 Annual Point-to-Point Cap Rate', term: '5-Year | 7-Year', extra: 'The applicable Cap Rate Guarantee Strategy cap is established at issue and remains unchanged for the full surrender-charge period. The cap is not a guaranteed rate of return; indexed interest depends on S&P 500 performance and contract terms.' },
+            ].filter(({ p }) => p).map(({ p, label, term, extra, footnote }) => (
               <div key={p.id}>
-                <h3 style={{ ...h3, marginBottom: 6 }}>{p.name}</h3>
-                <p style={{ ...body, fontSize: 13, letterSpacing: '.04em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 14 }}>{label}</p>
+                <h3 style={{ ...h3, fontSize: 22, marginBottom: 6 }}>{p.name}</h3>
+                <p style={{ ...body, fontSize: 13, letterSpacing: '.04em', textTransform: 'uppercase', fontWeight: 600, marginBottom: 6 }}>{label}</p>
+                {term && <p style={{ ...body, fontSize: 13.5, marginBottom: 12 }}>{term}</p>}
                 {p.bands ? <BandTable product={p} /> : <StrategyTable product={p} />}
-                <p style={{ ...body, fontSize: 13, marginTop: 12 }}>{p.note}</p>
+                {extra && <p style={{ ...body, fontSize: 13, marginTop: 12 }}>{extra}</p>}
+                {footnote && <p style={{ ...body, fontSize: 12.5, marginTop: 6 }}>{footnote}</p>}
+                <p style={{ ...body, fontSize: 13, marginTop: 8 }}>{p.note}</p>
               </div>
             ))}
           </div>
@@ -275,7 +280,7 @@ export default function IndividualsPage() {
       <section style={{ background: 'var(--ov-navy-1000)' }} className="ov-section">
         <div className="ov-container">
           <Eyebrow light style={{ marginBottom: 12 }}>Why Oceanview</Eyebrow>
-          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: '0 0 14px', maxWidth: '18ch' }}>
+          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 14px', maxWidth: '18ch' }}>
             Clear solutions. Competitive value. Long-term focus.
           </h2>
           <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 16, color: 'rgba(242,252,255,.72)', lineHeight: 1.7, margin: '0 0 32px', maxWidth: '68ch' }}>
@@ -296,7 +301,7 @@ export default function IndividualsPage() {
       <section style={{ background: '#fff' }} className="ov-section">
         <div className="ov-container">
           <Eyebrow style={{ marginBottom: 12 }}>Looking for More?</Eyebrow>
-          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: '0 0 14px', maxWidth: '18ch' }}>
+          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 14px', maxWidth: '18ch' }}>
             Explore the question that brought you here.
           </h2>
           <p style={{ ...body, maxWidth: '68ch', marginBottom: 32 }}>
@@ -316,7 +321,7 @@ export default function IndividualsPage() {
 
       <section className="ov-section" style={{ background: 'var(--ov-surface-tint)' }}>
         <div className="ov-container">
-          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: '0 0 24px' }}>
+          <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 24px' }}>
             What would you like to do next?
           </h2>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -334,7 +339,7 @@ export default function IndividualsPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 48, alignItems: 'center' }} className="nsg-split">
             <div>
               <Eyebrow style={{ marginBottom: 12 }}>Stay Informed</Eyebrow>
-              <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,44px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: '0 0 14px' }}>
+              <h2 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3.2vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: '0 0 14px' }}>
                 Retirement insights, made clearer.
               </h2>
               <p style={body}>

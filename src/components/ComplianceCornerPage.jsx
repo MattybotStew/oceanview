@@ -14,7 +14,7 @@ const S = {
   card: { background: '#fff', border: '1px solid rgba(13,31,78,.09)', borderRadius: 12 },
 }
 
-const VOLUMES = [1, 2, 3]
+const VOLUMES = [1, 2]
 
 function IssueCard({ item }) {
   return (
@@ -51,19 +51,21 @@ function IssueCard({ item }) {
 export default function ComplianceCornerPage() {
   return (
     <main>
-      <PageHero
-        image="assets/local/compliance-corner/hero-compliance.jpg"
-        imgFocus="center"
-        badge={HERO.badge}
-        title={HERO.title}
-        subtitle={HERO.subtitle}
-        ctaPrimary={HERO.ctaPrimary}
-        onPrimary={() => {
-          document.getElementById('cc-archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        }}
-        ctaSecondary={HERO.ctaSecondary}
-        onSecondary={() => { window.location.hash = 'newsroom' }}
-      />
+      <div className="cc-hero-match">
+        <PageHero
+          image="assets/local/compliance-corner/hero-compliance.jpg"
+          imgFocus="center"
+          badge={HERO.badge}
+          title={HERO.title}
+          subtitle={HERO.subtitle}
+          ctaPrimary={HERO.ctaPrimary}
+          onPrimary={() => {
+            document.getElementById('cc-archive')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }}
+          ctaSecondary={HERO.ctaSecondary}
+          onSecondary={() => { window.location.hash = 'newsroom' }}
+        />
+      </div>
 
       {/* Intro */}
       <section className="ov-section" style={{ background: '#fff' }}>

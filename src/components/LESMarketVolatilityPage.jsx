@@ -5,7 +5,7 @@ const POST = {
   "series": "Life Events Series",
   "icon": "BarChart2",
   "title": "Market Volatility",
-  "intro": "Market downturns trigger anxiety — and often panic-driven decisions that lock in losses. Clients who move into a zero-floor FIA stop the bleeding and stay positioned for the recovery.",
+  "intro": "Market downturns trigger anxiety — and often panic-driven decisions that lock in losses. Clients who move into a zero-floor FIA can help protect their savings from further market-related losses while maintaining the potential for index-linked growth.",
   "s1": {
     "eyebrow": "When Markets Move Sharply",
     "heading": {
@@ -61,7 +61,7 @@ const POST = {
       "accent": "sleep at night.",
       "after": ""
     },
-    "body": "Oceanview Fixed Indexed Annuities provide exactly what volatile markets demand: a zero floor that eliminates downside exposure, combined with index-linked crediting that captures upside. The Harbourview FIA and CapLock FIA both offer principal protection — meaning the account value can only go up or stay flat when the index declines, never down.",
+    "body": "Oceanview Fixed Indexed Annuities provide protection against losses caused by negative index performance, combined with index-linked growth potential. The Harbourview FIA and CapLock FIA both offer principal protection, allowing the account value to grow when interest is credited while protecting against losses from negative index performance.",
     "items": [
       "Zero-floor protection eliminates downside market participation entirely",
       "Indexed crediting captures gains when markets rise — without locking in losses when they fall",

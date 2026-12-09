@@ -11,8 +11,8 @@ import {
 const go = (route) => { window.location.hash = route }
 
 const S = {
-  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 3.4vw, 46px)', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
-  h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 22, letterSpacing: '-0.015em', lineHeight: 1.2, color: '#0D1F4E', margin: 0 },
+  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px, 3vw, 43.2px)', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h3: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 20, letterSpacing: '-0.015em', lineHeight: 1.2, color: '#0D1F4E', margin: 0 },
   accent: { fontStyle: 'normal', color: '#70BABF' },
   body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 16, lineHeight: 1.7, color: '#4A5568', margin: 0 },
   label: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.1px', textTransform: 'uppercase', color: '#2494C1', margin: 0 },
@@ -122,7 +122,7 @@ export default function ProfessionalsPage() {
       <section style={{ background: '#fff', padding: '80px 0 48px', textAlign: 'center' }}>
         <div className="ov-container">
           <Eyebrow style={{ justifyContent: 'center', width: '100%' }}>Financial Professionals</Eyebrow>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px, 4.5vw, 58px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '16px auto 20px', maxWidth: '18ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px, 4.5vw, 62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '16px auto 20px', maxWidth: '18ch' }}>
             Competitive annuity solutions. Clear support for the client conversation.
           </h1>
           <p style={{ ...S.body, margin: '0 auto 12px', maxWidth: '62ch' }}>
@@ -154,22 +154,28 @@ export default function ProfessionalsPage() {
         <div className="ov-container">
           <Eyebrow>Current Rates</Eyebrow>
           <h2 style={{ ...S.h2, color: '#0D1F4E', margin: '12px 0 16px', maxWidth: '20ch' }}>Start with what’s available today.</h2>
-          <p style={{ ...S.body, maxWidth: '62ch', marginBottom: 32 }}>
+          <p style={{ ...S.body, maxWidth: '62ch', marginBottom: 12 }}>
             Review current Oceanview rates and crediting terms across our fixed and fixed indexed annuity portfolio.
+          </p>
+          <p style={{ ...S.body, fontSize: 14, maxWidth: '68ch', marginBottom: 32 }}>
+            Standard does not mean available in every state. California uses a separate schedule; rates are never copied from Standard.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 40 }}>
             {[
-              { p: MYGA_PRODUCTS.find(x => x.id === 'harbourview-myga'), label: 'Current APY' },
-              { p: MYGA_PRODUCTS.find(x => x.id === 'currentrate-myga'), label: 'Current First-Year Declared Rate' },
-              { p: MYGA_PRODUCTS.find(x => x.id === 'sky-harbourview-myga'), label: 'Current APY' },
-              { p: FIA_PRODUCTS.find(x => x.id === 'harbourview-fia'), label: 'Current S&P 500® Annual Point-to-Point Cap Rate' },
-              { p: FIA_PRODUCTS.find(x => x.id === 'caplock-fia'), label: 'Current Guaranteed S&P 500® Annual Point-to-Point Cap Rate' },
-            ].filter(({ p }) => p).map(({ p, label }) => (
+              { p: MYGA_PRODUCTS.find(x => x.id === 'harbourview-myga'), label: 'Current APY', term: 'Select Guarantee Period' },
+              { p: MYGA_PRODUCTS.find(x => x.id === 'currentrate-myga'), label: 'Current First-Year Declared Rate', term: '5-Year Contract' },
+              { p: MYGA_PRODUCTS.find(x => x.id === 'sky-harbourview-myga'), label: 'Current APY', term: 'Select Guarantee Period' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'harbourview-fia'), label: 'Current S&P 500® Annual Point-to-Point Cap Rate', term: 'Select Available Term', extra: 'The cap is the maximum indexed interest that may be credited under the applicable strategy and crediting period. It is not a guaranteed rate of return.', footnote: '*1st year Special Rates reduced in subsequent years' },
+              { p: FIA_PRODUCTS.find(x => x.id === 'caplock-fia'), label: 'Current Guaranteed S&P 500® Annual Point-to-Point Cap Rate', term: '5-Year | 7-Year', extra: 'For selected Cap Rate Guarantee Strategies, the applicable cap is established at issue and remains unchanged for the full surrender-charge period.' },
+            ].filter(({ p }) => p).map(({ p, label, term, extra, footnote }) => (
               <div key={p.id}>
-                <h3 style={{ ...S.h3, marginBottom: 6 }}>{p.name}</h3>
-                <p style={{ ...S.label, marginBottom: 14 }}>{label}</p>
+                <h3 style={{ ...S.h3, fontSize: 22, marginBottom: 6 }}>{p.name}</h3>
+                <p style={{ ...S.label, marginBottom: 6 }}>{label}</p>
+                {term && <p style={{ ...S.body, fontSize: 13.5, marginBottom: 12 }}>{term}</p>}
                 {p.bands ? <BandTable product={p} /> : <StrategyTable product={p} />}
-                <p style={{ ...S.body, fontSize: 13, marginTop: 12 }}>{p.note}</p>
+                {extra && <p style={{ ...S.body, fontSize: 13, marginTop: 12 }}>{extra}</p>}
+                {footnote && <p style={{ ...S.body, fontSize: 12.5, marginTop: 6 }}>{footnote}</p>}
+                <p style={{ ...S.body, fontSize: 13, marginTop: 8 }}>{p.note}</p>
               </div>
             ))}
           </div>
@@ -209,7 +215,7 @@ export default function ProfessionalsPage() {
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }} className="ov-portal-grid">
             <article style={{ background: '#fff', borderRadius: 16, padding: 28, border: '1px solid rgba(13,31,78,.08)' }}>
-              <h3 style={S.h3}>Harbourview MYGA or CurrentRate MYGA?</h3>
+              <h3 style={{ ...S.h3, fontSize: 24 }}>Harbourview MYGA or CurrentRate MYGA?</h3>
               <p style={{ ...S.body, fontWeight: 600, color: '#0D1F4E', margin: '10px 0 16px' }}>Multi-year rate certainty—or annual rate responsiveness?</p>
               <p style={S.body}><strong>Harbourview MYGA.</strong> Know the applicable interest rate for the selected guarantee period.</p>
               <p style={{ ...S.body, marginTop: 10 }}><strong>CurrentRate MYGA.</strong> Know the first-year rate and the contract-defined methodology that determines credited rates annually beginning in year two.</p>
@@ -218,7 +224,7 @@ export default function ProfessionalsPage() {
               <div style={{ marginTop: 16 }}><TextLink onClick={() => go('sales-tools')}>Compare Harbourview MYGA & CurrentRate MYGA</TextLink></div>
             </article>
             <article style={{ background: '#fff', borderRadius: 16, padding: 28, border: '1px solid rgba(13,31,78,.08)' }}>
-              <h3 style={S.h3}>Harbourview FIA or CapLock FIA?</h3>
+              <h3 style={{ ...S.h3, fontSize: 24 }}>Harbourview FIA or CapLock FIA?</h3>
               <p style={{ ...S.body, fontWeight: 600, color: '#0D1F4E', margin: '10px 0 16px' }}>Broader strategy choice—or greater predictability around the cap?</p>
               <p style={S.body}><strong>Harbourview FIA.</strong> A broader menu of crediting strategies provides more ways to structure the indexed allocation.</p>
               <p style={{ ...S.body, marginTop: 10 }}><strong>CapLock FIA.</strong> Selected Cap Rate Guarantee Strategies establish the applicable cap at issue and keep it unchanged for the full surrender-charge period.</p>
@@ -350,6 +356,7 @@ export default function ProfessionalsPage() {
             title="Get Oceanview updates for financial professionals."
             body="Receive product news, rate updates, educational resources and other information from Oceanview."
             cta="Sign Up for Updates"
+            headingStyle={{ fontSize: 'clamp(28px, 3vw, 43.2px)', lineHeight: 1.1 }}
             onClick={() => go('contact')}
           />
         </div>
@@ -357,7 +364,7 @@ export default function ProfessionalsPage() {
 
       <section className="ov-section" style={{ background: '#fff', paddingTop: 0 }}>
         <div className="ov-container">
-          <h2 style={{ ...S.h3, marginBottom: 16 }}>Important Information</h2>
+          <h2 style={{ ...S.h3, fontSize: 32, marginBottom: 16 }}>Important Information</h2>
           <div className="ov-disclosure-columns">
             {DISCLOSURES.map((p) => (
               <p key={p.slice(0, 40)} style={{ ...S.body, fontSize: 14, lineHeight: 1.65, marginBottom: 12 }}>{p}</p>

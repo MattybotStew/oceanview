@@ -15,7 +15,7 @@ const POST = {
     },
     "body": [
       "The pre-retirement window — roughly ages fifty-five to sixty-five — is when financial decisions have their greatest long-term impact. During accumulation, a market loss is uncomfortable but temporary; there are working years left to recover. But once the retirement date is in sight, every dollar of loss is a dollar of future income that cannot be replaced by working longer.",
-      "This is the moment to shift a portion of assets from pure growth to protected vehicles that will perform through retirement — not just to it. The goal is not to abandon growth entirely, but to build a floor beneath the portfolio so that sequence-of-returns risk cannot derail the plan in the critical early retirement years."
+      "This is the moment to shift a portion of assets from pure growth to protected vehicles that will perform through retirement — not just to it. The goal is not to abandon growth entirely, but to build a floor beneath a portion of retirement savings to help manage sequence-of returns risk in the critical early retirement year."
     ],
     "factsTitle": "Key Decisions in This Window",
     "facts": [
@@ -61,7 +61,7 @@ const POST = {
       "accent": "through retirement.",
       "after": ""
     },
-    "body": "Oceanview MYGAs and FIAs are purpose-built for the pre-retirement transition. A MYGA locks in today's competitive rates for the full contract term — providing a predictable accumulation base. An FIA provides principal-protected market-linked growth — so assets can still participate in upside while being shielded from downside, right when protection matters most.",
+    "body": "Oceanview MYGAs and FIAs are purpose-built for the pre-retirement transition. A Harbourview MYGA locks in a guaranteed interest rate for the selected guarantee period -- providing a predictable accumulation base. A FIA offers index-linked growth potential while protecting against losses caused by negative index performance, right when protection matters most.",
     "items": [
       "Harbourview MYGA: guaranteed rates for 3–10 years, competitive vs. CDs",
       "Harbourview FIA: zero-floor principal protection with index-linked growth",

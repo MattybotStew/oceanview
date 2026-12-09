@@ -70,16 +70,18 @@ export default function CompanyPage() {
     <main>
 
       {/* Hero */}
-      <PageHero
-        image="assets/local/about/hero-golf-men.webp"
-        eyebrow="Since 1987"
-        title="Retirement solutions designed for"
-        titleAccent="clarity and confidence."
-        subtitle="Guaranteed interest, flexible options, and growth potential — with principal protection at every step."
-        titleStyle={{ maxWidth: 640 }}
-        ctaPrimary="Learn More"
-        onPrimary={() => { document.getElementById("why-oceanview")?.scrollIntoView({ behavior: "smooth" }); }}
-      />
+      <div className="about-hero-match">
+        <PageHero
+          image="assets/local/about/hero-golf-men.webp"
+          eyebrow="Since 1987"
+          title="Retirement solutions designed for"
+          titleAccent="clarity and confidence."
+          subtitle="Guaranteed interest, flexible options, and growth potential — with principal protection at every step."
+          titleStyle={{ maxWidth: 640 }}
+          ctaPrimary="Learn More"
+          onPrimary={() => { document.getElementById("why-oceanview")?.scrollIntoView({ behavior: "smooth" }); }}
+        />
+      </div>
 
       {/* Why Oceanview — card left, photo right */}
       <section id="why-oceanview" style={{ background: "#fff", padding: "80px 0" }}>

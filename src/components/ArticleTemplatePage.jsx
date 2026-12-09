@@ -11,8 +11,8 @@ import { Eyebrow } from './common.jsx'
 // Each post passes its copy in `post`; styles are identical for every post of the same layout.
 
 const S = {
-  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
-  h2Light: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
+  h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#0D1F4E', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
+  h2Light: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', color: '#F2FCFF', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
   accent: { fontStyle: 'normal', color: '#70BABF' },
   accentLight: { fontStyle: 'normal', color: '#2494C1' },
   body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
@@ -120,7 +120,7 @@ function SeriesLayout({ post }) {
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>{post.series}</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
             {post.title}
           </h1>
           <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '54ch' }}>
@@ -221,10 +221,26 @@ function SeriesLayout({ post }) {
             titleAccent={post.cta.titleAccent}
             body={post.cta.body}
             cta="Explore Products"
+            headingStyle={{ fontSize: 'clamp(28px,3vw,43.2px)', lineHeight: 1.1 }}
             onClick={() => { window.location.hash = 'products' }}
           />
         </div>
       </section>
+
+      {post.hash === 'life-events' && (
+        <section style={{ background: '#fff', padding: '40px 0 60px' }}>
+          <div className="ov-container">
+            <p style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#0D1F4E', margin: '0 0 8px' }}>Important Information</p>
+            <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 12.5, lineHeight: 1.65, color: '#6B7280', margin: '0 0 8px', maxWidth: '88ch' }}>
+              This material is intended for general educational purposes and is not intended as individualized financial advice. Annuities are issued by Oceanview Life and Annuity Company. Guarantees are subject to the claims-paying ability of the issuing insurance company. Product features and availability may vary by state.
+            </p>
+            <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 12.5, lineHeight: 1.65, color: '#6B7280', margin: 0 }}>
+              Important Disclosures:{' '}
+              <a href="#disclaimers" style={{ color: '#2494C1', textDecoration: 'underline' }}>oceanviewlife.com/disclaimers/</a>
+            </p>
+          </div>
+        </section>
+      )}
     </main>
   )
 }

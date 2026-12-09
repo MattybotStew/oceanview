@@ -2,6 +2,25 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-09 (Remaining parity sweep: items 1–9 across 23 routes, 1440 / 390) — Antigravity (Gemini)
+
+**Ask:** Complete all 9 actionable remaining repo-to-local parity fixes (`#sales-tools`, `#professionals`, `#individuals`, `#life-events` + 4 LES + 4 RRS articles, `#brochures`, `#renewal-rates`, `#compliance-corner`, 8 minor pages, `#products` 390px polish, and shared `Footer`).
+
+**Done:**
+- **Assets imported (2 local WP images):** `public/assets/local/renewal-rates/{renewal-hero.png,renewal-resource.png}`. (Verified all 17 `fia-sales-tools` assets were already present in `public/assets/local/fia-sales-tools/`.)
+- **`SalesToolsPage.jsx`:** matched `69px` H1 and removed extra bottom `CTABanner` (`H: 5729→5386`).
+- **`ProfessionalsPage.jsx` & `IndividualsPage.jsx`:** matched H1 (`62px` / `57.6px` via `.ind-hero-match`), H2 (`43.2px`), H3 (`20px`/`22px`/`24px`), `Important Information` H2 (`32px`), and synced local rate-table disclaimers/term labels. Verified local `/individuals/` retains the footer signup.
+- **`LifeEventsPage.jsx`, `ArticleTemplatePage.jsx`, `LES*Page.jsx`:** matched `57.6px` H1, `43.2px` H2, `20px` card H3 across Life Events + all 8 LES/RRS articles; synced compliance-updated Life Events copy and added local's `Important Information` disclosure section under Life Events articles.
+- **`BrochuresPage.jsx`:** consolidated to local's 2 brochure bands (`Fixed Annuities` 3 cards + `Fixed Indexed Annuities` 2 cards), removing Horizon/Topsider placeholders & middle Flexibility band, and matched `57.6px` H1 / `43.2px` H2 / subtitle (`H: 3894→3276`).
+- **`RenewalRatesPage.jsx`:** wired local hero + resource preview photos, matched `57.6px` H1 / `43.2px` H2, merged `What It Shows` paragraph, and added local's cap-rate context disclosure.
+- **`ComplianceCornerPage.jsx` & `src/data/complianceCorner.js`:** matched `440px` hero height (`.cc-hero-match`), `64px` H1, and 9 issues across 2 volumes (`H: 4029→3461` vs local `3539`).
+- **Minor pages (`LegalPage.jsx`, `StateApprovalPage.jsx`, `AgentFAQsPage.jsx`, `AgentPortalPage.jsx`, `FAQPage.jsx`, `CompanyPage.jsx`, `tokens.css`):** matched desktop H1 sizes (`57.6px` / `63px`) and `x=140` / centered alignment via `.inner-hero-match` and `.about-hero-match`.
+- **`ProductsPage.jsx` (390px) & `Footer.jsx`:** matched `#products` CTA banner H2 (`clamp(30px,3vw,43.2px)`) and `≤600px` card/CTA spacing; updated `Footer` `Join Our Email List` heading to `clamp(28px,3vw,43.2px)` weight 400 and `linkList`/`linkItem` to `37.6px` link step (`ftH: 935→980` at 1440px).
+
+**Verified:** `npm run build` passes with **0 warnings**; Playwright sweep across all 23 routes at **1440px & 390px** (46 checks): `0` failures, `0` horizontal overflow, `0` broken images.
+
+**Remaining (decision/compliance-held only):** `#privacy` (Sep 2026 notice), `#disclaimers` (client cleanup), withheld numeric rate tables, and local WP verbatim typos (`"4 Artices"`, `"Anual"`, dark-card badge contrast, `#fia-overview` `"three products"` / lowercase card 1).
+
 ## 2026-12-09 (Insights, Client Resources, Blogs, Contact & loose ends vs local WP, 1440 / 390) — Antigravity (Gemini)
 
 **Ask:** Complete all three remaining repo-to-local parity batches (`#insights`, `#client-resources`, `#blog`, `#professional-blog`, `#contact`, `#retirement-risk`, `#harbourview-fia`, `#board`, `#newsroom`).

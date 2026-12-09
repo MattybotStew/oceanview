@@ -2285,18 +2285,32 @@ html, body { overflow-x: clip; }
   .fia-overview-page .fia-overview-bullet { font-size: 16px !important; line-height: 24px !important; }
 }
 
-/* Client Resources / Board / Newsroom hero alignment (match local WP) */
+/* Client Resources / Board / Newsroom / Inner pages hero alignment (match local WP) */
 @media (min-width: 721px) {
   .cr-hero-match .ov-hero-wrapper,
   .board-hero-match .ov-hero-wrapper,
-  .newsroom-hero-match .ov-hero-wrapper { padding: 0 20px; }
+  .newsroom-hero-match .ov-hero-wrapper,
+  .inner-hero-match .ov-hero-wrapper,
+  .about-hero-match .ov-hero-wrapper,
+  .cc-hero-match .ov-hero-wrapper { padding: 0 20px; }
   .cr-hero-match .ov-hero-card { height: 800px; }
+  .cc-hero-match .ov-hero-card { height: 440px; }
   .cr-hero-match .ov-hero-content,
   .board-hero-match .ov-hero-content,
-  .newsroom-hero-match .ov-hero-content { left: 120px; }
+  .newsroom-hero-match .ov-hero-content,
+  .inner-hero-match .ov-hero-content,
+  .about-hero-match .ov-hero-content,
+  .cc-hero-match .ov-hero-content { left: 120px; }
   .cr-hero-match .ov-hero-title,
   .board-hero-match .ov-hero-title,
-  .newsroom-hero-match .ov-hero-title { font-size: 57.6px !important; line-height: 1.1 !important; }
+  .newsroom-hero-match .ov-hero-title,
+  .inner-hero-match .ov-hero-title,
+  .ind-hero-match .ov-hero-title { font-size: 57.6px !important; line-height: 1.1 !important; }
+  .cc-hero-match .ov-hero-title { font-size: 64px !important; line-height: 1.08 !important; }
+}
+@media (max-width: 600px) {
+  .prd-cta-section .ov-container > div { padding: 48px 28px !important; gap: 32px !important; }
+  .prd-cards-grid > div > div { padding: 28px 24px 32px !important; gap: 18px !important; }
 }
 .cr-brochure-grid {
   display: grid;

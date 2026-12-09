@@ -538,12 +538,12 @@ export default function ProductsPage({ navVariant = "default" }) {
       </section>
 
       {/* ══ CTA ══════════════════════════════════════════════════════════ */}
-      <section className="ov-section" style={{ background: "#fff" }}>
+      <section className="ov-section prd-cta-section" style={{ background: "#fff" }}>
         <div className="ov-container">
           <CTABanner
             title="Find the right annuity"
             titleAccent="for your clients."
-            headingStyle={{ letterSpacing: "-0.504px" }}
+            headingStyle={{ fontSize: "clamp(30px, 3vw, 43.2px)", lineHeight: 1.1, letterSpacing: "-0.504px" }}
             accentStyle={{ letterSpacing: "-0.504px" }}
             body="Our team can help you match the right product to your client's retirement timeline, risk profile, and income goals."
             cta="Contact Sales"
