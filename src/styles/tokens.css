@@ -1398,10 +1398,10 @@ a { color: inherit; text-decoration: none; }
   margin: 0 0 16px;
 }
 .home-v2-page .home-v2-card-title--bold {
-  font-weight: 800;
+  font-weight: 400;
   font-size: 22px;
 }
-.home-v2-page .home-v2-card-title--dark { color: #F2FCFF; }
+.home-v2-page .home-v2-card-title--dark { color: #F2FCFF; letter-spacing: -0.025em; }
 .home-v2-page .home-v2-card-title--resource {
   font-weight: 400;
   font-size: 20px;
@@ -1409,6 +1409,8 @@ a { color: inherit; text-decoration: none; }
 .home-v2-page .home-v2-card-title--pillar {
   font-size: 19px;
   margin-bottom: 0;
+  color: #0D1F4E;
+  letter-spacing: -0.025em;
 }
 
 .home-v2-page .home-v2-card-body {
