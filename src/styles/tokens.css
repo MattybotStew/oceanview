@@ -752,6 +752,12 @@ a { color: inherit; text-decoration: none; }
 .pdt-levelcap .pdt-compare-title,
 .pdt-levelcap .pdt-key-features,
 .pdt-levelcap .pdt-table-year { line-height: 30px !important; }
+.pdt-levelcap .pdt-compare-title { line-height: 30px !important; }
+@media (max-width: 600px) {
+  .pdt-eyebrow-flag, .pdt-levelcap .pdt-eyebrow-flag { line-height: 24px !important; }
+  .pdt-box-heading { font-size: 32px !important; line-height: 36.8px !important; letter-spacing: -0.64px !important; }
+  .pdt-box-heading--decision { font-size: 26px !important; line-height: 29.9px !important; letter-spacing: -0.52px !important; }
+}
 
 /* ─── Blog Article ───────────────────────────────────────────── */
 @media (max-width: 900px) {

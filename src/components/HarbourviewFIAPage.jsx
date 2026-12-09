@@ -17,6 +17,7 @@ const PRODUCT = {
   currentRates: {
     eyebrow: "Current rates",
     heading: "Current Harbourview FIA Rates",
+    defaultTerm: "7-Year",
     sub: "See today’s interest-crediting opportunities. The cap is the maximum indexed interest that may be credited for the applicable strategy and crediting period. It is not a guaranteed rate of return. Indexed interest depends on index performance and contract terms.",
     terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
     rate: "X.XX%",

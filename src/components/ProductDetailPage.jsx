@@ -90,7 +90,7 @@ function SurrenderScheduleTable({ terms, rows }) {
         <div style={{ display: 'grid', gridTemplateColumns: `60px ${terms.map(() => `${colW}px`).join(' ')}`, background: 'var(--ov-navy-1000)', padding: '0 24px', borderRadius: '12px 12px 0 0' }}>
           <div className="pdt-table-year" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.45)', padding: '14px 0' }}>Year</div>
           {terms.map(t => (
-            <div key={t} style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.75)', padding: '14px 0', textAlign: 'center' }}>{t}</div>
+            <div key={t} className="pdt-table-year" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.44px', textTransform: 'uppercase', color: 'rgba(242,252,255,.75)', padding: '14px 0', textAlign: 'center' }}>{t}</div>
           ))}
         </div>
         {/* Data rows */}
@@ -142,7 +142,7 @@ function DownloadRow({ title, sub }) {
 // ── Rate Guarantee (MYGA) ─────────────────────────────────────────────────────
 function CurrentRatesBlock({ currentRates }) {
   const terms = currentRates.terms || []
-  const [term, setTerm] = useState(terms[0] || '')
+  const [term, setTerm] = useState(currentRates.defaultTerm || terms[0] || '')
   const rate = (currentRates.ratesByTerm && currentRates.ratesByTerm[term]) || currentRates.rate
   return (
     <>
@@ -195,7 +195,7 @@ function ExampleSection({ simpleExample }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }} className="lpl-pillars-grid">
         {simpleExample.scenarios.map(s => (
           <div key={s.title} style={{ ...S.card, padding: '20px 22px' }}>
-            <div style={{ ...S.itemTitle, marginBottom: 8 }}>{s.title}</div>
+            <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 8 }}>{s.title}</div>
             <p style={S.itemBody}>{s.body}</p>
           </div>
         ))}
@@ -566,7 +566,7 @@ export default function ProductDetailPage({ product }) {
                   <SectionHead eyebrow={whyGuaranteedCap.eyebrow} heading={whyGuaranteedCap.heading} sub={whyGuaranteedCap.sub} />
                   {whyGuaranteedCap.worthExploring && (
                     <div style={{ ...S.card, padding: '24px 28px' }}>
-                      <div style={{ ...S.itemTitle, marginBottom: 6 }}>{whyGuaranteedCap.worthExploring.heading}</div>
+                      <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 6 }}>{whyGuaranteedCap.worthExploring.heading}</div>
                       {whyGuaranteedCap.worthExploring.intro && (
                         <p style={{ ...S.itemBody, margin: '0 0 8px' }}>{whyGuaranteedCap.worthExploring.intro}</p>
                       )}
@@ -584,12 +584,12 @@ export default function ProductDetailPage({ product }) {
                     <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#8B6F00', marginBottom: 10 }}>
                       {capDistinction.complianceLabel || 'Important distinction'}
                     </div>
-                    <h2 style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
+                    <h2 className="pdt-box-heading" style={{ ...S.sectionH2, marginBottom: 12 }}>{capDistinction.heading}</h2>
                     <p style={{ ...S.itemBody, color: '#0D1F4E', margin: '0 0 20px' }}>{capDistinction.body}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 20 }} className="lpl-pillars-grid">
                       {[capDistinction.protection, capDistinction.tradeoff].map(col => (
                         <div key={col.title} style={{ background: '#fff', border: '1px solid rgba(139,111,0,.35)', borderRadius: 10, padding: '18px 20px' }}>
-                          <div style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
+                          <div className="pdt-compare-title" style={{ ...S.itemTitle, marginBottom: 8 }}>{col.title}</div>
                           <p style={S.itemBody}>{col.body}</p>
                         </div>
                       ))}
@@ -604,7 +604,7 @@ export default function ProductDetailPage({ product }) {
                     <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
                       {allocationWarning.eyebrow || 'Allocation warning'}
                     </div>
-                    <h2 style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{allocationWarning.heading}</h2>
+                    <h2 className="pdt-box-heading pdt-box-heading--decision" style={{ ...S.sectionH2, fontSize: 'clamp(20px,2vw,26px)' }}>{allocationWarning.heading}</h2>
                     <p style={{ ...S.itemBody, color: '#0D1F4E', margin: '12px 0 0' }}>{allocationWarning.body}</p>
                     {allocationWarning.questions && (
                       <ul style={{ margin: '16px 0 0', paddingLeft: 18 }}>
@@ -804,7 +804,7 @@ export default function ProductDetailPage({ product }) {
             title={cta.heading}
             body={cta.sub}
             cta={cta.buttonLabel}
-            headingStyle={{ fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', letterSpacing: '-0.025em' }}
+            headingStyle={product.ctaHeadingStyle || { fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', letterSpacing: '-0.025em' }}
             onClick={() => { window.location.hash = 'contact'; }}
           />
         </div>

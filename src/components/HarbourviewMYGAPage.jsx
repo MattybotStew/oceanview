@@ -39,6 +39,7 @@ const PRODUCT = {
   currentRates: {
     eyebrow: "Current rates",
     heading: "Current Harbourview MYGA Rates",
+    defaultTerm: "5-Year",
     sub: "Lock in a guaranteed rate for a defined period.",
     terms: ["2-Year", "3-Year", "4-Year", "5-Year", "6-Year", "7-Year", "10-Year"],
     rate: "X.XX%",

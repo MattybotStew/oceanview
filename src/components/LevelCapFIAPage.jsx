@@ -1,6 +1,7 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  ctaHeadingStyle: { fontWeight: 400 },
   category: "Fixed Indexed Annuity",
   categoryShort: "LevelCap™ FIA",
   name: "Oceanview LevelCap™ Fixed Indexed Annuity",
