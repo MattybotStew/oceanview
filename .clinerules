@@ -822,3 +822,10 @@ Created 8 new detail page components in `src/components/`:
 - **Footer.jsx** — added "Financial Professional Blog" → `#blog` to the Insights column, and "Product Brochures" → `#downloads` to the Client Resources column (distinct from the existing "Downloads" link, which points to the Client Resources page's Downloads *tab* — `#downloads` is the dedicated `DownloadsPage.jsx` with the actual brochure/spec-sheet library).
 - Verified via Playwright (dev server): ticker shows timestamp + arrows with no console errors; Professionals popup opens with all 4 links and closes correctly; "Explore Rates" chip navigates to `#client-resources?tab=rates`; `#fia-overview` renders with correct page title and no console errors; footer shows both new links.
 - Build verified clean throughout (`npm run build`, final pass: no errors).
+
+## Horizon MYGA style parity with local (2026-12-08, Claude Code)
+
+- **HorizonMYGAPage.jsx** — same per-page style hooks as the six product pages. "Nursing Home Confinement No Charge" and "Life with 10-Year Period Certain" get `titleStyle: { lineHeight: "23.1px" }`; `incomeOptions.disclaimerStyle` = 12px / 19.2px; new `rateGuarantee.rateNoteStyle` = 12px / 19.2px / `#9CA3AF`.
+- **ProductDetailPage.jsx** — the rate-guarantee note `<p>` now spreads `...rateGuarantee.rateNoteStyle` (optional, default unchanged). Only pages that define it are affected.
+- Verified with `full3.cjs` at 1440 and 390: 90 matched, no text-style differences except the sidebar active state (`Income payment options`), which is left as an artifact.
+- Rate figures were not added. Horizon rate copy is unchanged.

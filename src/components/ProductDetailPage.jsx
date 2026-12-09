@@ -299,7 +299,7 @@ function RateGuaranteeSection({ rateGuarantee }) {
             <circle cx="8" cy="8" r="7" stroke="#2494C1" strokeOpacity="0.5"/>
             <path d="M8 5v4M8 11v.5" stroke="#2494C1" strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: '#1A7FAA', lineHeight: 1.6, margin: 0 }}>{rateGuarantee.rateNote}</p>
+          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: '#1A7FAA', lineHeight: 1.6, margin: 0, ...rateGuarantee.rateNoteStyle }}>{rateGuarantee.rateNote}</p>
         </div>
       )}
     </>

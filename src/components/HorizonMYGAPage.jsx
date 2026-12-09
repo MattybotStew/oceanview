@@ -42,6 +42,7 @@ const PRODUCT = {
       "Interest compounds annually, accelerating tax-deferred growth over the term",
     ],
     rateNote: "Current declared rates vary and are subject to change at time of application. Contact your financial professional or the Oceanview sales team for today's rates.",
+    rateNoteStyle: { fontSize: 12, color: "#9CA3AF", lineHeight: "19.2px" },
   },
 
   keyTerms: {
@@ -87,7 +88,7 @@ const PRODUCT = {
     heading: "Built-in benefit provisions",
     sub: "The following riders are included at no additional charge, activated after the first contract anniversary.",
     items: [
-      { title: "Nursing Home Confinement No Charge", body: "After the first contract anniversary, if the contract owner is confined to a nursing home for at least 90 consecutive days (or 90 days with no more than a 6-month break), any applicable MVA or surrender charges are waived on any withdrawal. Confinement must be medically necessary and prescribed by a qualified physician." },
+      { title: "Nursing Home Confinement No Charge", titleStyle: { lineHeight: "23.1px" }, body: "After the first contract anniversary, if the contract owner is confined to a nursing home for at least 90 consecutive days (or 90 days with no more than a 6-month break), any applicable MVA or surrender charges are waived on any withdrawal. Confinement must be medically necessary and prescribed by a qualified physician." },
       { title: "Terminal Illness No Charge",         body: "After the first contract anniversary, if the contract owner is terminally ill and not expected to live more than 12 months, any applicable MVA and surrender charges are waived on any withdrawal. Terminal illness must be diagnosed by a qualified physician after the contract's issue date." },
     ],
     footnote: "*Waiver of surrender and MVA charges based on final review of claim.",
@@ -112,10 +113,11 @@ const PRODUCT = {
     sub: "The Horizon MYGA can provide an income stream for a term of your choosing, including for the rest of your life.",
     items: [
       { title: "Life Only",                       body: "Equal monthly payments for the annuitant's remaining lifetime. Payments end with the payment due just before the annuitant's death." },
-      { title: "Life with 10-Year Period Certain", body: "Equal monthly payments for the greater of 120 months or the annuitant's remaining lifetime — ensuring at least 10 years of payments regardless of when the annuitant passes." },
+      { title: "Life with 10-Year Period Certain", titleStyle: { lineHeight: "23.1px" }, body: "Equal monthly payments for the greater of 120 months or the annuitant's remaining lifetime — ensuring at least 10 years of payments regardless of when the annuitant passes." },
       { title: "Joint and Last Survivor",          body: "Payments continue during the lifetime of the annuitant and a designated second person. If both pass within 120 monthly periods of payments beginning, the remaining guaranteed payments continue to the beneficiary." },
     ],
     disclaimer: "*Once annuity payments have begun, no changes can be made. Product features and availability may vary by state. ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY FDIC OR NCUA/NCUSIF. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. NOT INSURED BY ANY FEDERAL GOVERNMENT AGENCY. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM-PAYING ABILITY OF THE ISSUING INSURANCE COMPANY. Oceanview Life and Annuity Company, 1331 17th St., Suite 1050, Denver, CO 80202. © 2026 Oceanview Life and Annuity Company. All Rights Reserved.",
+    disclaimerStyle: { fontSize: 12, lineHeight: "19.2px" },
   },
 
   cta: {
