@@ -673,7 +673,7 @@ export default function ProductDetailPage({ product }) {
 
               {allocationWarning && (
                 <section id="pdt-allocation-warning" style={{ scrollMarginTop: 160 }}>
-                  <div style={{ borderLeft: '4px solid #B45309', background: '#FFF7ED', borderRadius: 12, padding: '24px 28px', border: '1px solid rgba(180,83,9,.35)', borderLeftWidth: 4 }}>
+                  <div style={{ background: '#FFF7ED', borderRadius: 12, padding: '24px 28px', border: '1px solid rgba(180,83,9,.35)' }}>
                     <div className="pdt-eyebrow-flag" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '1.2px', textTransform: 'uppercase', color: '#B45309', marginBottom: 8 }}>
                       {allocationWarning.eyebrow || 'Allocation warning'}
                     </div>

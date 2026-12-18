@@ -359,7 +359,7 @@ export default function ProtectionForWhatsNextPage() {
                   <p style={{ fontFamily: 'var(--ov-ff-display)', fontSize: 17, fontStyle: 'italic', color: '#1A3070', lineHeight: 1.55, margin: '0 0 14px' }}>
                     &ldquo;{q.question}&rdquo;
                   </p>
-                  <div style={{ background: 'rgba(112,186,191,0.14)', borderLeft: '3px solid #2494C1', borderRadius: 8, padding: '12px 16px', marginBottom: 12 }}>
+                  <div style={{ background: 'rgba(112,186,191,0.14)', border: '1px solid rgba(36,148,193,.35)', borderRadius: 8, padding: '12px 16px', marginBottom: 12 }}>
                     <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.1px', textTransform: 'uppercase', color: '#2494C1', display: 'block', marginBottom: 4 }}>
                       Clarify with
                     </span>
@@ -404,12 +404,12 @@ export default function ProtectionForWhatsNextPage() {
                 Suggested transition
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <div style={{ background: '#fff', border: '1px solid rgba(112,186,191,.25)', borderLeft: '3px solid #2494C1', borderRadius: 10, padding: '14px 18px' }}>
+                <div style={{ background: '#fff', border: '1px solid rgba(36,148,193,.35)', borderRadius: 10, padding: '14px 18px' }}>
                   <p style={{ fontFamily: 'var(--ov-ff-display)', fontSize: 16, fontStyle: 'italic', color: '#0D1F4E', lineHeight: 1.6, margin: 0 }}>
                     &ldquo;What I am hearing is that protecting <em style={{ color: '#2494C1' }}>[priority]</em> is especially important to you. Is that accurate?&rdquo;
                   </p>
                 </div>
-                <div style={{ background: '#fff', border: '1px solid rgba(112,186,191,.25)', borderLeft: '3px solid #2494C1', borderRadius: 10, padding: '14px 18px' }}>
+                <div style={{ background: '#fff', border: '1px solid rgba(36,148,193,.35)', borderRadius: 10, padding: '14px 18px' }}>
                   <p style={{ fontFamily: 'var(--ov-ff-display)', fontSize: 16, fontStyle: 'italic', color: '#0D1F4E', lineHeight: 1.6, margin: 0 }}>
                     &ldquo;Would it be helpful to compare a few strategies designed to address that concern?&rdquo;
                   </p>

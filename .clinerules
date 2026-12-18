@@ -5,7 +5,53 @@
 
 ## Current Session State
 
-**Last Updated:** 2026-12-09 (Antigravity / Gemini — **Figma `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`): Product Detail component library + all 6 core product pages (`1440 / 1024 / 390`) built**:
+**Last Updated:** 2026-12-18 (Antigravity / Gemini — **Repo working tree cleanup & commit**: untracked 3 boilerplate subdirectory `AGENTS.md` files and added `**/AGENTS.md` + `!/AGENTS.md` to `.gitignore` (a local watcher recreates subdirectory template `AGENTS.md` files under `~/Developer`), committed callout-box border refinements on `ProductDetailPage.jsx` & `ProtectionForWhatsNextPage.jsx`, refreshed `docs/parity/content-1440.json`, and logged the Dec 9 Figma `OceanView Master` Row 2–4 work; left `docs/Oceanview LPL Landing Page LevelCap addition red copy.docx` untracked pending review. Verified `npm run build` passes cleanly).
+Prior — 2026-12-09 (Antigravity / Gemini — **Figma `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`): Row 3 (`y = 37,000`) Audiences & Financial Professionals (30 artboards) + Row 4 (`y = 54,500`) Utility & Legal (15 artboards) built — 45 responsive artboards (`1440 / 1024 / 390`) complete**):
+- Uploaded 32 real local photographs (Individuals, Sales Tools hero + 16 brochure previews, Agent Portal, Agent FAQs, Renewal Rates, Compliance Corner, Cetera, LPL, FAQ) via `figma.createImage`.
+- **Row 3 (`y = 37,000`, `x = 0 → 34,340`, `200px` gaps)** on `Design` (`1:588`) — **30 responsive artboards** (10 pages × `1440 / 1024 / 390`):
+  - `Individuals` (`33:34377`, `33:34924`, `33:35447`) — keeps inline + dark footer signup, 4 live rate tables
+  - `Financial Professionals` (`33:37960`, `33:38673`, `33:39364`) — 5 live rate tables, comparisons, 5-step framework, disclosures
+  - `Sales Tools` (`33:40006`, `33:40253`, `33:40476`) — all 16 brochure preview cards with real local thumbnails
+  - `Agent Portal` (`33:40707`, `33:40870`, `33:41009`) — centered sign-in card + 3 feature cards
+  - `Agent FAQs` (`33:41150`, `33:41413`, `33:41652`) — 10 category accordions (first expanded) + 3 contact cards
+  - `State Approval` (`33:41893`, `33:43109`, `33:44093`) — navy summary strip + full 51-row (50 states + DC) approval table
+  - `Renewal Rates` (`33:44765`, `33:45015`, `33:45241`) — `98.2%` / `10.8%` stats, 3-step navy process, resource split
+  - `Compliance Corner` (`33:45471`, `33:45719`, `33:45943`) — intro cards + 9 newsletter issues across Vol 1 & Vol 2
+  - `Cetera` (`33:46175`, `33:46555`, `33:46911`) & `LPL` (`33:47273`, `33:47661`, `33:48025`) — PartnerMicrosite layout (utility bar, compact hero, LPL LevelCap launch band, 3 withheld rate-sheet cards, 3 alternating navy product stories, resources/doc lists, AM Best proof card, NFG/Cetera or Simplicity support panels, disclosures, footer WITHOUT signup)
+- **Row 4 (`y = 54,500`, `x = 0 → 17,070`, `200px` gaps)** cleanly 2,061px below Row 3's tallest frame (`Financial Professionals — 390` bottom `52,439`) — **15 responsive artboards** (5 pages × `1440 / 1024 / 390`):
+  - `FAQ` (`34:48395`, `34:48569`, `34:48719`)
+  - `Disclaimers` (`34:48869`, `34:49046`, `34:49199`)
+  - `Privacy Notice` (`34:49352`, `34:49552`, `34:49728`)
+  - `Terms of Use` (`34:49904`, `34:50140`, `34:50352`)
+  - `Accessibility` (`34:50564`, `34:50772`, `34:50956`)
+- Verified automated structural QA across all 45 artboards (fixed 9 tablet/mobile text-link wrap overflows → `0` remaining issues) and visually inspected 10 exported PNGs (`Individuals`, `Financial Professionals`, `Sales Tools`, `State Approval`, `Renewal Rates`, `Cetera 1440 & 390`, `LPL`, `FAQ`, `Disclaimers`). Total on `Design` (`1:588`): **146 responsive artboards** across 4 clean rows (all core sections complete; only optional secondary product/strategy pages remain: `Horizon MYGA`, `LevelCap FIA`, `Topsider FIA`, `S&P 500 / Russell 2000 / Nasdaq-100 / MSCI World` strategies, plus remaining 6 RRS/LES articles if desired).
+Prior — **Figma `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`): Row 2 (`y = 23,500`) Insights, Blogs, Campaigns & Article Templates — 4 components + 36 responsive artboards (`1440 / 1024 / 390`) built**):
+- Added **`Insights`** section (`30:25626`) on `Components` (`y=18,400`) with 4 variable-bound components (`Insights / Category Filter Pill` [Default/Active], `Insights / Article Card` [With Image / Text Only], `Insights / Stat Card`, `Insights / Resource Org Card`). Uploaded all 36 local Insights/Campaign/Blog photographs via `figma.createImage`.
+- Started **Row 2** cleanly below Row 1's tallest frame (`21,795px`) at **`y = 23,500`, `x = 0 → 41,248`** on `Design` (`1:588`) with **36 responsive artboards** (12 pages × `1440 / 1024 / 390`, `200px` gaps):
+  - `Insights` (`31:25659`, `31:25915`, `31:26150`)
+  - `Retirement Risk` (`31:26388`, `31:26654`, `31:26896`)
+  - `Life Events` (`31:27140`, `31:27421`, `31:27678`)
+  - `Blog` (`31:27937`, `31:28230`, `31:28501`)
+  - `Professional Blog` (`31:28778`, `31:28994`, `31:29187`)
+  - `Protection for What's Next` (`31:29383`, `31:29718`, `31:30029`)
+  - `National Senior Games` (`31:30340`, `31:30554`, `31:30744`) — inline email form, no duplicate dark footer signup
+  - `Pickleball` (`31:30934`, `31:31149`, `31:31340`)
+  - `Alzheimer's Awareness` (`31:31531`, `31:31873`, `31:32192`) — inline email form, no duplicate dark footer signup
+  - `RRS — Market Risk` (`31:32521`, `31:32757`, `31:32969`), `LES — Approaching Retirement` (`31:33181`, `31:33421`, `31:33637`), `Blog Article` (`31:33853`, `31:34029`, `31:34181`)
+- Verified structural QA across all 36 frames (`0` issues) and visually inspected 6 exported 1440px PNGs (`Insights`, `Retirement Risk`, `Blog`, `Protection for What's Next`, `National Senior Games`, `Blog Article`). Next section: **Audiences & Financial Professionals** (`Individuals`, `Financial Professionals`, `Sales Tools`, `Agent Portal`, `Agent FAQs`, `State Approval`, `Renewal Rates`, `Compliance Corner`, `Cetera`, `LPL`) + **Utility / Legal**.
+Prior — **Figma `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`): Client Resources section — 7 components + 21 responsive artboards (`1440 / 1024 / 390`) built**):
+- Added **`Client Resources`** section (`23:15386`) on `Components` (`y=16,200`) with 7 reusable variable-bound components (`Resource / Section Tab`, `Resource / Service Pill`, `Rates / Jump Pill`, `Resource / Brochure Card` [White/Tint/Dark], `Resource / Highlight Card`, `Resource / Glossary Item`, `Contact / Department Card`) using `PP Editorial New` & `PP Mori` (`Regular` / `Semibold`).
+- Built **21 responsive artboards** (`1440 / 1024 / 390`, `200px` gaps from `x=50,844 → 74,822`) on `Design` (`1:588`) right after `FIA Overview — 390`:
+  - `Client Resources` (`24:15439`, `24:15907`, `24:16351`) — real hero photo, 5-tab sticky bar, 10 brochures, 2 app packets, 25 service form pills, 3 comparisons, search + A–Z + 12 glossary terms, 2 case study/white paper cards, CTA, footer.
+  - `Rates` (`24:16800`, `24:17243`, `24:17662`) — editorial hero, Jump-to bar, 3 MYGA band tables + 2 FIA grouped strategy tables with exact `ratesPage.js` values, dark navy Rate Updates band, disclosures, footer.
+  - `Brochures` (`24:18081`, `24:18298`, `24:18491`) — centered hero, 4-tab bar, MYGA (tinted) + FIA (dark navy) brochure bands, CTA, footer.
+  - `Contact` (`24:18683`, `24:18898`, `24:19089`) — centered hero, 3 Department Contacts cards, dark navy 2-col General Inquiry + 2-step form card, footer.
+  - `How Oceanview MYGAs Compare` (`24:19280`, `24:19595`, `24:19886`) — real photo hero, 3 carrier rate tables with Oceanview teal rows, considerations, dark navy Next Step, disclosures, footer.
+  - `Harbourview vs CurrentRate MYGA` (`24:20174`, `26:23164`, `26:23668`) & `CapLock vs Harbourview FIA` (`26:24173`, `26:24673`, `26:25149`) — compact `460px` photo heroes + all 14 comparison bands verbatim from `src/data/comparisons.js`.
+- Verified structural audit (0 `FIXED 100px` frames, 0 narrow-wrapped text) and visually inspected exported PNGs (`Client Resources`, `Rates`, `Brochures`, `Contact 1440 & 390`, `How Oceanview MYGAs Compare`, `CapLock vs Harbourview FIA`); caught and fixed vertical-hug height on `Contact / Department Card`. Next nav section: **Insights**.
+Prior — **Figma `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`): Fixed skinny `Section Head` width across all 15 product detail frames**):
+- Fixed **261 `Section Head` frames** across all 5 product detail pages × 3 breakpoints (`1440 / 1024 / 390`: `Harbourview MYGA`, `CurrentRate MYGA`, `Sky Harbourview MYGA`, `Harbourview FIA`, `CapLock FIA`) on `Design` (`1:588`) — they had `layoutSizingHorizontal = "FIXED"` at `100px` width (and `clipsContent = true`). Set all to `FILL` + `clipsContent = false`, restoring full column width (`904px` / `724px` / `358px`) and reducing frame heights by `3,147px–11,993px` (e.g., `Harbourview MYGA — 1440`: `18,403 → 11,448`, `Harbourview FIA — 1440`: `26,162 → 14,169`). Also fixed 1 overflowing mobile eyebrow (`21:15162`) on `FIA Overview — 390` (`363 → 358px`). Verified zero remaining narrow/clipped anomalies and visually verified exported PNGs.
+Prior — **Figma `OceanView Master` (`YWbg8kcKxOgiI0BetMlCyq`): Product Detail component library + all 6 core product pages (`1440 / 1024 / 390`) built**:
 - Connected to Figma Desktop Bridge via `figma-console-mcp` (port `9225`, local `PP Editorial New` & `PP Mori` fonts).
 - Added **`Product Detail`** section on `Components` (`y=14,000`) with 7 new component sets/components (`Product / Stat Cell`, `Product / Sidebar Nav Item`, `Product / Term Row`, `Product / Definition Item`, `Product / Resource Row`, `Product / Rate Tab`, `Product / Strategy Row`) bound to `OceanView Master` variables. Also set `CTA / Banner` (`6:4488`, `6:4497`) left copy column to `FILL` so long CTA button labels never overflow.
 - Built **18 responsive frames** (`1440 / 1024 / 390`, `200px` gaps from `x=30,120 → 50,644`) on `Design` (`1:588`) right after `Products — 390`:

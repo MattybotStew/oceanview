@@ -17,3 +17,7 @@ src/figma/
 
 # QA screenshots (local review artifacts)
 .review-shots/
+
+# auto-generated subdirectory AGENTS.md templates (keep root AGENTS.md tracked)
+**/AGENTS.md
+!/AGENTS.md
