@@ -9,14 +9,14 @@ Shared session log for all AI agents. Newest entries at the top.
 **Done:**
 - Reviewed repo (`homepage-ambest-disclosure`, 63 commits ahead of `origin/main`) and Local WP (`~/Local Sites/oceanview/`, live on `https://oceanview.local/`, with Dec 9–14 theme updates to `header.php` `hide_main_nav`, `inc/shared-rates*.php` gate removal, and 372KB `oceanview-wpbakery.css`).
 - Untracked 3 accidentally-committed boilerplate subdirectory `AGENTS.md` files (`docs/parity/AGENTS.md`, `public/assets/local/AGENTS.md`, `src/data/localPages/AGENTS.md`) and added `**/AGENTS.md` + `!/AGENTS.md` to `.gitignore` because a local macOS/opencode watcher immediately regenerates subdirectory template `AGENTS.md` files under `~/Developer`. Root `AGENTS.md` remains tracked.
-- Committed the callout-box border tweaks (`ProductDetailPage.jsx`, `ProtectionForWhatsNextPage.jsx`), refreshed `docs/parity/content-1440.json`, and the Dec 9 Figma `OceanView Master` Row 2–4 `.clinerules`/`JOURNAL.md` updates.
+- Committed the callout-box border tweaks (`ProductDetailPage.jsx`, `ProtectionForWhatsNextPage.jsx`), refreshed `docs/parity/content-1440.json`, `docs/Oceanview LPL Landing Page LevelCap addition red copy.docx`, and updated Local WP path (`~/Local Sites/ocean/` → `~/Local Sites/oceanview/`) in `AGENTS.md`, `LOCAL_OCEAN_WP_PLAN.md`, and `docs/LOCAL_OCEAN_WP_PLAN.md`.
+- Pushed `homepage-ambest-disclosure`, fast-forwarded `main`, and merged `homepage-ambest-disclosure` into `main`.
+- Audited Local WP theme diff (Dec 8 backup vs live Dec 9–14 Local files) for staging promotion review.
 
-**Verified:** `npm run build` passes cleanly (0 errors); `git status` shows only the untouched `.docx` file.
+**Verified:** `npm run build` passes cleanly (0 errors); working tree clean and synced with `origin`.
 
 **Loose ends:**
-- `docs/Oceanview LPL Landing Page LevelCap addition red copy.docx` left untracked in `docs/`.
-- Branch `homepage-ambest-disclosure` still needs merge/PR into `main` (and local `main` fast-forward).
-- Decide whether Dec 9–14 Local WP theme updates should be promoted to WPE staging and update `AGENTS.md` path (`~/Local Sites/ocean/` → `oceanview`).
+- Decide whether to SFTP-promote the Dec 9–14 Local WP theme updates (`header.php`, `inc/shared-rates*.php`, `oceanview-wpbakery.css`, built JS/CSS) to WPE staging.
 
 ## 2026-12-09 (Figma `OceanView Master`: Row 3 Audiences & Professionals + Row 4 Utility & Legal — 15 pages × 1440/1024/390) — Antigravity (Gemini)
 

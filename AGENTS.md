@@ -45,7 +45,7 @@ Open via URL/hash only. Do not “fix” by adding nav links unless stakeholders
 | Reference | Role |
 |-----------|------|
 | **React prototype** — `npm run dev`, hash routes (`#home`, `#products`, …) | Default UI truth |
-| **Local WP `ocean`** — `~/Local Sites/ocean/app/public/` | Build & verify before SFTP |
+| **Local WP `oceanview`** — `~/Local Sites/oceanview/app/public/` (`https://oceanview.local/`) | Build & verify before SFTP |
 | **Ticker on WP** | **Stays** — 32px strip + 72px nav = **104px** stack; collapses on scroll (→ 73px). Prototype has **no ticker** (72px only). **Do not remove** the ticker to match Figma/prototype. |
 
 **Theme on Local/staging:** `oceanviewlife` at `wp-content/themes/oceanviewlife/` (top-level — **not** `x-child` / `x`). WP does **not** auto-sync from this git repo; theme mirrors live in `docs/wpbakery/`.
@@ -67,7 +67,7 @@ Open via URL/hash only. Do not “fix” by adding nav links unless stakeholders
 
 | Phase | Status | What |
 |-------|--------|------|
-| **0** — Local ready | ✅ | Pull WPE **Stg** (files + DB); permalinks save; site = `ocean` |
+| **0** — Local ready | ✅ | Pull WPE **Stg** (files + DB); permalinks save; site = `oceanview` |
 | **1** — Global chrome + type (**Q0**) | ✅ **live on staging, verified 2026-10-21** | One appended CSS block. No PHP, no new file, no new enqueue, no DB push |
 | **2** — Page builder | **Next** | P0 Products + Home; P1 Contact + Blog — needs WPBakery admin |
 | **3** — Production | ⚠️ **not a CSS append** | Prod still runs the **legacy** theme — see "Production" below |
@@ -190,7 +190,7 @@ Newsroom / FAQ on the board = WP-only duplicates (no prototype column).
 
 ```text
 Read AGENTS.md “Master plan — WordPress vs prototype”, docs/LOCAL_OCEAN_WP_PLAN.md, docs/DESIGN_QA_WP_HANDOFF.md.
-Local root: ~/Local Sites/ocean/app/public/  Theme: oceanviewlife
+Local root: ~/Local Sites/oceanview/app/public/  Theme: oceanviewlife
 Phase 1 (Q0) is LIVE on WPE staging and verified — next: Phase 2 WPBakery (Products nav, Contact tabs, Blog grid, Home bands).
 Compare to npm run dev (hash routes). Ticker stays on WP (104px stack). UI only, not copy.
 ```
