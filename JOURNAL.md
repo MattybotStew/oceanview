@@ -13,11 +13,13 @@ Shared session log for all AI agents. Newest entries at the top.
 - Pushed `homepage-ambest-disclosure`, fast-forwarded `main`, and merged `homepage-ambest-disclosure` into `main`.
 - Audited Local WP theme diff vs live WPE staging: confirmed `oceanview-wpbakery.css` (372,582 bytes, SHA-1 `50298a02…`), `header.php` (`hide_main_nav`), and compiled `library/dist/` assets are already in sync between Local and staging — no SFTP push needed.
 - Repo hygiene: configured global git author (`Matthew Stewart <220251022+MattybotStew@users.noreply.github.com>`), deleted merged `homepage-ambest-disclosure` branch locally & on `origin`, and updated `AGENTS.md` staging status from Oct 21 (295KB) to verified Dec 14/18 (372KB).
+- Initialized Git (`main`, baseline commit `45c81d7`, 431 files) with `.gitignore` (`.DS_Store`, `.config.codekit3`, `.env*`, `**/AGENTS.md`) inside `~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/`.
 
-**Verified:** `npm run build` passes cleanly (0 errors); `main` is the sole branch, clean and synced with `origin`.
+**Verified:** `npm run build` passes cleanly (0 errors); both prototype repo (`main`) and Local theme repo (`main`) have clean working trees.
 
 **Loose ends:**
-- Next high-leverage steps: put `~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/` under Git, fix `<44px` mobile tap targets across shared header/footer + top hubs, and audit ACF rate values + run `tests/shared-rates-regression.php` before any staging → prod cutover.
+- Optionally push Local theme repo to a new private GitHub remote (e.g. `MattybotStew/oceanview-wp-theme`).
+- Next high-leverage steps: fix `<44px` mobile tap targets across shared header/footer + top hubs, and run `tests/shared-rates-regression.php` + audit ACF rate schedules before any staging → prod cutover.
 
 ## 2026-12-09 (Figma `OceanView Master`: Row 3 Audiences & Professionals + Row 4 Utility & Legal — 15 pages × 1440/1024/390) — Antigravity (Gemini)
 
