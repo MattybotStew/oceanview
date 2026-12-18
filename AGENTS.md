@@ -73,12 +73,15 @@ Open via URL/hash only. Do not “fix” by adding nav links unless stakeholders
 | **3** — Production | ⚠️ **not a CSS append** | Prod still runs the **legacy** theme — see "Production" below |
 | **4** — Follow-ups | Open | G9 client decision; Figma article/modal pairs |
 
-### What is live on staging (2026-10-21)
+### What is live on staging (verified 2026-12-18)
 
-A single Design QA block appended to the **end** of
-`wp-content/themes/oceanviewlife/oceanview-wpbakery.css` (staging file now
-**295,748 bytes** / 11,518 lines). It is the last stylesheet the theme loads, so
-it wins on source order. **No PHP, no mu-plugin, no new stylesheet, no DB change.**
+Staging (`oceanviewstg.wpengine.com`) and Local (`~/Local Sites/oceanview/`) are **in sync as of 2026-12-14**:
+- `wp-content/themes/oceanviewlife/oceanview-wpbakery.css` is **372,582 bytes** / 13,980 lines (byte-identical on Local & staging; enqueued unminified by `functions.php` — `oceanview-wpbakery-min.css` is unused). Includes the Oct 21 Design QA baseline plus Dec 8–9 homepage rating strip/typography, MSCI variant tabs, LPL (`page-id-5642`), and Professional Blog (`page-id-6076`) rules.
+- `header.php` (Dec 14) supports ACF `hide_main_nav` (`ov-hide-nav` body class, hides nav/drawer, null-guards mobile drawer JS).
+- `inc/shared-rates.php` / `inc/shared-rates-acf.php` (Dec 14) removed the environment/host gate (`ov_rates_public_enabled()`) — whatever schedule is saved in ACF renders identically across dev, staging, and production (approval is a team-process step before saving).
+- `library/dist/css/style.css` and `library/dist/js/shared-rates-min.js` match Local (`Dec 9 23:01 EST`).
+
+Baseline chrome & type values on staging:
 
 | Item | Live value |
 |---|---|
@@ -151,7 +154,7 @@ fails as a silent timeout. Match the literal `assword:`.
 
 | | Prod | Staging |
 |---|---|---|
-| `oceanview-wpbakery.css` | **36KB** / 1,279 lines | **295KB** / 11,518 lines |
+| `oceanview-wpbakery.css` | **36KB** / 1,279 lines | **372KB** / 13,980 lines |
 | `ov-ds` body class | **none** | present |
 | `ov-hero-title` / `ov-section` / `ov-ticker` markup | **0 occurrences** | everywhere |
 | WPBakery | 8.7.3 | 9.0.1 |

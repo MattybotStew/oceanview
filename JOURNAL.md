@@ -11,12 +11,13 @@ Shared session log for all AI agents. Newest entries at the top.
 - Untracked 3 accidentally-committed boilerplate subdirectory `AGENTS.md` files (`docs/parity/AGENTS.md`, `public/assets/local/AGENTS.md`, `src/data/localPages/AGENTS.md`) and added `**/AGENTS.md` + `!/AGENTS.md` to `.gitignore` because a local macOS/opencode watcher immediately regenerates subdirectory template `AGENTS.md` files under `~/Developer`. Root `AGENTS.md` remains tracked.
 - Committed the callout-box border tweaks (`ProductDetailPage.jsx`, `ProtectionForWhatsNextPage.jsx`), refreshed `docs/parity/content-1440.json`, `docs/Oceanview LPL Landing Page LevelCap addition red copy.docx`, and updated Local WP path (`~/Local Sites/ocean/` → `~/Local Sites/oceanview/`) in `AGENTS.md`, `LOCAL_OCEAN_WP_PLAN.md`, and `docs/LOCAL_OCEAN_WP_PLAN.md`.
 - Pushed `homepage-ambest-disclosure`, fast-forwarded `main`, and merged `homepage-ambest-disclosure` into `main`.
-- Audited Local WP theme diff (Dec 8 backup vs live Dec 9–14 Local files) for staging promotion review.
+- Audited Local WP theme diff vs live WPE staging: confirmed `oceanview-wpbakery.css` (372,582 bytes, SHA-1 `50298a02…`), `header.php` (`hide_main_nav`), and compiled `library/dist/` assets are already in sync between Local and staging — no SFTP push needed.
+- Repo hygiene: configured global git author (`Matthew Stewart <220251022+MattybotStew@users.noreply.github.com>`), deleted merged `homepage-ambest-disclosure` branch locally & on `origin`, and updated `AGENTS.md` staging status from Oct 21 (295KB) to verified Dec 14/18 (372KB).
 
-**Verified:** `npm run build` passes cleanly (0 errors); working tree clean and synced with `origin`.
+**Verified:** `npm run build` passes cleanly (0 errors); `main` is the sole branch, clean and synced with `origin`.
 
 **Loose ends:**
-- Decide whether to SFTP-promote the Dec 9–14 Local WP theme updates (`header.php`, `inc/shared-rates*.php`, `oceanview-wpbakery.css`, built JS/CSS) to WPE staging.
+- Next high-leverage steps: put `~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/` under Git, fix `<44px` mobile tap targets across shared header/footer + top hubs, and audit ACF rate values + run `tests/shared-rates-regression.php` before any staging → prod cutover.
 
 ## 2026-12-09 (Figma `OceanView Master`: Row 3 Audiences & Professionals + Row 4 Utility & Legal — 15 pages × 1440/1024/390) — Antigravity (Gemini)
 
