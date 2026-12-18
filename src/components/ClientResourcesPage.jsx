@@ -135,6 +135,7 @@ function BrochureCard({ name, desc, route, pdf }) {
           href={pdf}
           target="_blank"
           rel="noopener noreferrer"
+          className="ov-touch-target"
           style={{
             fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 14, color: "#0D1F4E",
             border: "1px solid rgba(13,31,78,.22)", borderRadius: 200, padding: "7px 14px",
@@ -198,6 +199,7 @@ export function DownloadsTab() {
             href={f.href}
             target="_blank"
             rel="noopener noreferrer"
+            className="ov-touch-target"
             style={{
               fontFamily: "var(--ov-ff-sans)", fontWeight: 600, fontSize: 13, color: "#0D1F4E",
               background: "#e2f1f2", border: "none", borderRadius: 200, padding: "11px 22px",

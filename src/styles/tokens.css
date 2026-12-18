@@ -2249,13 +2249,74 @@ a { color: inherit; text-decoration: none; }
    position: sticky keeps working. */
 html, body { overflow-x: clip; }
 
-/* Touch targets: real controls (buttons, CTA pills, summaries) reach 44px on
-   phone. Inline text links keep their text flow and are treated as prose links. */
+/* Touch targets: real controls (buttons, CTA pills, text-link CTAs, checkboxes,
+   summaries, and standalone mobile links) reach 44px on phone. */
 @media (max-width: 767px) {
-  #app button:not(.ov-text-link):not(.ov-hamburger),
+  #app button:not(.ov-hamburger),
   #app .ov-btn,
   #app a.ov-btn,
-  #app summary { min-height: 44px; }
+  #app .ov-text-link,
+  #app .ov-touch-target,
+  #app .msci-tab-nav a,
+  #app .strategy-page a,
+  #app input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+  #app select,
+  #app summary {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #app .ov-text-link,
+  #app .ov-touch-target,
+  #app .msci-tab-nav a,
+  #app .strategy-page a {
+    display: inline-flex;
+    align-items: center;
+  }
+  #app .msci-tab-nav a {
+    display: flex;
+  }
+  /* Visually preserve 20px checkbox while expanding its touch hitbox to 44x44px */
+  #app input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    min-height: 44px;
+    margin: -11px 0 -11px -11px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  #app input[type="checkbox"]::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: 1.5px solid #767676;
+    background: #fff;
+    box-sizing: border-box;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  #app input[type="checkbox"]:checked::before {
+    border-color: #2494C1;
+    background: #2494C1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M1.5 5.2L4.5 8.2L10.5 1.8'/%3E%3C/svg%3E") center / 12px 10px no-repeat;
+  }
+  /* DesignPage mobile stack so sidebar doesn't squeeze form controls to 30px */
+  .ds-page { flex-direction: column !important; }
+  .ds-sidebar {
+    width: 100% !important;
+    position: static !important;
+    height: auto !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(13,31,78,0.08);
+    padding: 16px 0 !important;
+  }
+  .ds-content { padding: 24px 16px 60px !important; }
 }
 
 /* Sales Tools cards mirror local /fia-sales-tools/: two-up, stacking on phone. */

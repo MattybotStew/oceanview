@@ -518,44 +518,44 @@ export default function AlzheimersAwarenessPage() {
               <h3 style={{ ...cardTitle }}>Alzheimer&rsquo;s Association</h3>
               <p style={{ ...S.body, fontSize: 14 }}>Information, education, local services and confidential support, available 24/7.</p>
               <div style={{ marginTop: 'auto', paddingTop: 6, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <a href="https://www.alz.org/" target="_blank" rel="noopener noreferrer" style={extLink}>alz.org</a>
-                <a href="tel:8002723900" style={phoneLink}>Helpline 800-272-3900</a>
+                <a href="https://www.alz.org/" target="_blank" rel="noopener noreferrer" className="ov-touch-target" style={extLink}>alz.org</a>
+                <a href="tel:8002723900" className="ov-touch-target" style={phoneLink}>Helpline 800-272-3900</a>
               </div>
             </div>
             <div style={{ ...whiteCard, gap: 10 }}>
               <h3 style={{ ...cardTitle }}>National Institute on Aging</h3>
               <p style={{ ...S.body, fontSize: 14 }}>Science-based information about Alzheimer&rsquo;s, legal and financial planning, caregiving and advance care planning.</p>
               <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-                <a href="https://www.nia.nih.gov/health/legal-and-financial-planning" target="_blank" rel="noopener noreferrer" style={extLink}>nia.nih.gov</a>
+                <a href="https://www.nia.nih.gov/health/legal-and-financial-planning" target="_blank" rel="noopener noreferrer" className="ov-touch-target" style={extLink}>nia.nih.gov</a>
               </div>
             </div>
             <div style={{ ...whiteCard, gap: 10 }}>
               <h3 style={{ ...cardTitle }}>Medicare</h3>
               <p style={{ ...S.body, fontSize: 14 }}>Information about covered medical and skilled care services and the limits of custodial long-term care coverage.</p>
               <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-                <a href="https://www.medicare.gov/coverage/long-term-care" target="_blank" rel="noopener noreferrer" style={extLink}>medicare.gov</a>
+                <a href="https://www.medicare.gov/coverage/long-term-care" target="_blank" rel="noopener noreferrer" className="ov-touch-target" style={extLink}>medicare.gov</a>
               </div>
             </div>
             <div style={{ ...whiteCard, gap: 10 }}>
               <h3 style={{ ...cardTitle }}>Eldercare Locator</h3>
               <p style={{ ...S.body, fontSize: 14 }}>Connections to local aging and community resources.</p>
               <div style={{ marginTop: 'auto', paddingTop: 6, display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer" style={extLink}>eldercare.acl.gov</a>
-                <a href="tel:8006771116" style={phoneLink}>Helpline 800-677-1116</a>
+                <a href="https://eldercare.acl.gov/" target="_blank" rel="noopener noreferrer" className="ov-touch-target" style={extLink}>eldercare.acl.gov</a>
+                <a href="tel:8006771116" className="ov-touch-target" style={phoneLink}>Helpline 800-677-1116</a>
               </div>
             </div>
             <div style={{ ...whiteCard, gap: 10 }}>
               <h3 style={{ ...cardTitle }}>Consumer Financial Protection Bureau</h3>
               <p style={{ ...S.body, fontSize: 14 }}>Resources addressing fraud, financial exploitation and managing another person&rsquo;s money.</p>
               <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-                <a href="https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/" target="_blank" rel="noopener noreferrer" style={extLink}>consumerfinance.gov</a>
+                <a href="https://www.consumerfinance.gov/consumer-tools/managing-someone-elses-money/" target="_blank" rel="noopener noreferrer" className="ov-touch-target" style={extLink}>consumerfinance.gov</a>
               </div>
             </div>
             <div style={{ ...whiteCard, gap: 10 }}>
               <h3 style={{ ...cardTitle }}>Qualified Local Professionals</h3>
               <p style={{ ...S.body, fontSize: 14 }}>Elder law attorneys, financial professionals, tax professionals, care managers and health care providers can address individual needs.</p>
               <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-                <a href="#contact" style={extLink}>Talk with a licensed professional</a>
+                <a href="#contact" className="ov-touch-target" style={extLink}>Talk with a licensed professional</a>
               </div>
             </div>
           </div>

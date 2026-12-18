@@ -20,7 +20,7 @@ const td = { padding: '14px 16px', fontFamily: 'var(--ov-ff-sans)', fontSize: 13
 
 function RateSheetLink({ label = 'Download rate sheet' }) {
   return (
-    <a href="#" onClick={e => e.preventDefault()} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1.5px solid rgba(13,31,78,.18)', borderRadius: 8, padding: '9px 16px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#233D7C', textDecoration: 'none', whiteSpace: 'nowrap' }}>
+    <a href="#" onClick={e => e.preventDefault()} className="ov-touch-target" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', border: '1.5px solid rgba(13,31,78,.18)', borderRadius: 8, padding: '9px 16px', fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#233D7C', textDecoration: 'none', whiteSpace: 'nowrap' }}>
       <Download size={13} strokeWidth={2} /> {label}
     </a>
   )

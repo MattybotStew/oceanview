@@ -121,11 +121,11 @@ export default function ContactPage() {
                 </div>
                 <p style={S.cardBody}>{d.body}</p>
                 <div style={S.linkRow}>
-                  <a href={d.phoneHref} style={S.contactLink}>
+                  <a href={d.phoneHref} className="ov-touch-target" style={S.contactLink}>
                     <Phone size={15} color="#2494C1" strokeWidth={2} />
                     {d.phone}
                   </a>
-                  <a href={d.emailHref} style={S.emailLink}>
+                  <a href={d.emailHref} className="ov-touch-target" style={S.emailLink}>
                     <Mail size={15} color="#2494C1" strokeWidth={2} />
                     {d.emailLabel}
                   </a>

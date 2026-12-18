@@ -462,7 +462,7 @@ export default function ProductTabExamplesPage() {
         <h1 style={S.title}>Product tabs</h1>
         <nav style={S.jump} aria-label="Options">
           {OPTIONS.map((o, i) => (
-            <a key={o.id} href={`#${o.id}`} style={S.jumpBtn}>{i + 1}. {o.title}</a>
+            <a key={o.id} href={`#${o.id}`} className="ov-touch-target" style={S.jumpBtn}>{i + 1}. {o.title}</a>
           ))}
         </nav>
         {OPTIONS.map((o, i) => (

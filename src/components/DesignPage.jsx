@@ -670,8 +670,8 @@ function Links() {
       <div style={{ ...S.card, background: 'var(--ov-footer-bg)' }}>
         <div style={{ ...S.cardHd, color: 'rgba(255,255,255,0.5)' }}>Footer links</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 12 }}>
-          <a href="#" onClick={e => e.preventDefault()} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13.5, color: 'rgba(255,255,255,.7)', textDecoration: 'none' }}>Case Studies</a>
-          <a href="#" onClick={e => e.preventDefault()} style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13.5, color: 'rgba(255,255,255,.7)', textDecoration: 'none' }}>Downloads</a>
+          <a href="#" onClick={e => e.preventDefault()} className="ov-touch-target" style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13.5, color: 'rgba(255,255,255,.7)', textDecoration: 'none' }}>Case Studies</a>
+          <a href="#" onClick={e => e.preventDefault()} className="ov-touch-target" style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13.5, color: 'rgba(255,255,255,.7)', textDecoration: 'none' }}>Downloads</a>
         </div>
         <div style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: 'rgba(255,255,255,.5)' }}>
           Default: 13.5px · rgba(255,255,255,.7) · no underline · Hover: color #fff
@@ -1110,8 +1110,8 @@ export default function DesignPage() {
   const systemSections = SECTIONS.filter(s => s.group === 'system');
 
   return (
-    <div style={S.page}>
-      <nav style={S.sidebar} aria-label="Design system sections">
+    <div className="ds-page" style={S.page}>
+      <nav className="ds-sidebar" style={S.sidebar} aria-label="Design system sections">
         <div style={S.sbTitle}>WPBakery</div>
         {wpbSections.map(s => (
           <button key={s.id} type="button" onClick={() => scrollTo(s.id)} style={S.sbLink(active === s.id)}>
@@ -1126,7 +1126,7 @@ export default function DesignPage() {
         ))}
       </nav>
 
-      <div style={S.content}>
+      <div className="ds-content" style={S.content}>
         <WpBakeryHowTo />
         <Colors />
         <Typography />

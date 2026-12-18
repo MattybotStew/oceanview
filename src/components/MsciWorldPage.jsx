@@ -285,7 +285,7 @@ export default function MsciWorldPage() {
           </div>
 
           {/* Pagination dots 1–6 */}
-          <ul style={{ listStyle: 'none', padding: 0, margin: '24px 0 0', display: 'flex', justifyContent: 'center', gap: 14 }}>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '12px 0 0', display: 'flex', justifyContent: 'center', gap: isMobile ? 0 : 14 }}>
             {PRODUCTS.map((p, i) => (
               <li key={p.route}>
                 <button
@@ -294,17 +294,30 @@ export default function MsciWorldPage() {
                   aria-label={`View slide ${i + 1}: ${p.label}`}
                   aria-current={slideIdx === i ? 'true' : undefined}
                   style={{
-                    width: 11,
-                    height: 11,
-                    minHeight: 11,
+                    width: isMobile ? 44 : 11,
+                    height: isMobile ? 44 : 11,
+                    minHeight: isMobile ? 44 : 11,
+                    minWidth: isMobile ? 44 : 11,
                     padding: 0,
-                    borderRadius: '50%',
                     border: 0,
-                    background: slideIdx === i ? '#0D1F4E' : 'rgba(13,31,78,0.25)',
+                    background: 'transparent',
                     cursor: 'pointer',
-                    display: 'block',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 11,
+                      height: 11,
+                      borderRadius: '50%',
+                      background: slideIdx === i ? '#0D1F4E' : 'rgba(13,31,78,0.25)',
+                      display: 'block',
+                    }}
+                  />
+                </button>
               </li>
             ))}
           </ul>
