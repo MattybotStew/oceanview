@@ -1,13 +1,38 @@
 import ProductDetailPage from './ProductDetailPage.jsx'
 
 const PRODUCT = {
+  importantInfo: [
+    "fixed annuity product with form number ICC26 OLA SPDA - CurrentRate, or variations of such, are issued by Oceanview Life and Annuity Company (d/b/a Oceanview Life and Annuity Insurance Company in California; NAIC# 68446). May not be available in all states. Not available in the state of New York or North Carolina. Policy form numbers and provisions may vary. Rates are guaranteed depending on the guarantee period selected at policy issue, subject to contract terms.",
+    "OCEANVIEW ANNUITIES ARE PRODUCTS OF THE INSURANCE INDUSTRY AND NOT GUARANTEED BY ANY BANK NOR INSURED BY THE FDIC OR NCUA/NCUSIF OR ANY OTHER FEDERAL GOVERNMENTAL AGENCY. MAY LOSE VALUE. NO BANK/CREDIT UNION GUARANTEE. NOT A DEPOSIT. MAY ONLY BE OFFERED BY A LICENSED INSURANCE AGENT. GUARANTEES ARE SUBJECT TO THE CLAIM PAYING ABILITY OF THE ISSUING INSURANCE COMPANY.",
+    "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, doing business as Oceanview Life and Annuity Insurance Company www.oceanviewlife.com.",
+    "Annuities are generally designed as long-term retirement solutions and have certain limitations. They are generally not intended to replace emergency funds, serve as income for day-to-day expenses, or support short-term savings goals. Please refer to the contract for complete details, including features, limitations, and charges.",
+    "A.M. Best Rating as of February, 11, 2026, is subject to change. A (Excellent) rating is third highest of fifteen possible rating classes for financial strength. The outlook assigned to these Credit Ratings is stable.",
+    "This material is a general description intended for general public, educational use. Oceanview Life and Annuity Company is not providing investment advice for any individual or in any individual situation, and therefore nothing in this correspondence should be read as such.",
+    "Neither Oceanview Life and Annuity Company nor any of its representatives may provide tax or legal advice. Clients should consult their own qualified tax or legal advisors.",
+    "Withdrawals in excess of any Free Partial Withdrawal amounts are subject to a Surrender Charge and Market Value Adjustment (MVA). The MVA may have the effect of increasing or decreasing the Surrender Value of the withdrawal depending on the market interest rate changes. The IRS may impose a penalty for withdrawals prior to age 59 ½. Withdrawals may also be subject to ordinary income tax.",
+    "Contracts purchased in an IRA or other tax-qualified plan provide no additional tax-deferral benefit, since they are already afforded tax-deferred status. All annuity features, risks, limitations, and costs should be considered prior to purchasing an annuity within a tax-qualified retirement plan. For non-qualified annuities, tax deferral is not available to corporations and certain other entities.",
+    "Rates, renewal caps, and declared interest rates, will always follow contract provisions relative to minimums and maximums stated. Oceanview determines, at its discretion, the rates, renewal caps and, declared interest rates above the contractual minimums that are guaranteed.",
+    "While care was taken in compiling this information, the Company reserves the right to correct any typographical errors that may exist."
+  ],
+  newsletter: {
+    eyebrow: "Stay in the know",
+    heading: "Join Our Email List",
+    sub: "Stay connected with Oceanview for consumer-focused insights and news; please note this list is not intended for agents.",
+    consent: "By submitting this form, you agree to receive communications from Oceanview Life and Annuity Company. You may unsubscribe at any time.",
+    button: "Sign Up",
+  },
+  heroLocalLayout: true,
+  ctaHeadingStyle: { fontWeight: 400, fontSize: 'clamp(30px, 3vw, 43.2px)', letterSpacing: '-0.025em' },
+  hideSidebarCta: true,
   category: "Multi-Year Guaranteed Annuity",
   categoryShort: "CurrentRate® MYGA",
   name: "CurrentRate® MYGA",
   heroTitle: "Start with certainty. Adjust with rates over time.",
   heroSubtitle: "CurrentRate® MYGA is a five-year fixed annuity designed for clients who want principal protection and a clearly defined way for their credited interest rate to respond to the interest-rate environment over time.",
+  heroSubtitleStyle: { fontSize: 18, lineHeight: "28px" },
+  heroEyebrowStyle: { color: "#2494C1" },
   tagline: "Start with certainty. Adjust with rates over time.",
-  image: "assets/current-rate-hero.jpg",
+  image: "assets/local/currentrate-myga/hero-two-women-hiking.webp",
   heroCtaLabel: "View Current Rate",
   heroPrimaryId: "current-rates",
   heroCtaSecondary: "Download Product Brochure",
@@ -16,6 +41,16 @@ const PRODUCT = {
   insertAfter: {
     howItWorks: ["rateGuarantee"],
     keyTerms: ["simpleExample"],
+  },
+
+  currentRates: {
+    eyebrow: "Current rates",
+    heading: "Current CurrentRate MYGA Rate",
+    sub: "CurrentRate MYGA rates 5 year surrender charge period.",
+    terms: ["5-Year Contract"],
+    ratesByTerm: { "5-Year Contract": "7.15%" },
+    detail: "Approved Guaranteed Renewal Spread 1.00%",
+    effectiveDate: "Effective 2026-12-07. Eligible states: not confirmed.",
   },
 
   navLabels: {
@@ -40,16 +75,6 @@ const PRODUCT = {
     { value: "1.00%",         label: "Guaranteed Spread",   sectionId: "key-terms" },
     { value: "Ages 0–89",     label: "Issue Age",           sectionId: "key-terms" },
   ],
-
-  currentRates: {
-    eyebrow: "Current CurrentRate MYGA Rate",
-    heading: "First-year certainty. Annual updates after that.",
-    sub: "Current First-Year Declared Rate",
-    terms: ["5-Year Contract"],
-    rate: "X.XX%",
-    detail: "The first-year rate is declared at issue and guaranteed for the first contract year. Beginning in year two, the credited interest rate is determined annually using: 1-Year U.S. Treasury Rate + 1.00% Guaranteed Spread. The Treasury component may increase or decrease with market conditions. The guaranteed spread is established at issue and remains fixed during the five-year guarantee period. The combined credited rate will not be less than the guaranteed minimum interest rate stated in the contract.",
-    effectiveDate: "Effective [DATE]",
-  },
 
   whatIs: {
     eyebrow: "Product overview",
@@ -140,6 +165,8 @@ const PRODUCT = {
   },
 
   capDistinction: {
+    complianceClass: "pdt-cap-flag-cr",
+    complianceStyle: { lineHeight: "28px" },
     complianceLabel: "What to Consider",
     heading: "Rate Responsiveness Has a Tradeoff",
     body: "CurrentRate allows the credited rate to adjust annually after the first contract year. That provides greater responsiveness to the future rate environment than a traditional MYGA whose rate remains fixed for the full guarantee period. But that responsiveness means the complete five-year rate path is not known at issue. That is the exchange. For someone who values knowing the complete rate in advance, a traditional multi-year guaranteed approach may deserve consideration.",
@@ -233,7 +260,6 @@ const PRODUCT = {
       { title: "Required Minimum Distributions", body: "For contracts funded with tax-qualified money, Required Minimum Distributions taken after the first contract year are not subject to surrender charges, subject to contract terms." },
       { title: "Death Benefit", body: "If the owner dies before annuity payments begin, the named beneficiary or beneficiaries receive the applicable death benefit. The death benefit is the greater of contract value without surrender charges, or Minimum Surrender Value. The death benefit is not subject to a surrender charge. Taxes may apply." },
     ],
-    disclaimer: "Important Information. This material is intended for general educational purposes and does not provide individualized investment, tax or legal advice or recommend the purchase or replacement of any financial product. CurrentRate® MYGA is a five-year single premium deferred annuity designed for long-term retirement purposes. Product features, rates, guarantees, limitations, surrender provisions, form numbers and availability may vary by state. The first-contract-year interest rate is declared at issue and guaranteed for that contract year. Beginning in the second contract year, the credited interest rate is determined annually using the methodology defined in the contract, including a market-based component tied to the 1-Year U.S. Treasury Rate plus a guaranteed spread. Credited rates after the first contract year may increase or decrease and are not guaranteed to increase. They may be lower than the first-year declared rate. The credited rate will not be less than the guaranteed minimum interest rate specified in the contract. The interest-crediting methodology does not guarantee that credited rates will track, match or move in direct proportion to changes in interest rates. Refer to the contract for complete interest-crediting provisions. Guarantees are subject to the claims-paying ability of Oceanview Life and Annuity Company. Withdrawals in excess of applicable free-withdrawal amounts may be subject to surrender charges and a Market Value Adjustment. An MVA may increase or decrease the amount received depending on market interest-rate changes and the contract formula. MVA provisions do not apply in California. Withdrawals reduce contract value and may have tax consequences. Taxable distributions may be subject to ordinary income tax. Certain taxable distributions before age 59½ may also be subject to an additional federal tax unless an exception applies. Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently. Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding your individual circumstances. CurrentRate is not available in New York or Vermont. Annuities are products of the insurance industry. They are not guaranteed by a bank or credit union, are not insured by the FDIC, NCUA/NCUSIF or any other federal government agency, are not deposits and may lose value. CurrentRate fixed annuity contracts, including form ICC26 OLA SPDA – CurrentRate or state variations, are issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.",
   },
 
   tailBlocks: [
@@ -243,7 +269,7 @@ const PRODUCT = {
       eyebrow: "Annuities, Explained",
       heading: "How Multi-Year Guaranteed Annuities Work",
       sub: "Learn how fixed annuities and MYGAs work, including interest crediting, guarantees, withdrawals and what happens later in the life of the contract.",
-      paragraphs: ["Learn How MYGAs Work"],
+      paragraphs: [{ text: "Learn How MYGAs Work", style: { color: "#0D1F4E", lineHeight: "29px" } }],
     },
     {
       id: "compare-harbourview",
@@ -252,7 +278,7 @@ const PRODUCT = {
       heading: "Comparing a Traditional MYGA Approach?",
       paragraphs: [
         "If knowing the applicable rate for the entire selected guarantee period is more important than annual rate responsiveness, explore Harbourview MYGA.",
-        "Explore Harbourview MYGA. Compare Harbourview & CurrentRate.",
+        { text: "Explore Harbourview MYGA. Compare Harbourview & CurrentRate.", style: { fontSize: 18, fontWeight: 600, color: "#1976A0", lineHeight: "29px" } },
       ],
     },
     {
@@ -275,6 +301,8 @@ const PRODUCT = {
       eyebrow: "For Financial Professionals",
       heading: "CurrentRate MYGA Resources",
       sub: "Access materials to support product evaluation and the client conversation.",
+      linkTitleWeight: 400,
+      linkTitleLineHeight: '29px',
       links: [
         { label: "Current Rate Information", hash: "client-resources?tab=rates" },
         { label: "Product Brochure", hash: "brochures" },
@@ -292,11 +320,11 @@ const PRODUCT = {
 
   cta: {
     heading: "See what CurrentRate offers today.",
-    sub: "Current First-Year Declared Rate X.XX%. Effective [DATE].",
+    sub: "View the current first-year declared rate and effective date for your selected jurisdiction.",
     buttonLabel: "View CurrentRate Rate Information",
   },
 }
 
 export default function CurrentRateFIAPage() {
-  return <ProductDetailPage product={PRODUCT} />
+  return <div className="pdt-currentrate"><ProductDetailPage product={PRODUCT} /></div>
 }

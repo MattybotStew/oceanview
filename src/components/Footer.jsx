@@ -45,10 +45,10 @@ const S = {
     color: 'rgba(255,255,255,.6)',
   },
   signupTitle: {
-    fontFamily: 'Cormorant Garamond, var(--ov-ff-display)',
-    fontWeight: 500,
-    fontSize: 28,
-    lineHeight: '32.2px',
+    fontFamily: 'var(--ov-ff-display)',
+    fontWeight: 400,
+    fontSize: 'clamp(28px, 3vw, 43.2px)',
+    lineHeight: '1.1',
     color: '#F2FCFF',
     margin: 0,
   },
@@ -128,10 +128,12 @@ const S = {
   consentText: {
     fontFamily: 'PP Mori',
     fontWeight: 600,
-    fontSize: 12,
+    fontSize: 11,
     lineHeight: '16.8px',
     color: '#F2FCFF',
-    opacity: 0.6,
+    opacity: 1,
+    textTransform: 'uppercase',
+    letterSpacing: '0.08em',
     margin: 0,
   },
 
@@ -157,7 +159,7 @@ const S = {
   },
   logoImg: {
     width: 214,
-    height: 40,
+    height: 'auto',
   },
   blurb: {
     fontFamily: 'PP Mori',
@@ -174,9 +176,9 @@ const S = {
     paddingTop: 14,
   },
   socialBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     border: '1px solid rgba(255,255,255,.2)',
     display: 'inline-flex',
     alignItems: 'center',
@@ -209,13 +211,13 @@ const S = {
     margin: 0,
     display: 'flex',
     flexDirection: 'column',
-    gap: 12,
+    gap: 17,
   },
   linkItem: {
     fontFamily: 'PP Mori',
     fontWeight: 400,
     fontSize: 13.5,
-    lineHeight: '20.25px',
+    lineHeight: '20.6px',
     color: 'rgba(255,255,255,.7)',
     cursor: 'pointer',
     textDecoration: 'none',
@@ -261,7 +263,7 @@ const S = {
     fontWeight: 400,
     fontSize: 11,
     lineHeight: '17.6px',
-    color: 'rgba(255,255,255,.42)',
+    color: '#F2FCFF',
     margin: 0,
     maxWidth: 1200,
   },
@@ -269,11 +271,11 @@ const S = {
 
 export default function Footer({ hideSignup = false }) {
   const [submitted, setSubmitted] = useState(false);
-  const nameRef = useRef(null);
+  const firstNameRef = useRef(null);
   const emailRef = useRef(null);
 
   const submitNewsletter = () => {
-    if (!nameRef.current.reportValidity() || !emailRef.current.reportValidity()) return;
+    if (!firstNameRef.current.reportValidity() || !emailRef.current.reportValidity()) return;
     setSubmitted(true);
   };
 
@@ -286,47 +288,46 @@ export default function Footer({ hideSignup = false }) {
 
   const navCols = [
     {
-      title: 'Products',
+      title: 'Individuals',
       links: [
-        { label: 'Harbourview MYGA',           href: '#harbourview-myga'     },
-        { label: 'Horizon MYGA',               href: '#horizon-myga'         },
-        { label: 'Sky Harbourview MYGA',       href: '#sky-harbourview-myga' },
-        { label: 'Current Rate Fixed Annuity', href: '#current-rate-fia'     },
-        { label: 'Harbourview FIA',            href: '#harbourview-fia'       },
-        { label: 'CapLock',                    href: '#caplock'               },
-        { label: 'LevelCap',                   href: '#levelcap'              },
-        { label: 'Topsider',                   href: '#topsider'              },
+        { label: 'Products',         href: '#products'         },
+        { label: 'Rates',            href: '#rates'            },
+        { label: 'Client Resources', href: '#client-resources' },
+        { label: 'Downloads',        href: '#brochures'        },
+        { label: 'For Individuals',  href: '#individuals'      },
       ],
     },
     {
-      title: 'Company',
+      title: 'Financial Professionals',
       links: [
-        { label: 'Our Story',          href: '#our-story'    },
-        { label: 'Leadership',         href: '#leadership'   },
-        { label: 'Board of Directors', href: '#board'        },
-        { label: 'Newsroom',           href: '#newsroom'     },
-        { label: 'Careers',            href: 'https://careers.bayview.com/oceanview' },
+        { label: 'Rates',                  href: '#rates'             },
+        { label: 'Products',               href: '#products'          },
+        { label: 'Sales Tools',            href: '#sales-tools'       },
+        { label: 'State Approval Charts',  href: '#state-approval'    },
+        { label: 'Get Appointed Now',      href: '#get-appointed-now' },
+        { label: 'Contact',                href: '#contact'           },
+        { label: 'Agent Portal',           href: '#agent-portal'      },
       ],
     },
     {
-      title: 'Client Resources',
+      title: 'About Oceanview',
       links: [
-        { label: 'Case Studies',               href: '#client-resources?tab=case-studies' },
-        { label: 'Downloads',                  href: '#client-resources?tab=downloads'    },
-        { label: 'Brochures, Applications & Forms', href: '#brochures'                  },
-        { label: 'Glossary',                   href: '#client-resources?tab=glossary'     },
-        { label: 'Rates',                      href: '#client-resources?tab=rates'        },
-        { label: 'How Oceanview MYGAs Compare', href: '#client-resources?tab=comparisons'  },
-        { label: 'Cookies Preferences',        href: '#privacy'                           },
+        { label: 'About',              href: '#about'      },
+        { label: 'Leadership',         href: '#leadership' },
+        { label: 'Board of Directors', href: '#board'      },
+        { label: 'Insights',           href: '#insights'   },
+        { label: 'Newsroom',           href: '#newsroom'   },
+        { label: 'Contact',            href: '#contact'    },
       ],
     },
     {
-      title: 'Insights',
+      title: 'Resources',
       links: [
-        { label: 'Retirement Risk Series',      href: '#retirement-risk' },
-        { label: 'Life Events Series',          href: '#life-events'     },
-        { label: 'White Papers',                href: '#white-papers'    },
-        { label: 'Financial Professional Blog', href: '#blog'            },
+        { label: 'Insights',         href: '#insights'         },
+        { label: 'FAQs',             href: '#faq'              },
+        { label: 'Client Resources', href: '#client-resources' },
+        { label: 'Downloads',        href: '#brochures'        },
+        { label: 'Blog',             href: '#blog'             },
       ],
     },
   ];
@@ -342,23 +343,32 @@ export default function Footer({ hideSignup = false }) {
         <div id="footer-newsletter" style={S.signupRow} className="ov-footer-signup">
           <div style={S.signupLeft}>
             <div style={S.eyebrow}>Stay in the know</div>
-            <h2 style={S.signupTitle}>Smart insights, delivered.</h2>
+            <h2 style={S.signupTitle}>Join Our Email List</h2>
             <p style={S.signupBody}>
-              Product updates, market commentary, and planning ideas from the Oceanview team.
+              Stay connected with Oceanview for consumer-focused insights and news; please note this list is not intended for agents.
             </p>
           </div>
           <div style={S.signupRight} role="form" aria-label="Newsletter signup">
             <div style={S.formRow} className="ov-footer-form-row">
-              <label htmlFor="footer-first-name" className="sr-only">Name</label>
+              <label htmlFor="footer-first-name" className="sr-only">First Name</label>
               <input
-                ref={nameRef}
+                ref={firstNameRef}
                 style={S.input}
-                name="name"
+                name="firstName"
                 id="footer-first-name"
                 autoComplete="given-name"
-                placeholder="Name"
+                placeholder="First Name"
                 onKeyDown={handleEnterKey}
                 required
+              />
+              <label htmlFor="footer-last-name" className="sr-only">Last Name</label>
+              <input
+                style={S.input}
+                name="lastName"
+                id="footer-last-name"
+                autoComplete="family-name"
+                placeholder="Last Name"
+                onKeyDown={handleEnterKey}
               />
               <label htmlFor="footer-email" className="sr-only">Email</label>
               <input
@@ -376,7 +386,7 @@ export default function Footer({ hideSignup = false }) {
                 onMouseEnter={(e) => (e.currentTarget.style.opacity = '0.85')}
                 onMouseLeave={(e) => (e.currentTarget.style.opacity = '1')}
               >
-                {submitted ? 'Signed Up!' : 'Get Started'}
+                {submitted ? 'Signed Up!' : 'Sign Up'}
               </button>
             </div>
             <div style={S.consentRow}>
@@ -384,7 +394,7 @@ export default function Footer({ hideSignup = false }) {
                 <input type="checkbox" style={S.checkbox} />
               </label>
               <p style={S.consentText}>
-                I agree to receive communications from Oceanview Life and Annuity. I understand I can unsubscribe at any time. We respect your privacy. Your information will never be shared.
+                By submitting this form, you agree to receive communications from Oceanview Life and Annuity Company. You may unsubscribe at any time.
               </p>
             </div>
           </div>
@@ -407,6 +417,15 @@ export default function Footer({ hideSignup = false }) {
               Oceanview Life and Annuity Company offers fixed and fixed-indexed annuities designed for long-term retirement security.
             </p>
             <div style={S.socialRow}>
+              {/* X (Twitter) — local footer order: X first, then LinkedIn */}
+              <a href="https://twitter.com/ovlifeannuity" target="_blank" rel="noopener noreferrer" style={S.socialBtn} aria-label="X / Twitter"
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,.12)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.629L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
               {/* LinkedIn */}
               <a href="https://www.linkedin.com/company/oceanview-life-and-annuity/" target="_blank" rel="noopener noreferrer" style={S.socialBtn} aria-label="LinkedIn"
                 onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,.12)'; }}
@@ -414,15 +433,6 @@ export default function Footer({ hideSignup = false }) {
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-              </a>
-              {/* X (Twitter) */}
-              <a href="https://twitter.com/ovlifeannuity" target="_blank" rel="noopener noreferrer" style={S.socialBtn} aria-label="X / Twitter"
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,.12)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.629L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
               </a>
             </div>

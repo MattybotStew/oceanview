@@ -1,0 +1,62 @@
+{
+ "slug": "products/equal-weight-allocation",
+ "id": "products-equal-weight-allocation",
+ "title": "Equal Weight Allocation Option",
+ "hero": {
+  "title": "Equal Weight Allocation Option",
+  "lead": "With the Equal Weight allocation option from Oceanview Life, we offer a simplified way to allocate among available crediting strategies within the annuity.",
+  "image": null
+ },
+ "sections": [
+  {
+   "heading": null,
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "sub",
+     "t": "A Simplier Way to Allocate Across Strategies"
+    },
+    {
+     "type": "p",
+     "t": "Choosing how to allocate across crediting strategies can feel overwhelming. The Equal Weight option offers a straightforward approach- automatically allocating your premium evenly across four available crediting strategies, each linked to a specified index:"
+    },
+    {
+     "type": "list",
+     "items": [
+      "S&P 500®",
+      "Nasdaq-100®",
+      "Russell 2000®",
+      "MSCI World Index"
+     ]
+    },
+    {
+     "type": "p",
+     "t": "Each receives a 25% allocation, resulting in an equal allocation across the selected strategies at the time of allocation. Index performance is used to determine interest credits, subject to applicable caps, spreads, or other limitations. This allocation does not represent direct investment in any index or guarantee diversification or investment performance."
+    },
+    {
+     "type": "link",
+     "t": "Download Spec Sheet",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000004Oo1N/bzYmVZfoirSqBIdTqJKU260cs0.X.oGjt2D_hPMXw8E"
+    },
+    {
+     "type": "sub",
+     "t": "Download Our Client Brochure"
+    },
+    {
+     "type": "p",
+     "t": "Why Choose a Fixed Index Annuity? Download our Pre-Retirement and Retirement Planning Tool to Learn More."
+    },
+    {
+     "type": "link",
+     "t": "Download",
+     "href": "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000005NleT/ISTBE3iEZCusPX0Kw2yhO0orYuaQ2vRFL4H_kKn1EYc"
+    }
+   ]
+  }
+ ],
+ "images": [
+  "/assets/local/products-equal-weight-allocation/01-stacked-zen-rocks-on-the-beach-market-value-adjustment.webp",
+  "/assets/local/products-equal-weight-allocation/02-Oceanview_Equal-Weight-Allocation-Option_OnePager-1-pdf.jpg"
+ ],
+ "blocksIn": 13
+}

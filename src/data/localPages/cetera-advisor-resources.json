@@ -1,0 +1,78 @@
+{
+ "slug": "cetera-advisor-resources",
+ "id": "cetera-advisor-resources",
+ "title": "Cetera Advisor Resources",
+ "hero": {
+  "title": "Cetera Advisor Resources",
+  "lead": "Customized product materials, rate schedules, and marketing support for Cetera Financial Network advisors.",
+  "image": null
+ },
+ "sections": [
+  {
+   "heading": "Featured Cetera Materials",
+   "eyebrow": "CETERA RESOURCES",
+   "items": [
+    {
+     "type": "p",
+     "t": "Access annuity solutions approved for Cetera advisors."
+    },
+    {
+     "type": "sub",
+     "t": "Cetera Rate Schedule"
+    },
+    {
+     "type": "p",
+     "t": "Current fixed and fixed indexed annuity rate schedules for Cetera advisors."
+    },
+    {
+     "type": "link",
+     "t": "View Rates",
+     "href": "/rates/"
+    },
+    {
+     "type": "sub",
+     "t": "Oceanview Annuity Overview"
+    },
+    {
+     "type": "p",
+     "t": "Product overview and feature guide for Cetera network partners."
+    },
+    {
+     "type": "link",
+     "t": "Download Overview",
+     "href": "/annuity-brochures-applications-forms/"
+    },
+    {
+     "type": "sub",
+     "t": "Cetera Wholesaler Support"
+    },
+    {
+     "type": "p",
+     "t": "Dedicated wholesaler contact for Cetera advisor inquiries."
+    },
+    {
+     "type": "link",
+     "t": "Contact Team",
+     "href": "/contact/"
+    }
+   ]
+  },
+  {
+   "heading": "Expand your annuity business",
+   "eyebrow": "PARTNER WITH US",
+   "items": [
+    {
+     "type": "p",
+     "t": "Reach out to our Cetera support team to learn more about our product offerings."
+    },
+    {
+     "type": "link",
+     "t": "Contact Sales",
+     "href": "/contact/"
+    }
+   ]
+  }
+ ],
+ "images": [],
+ "blocksIn": 19
+}

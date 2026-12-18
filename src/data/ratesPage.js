@@ -4,18 +4,16 @@
 export const HERO = {
   eyebrow: "Client Resources",
   title: "Current Annuity Rates",
-  subtitle: "Every published rate for every Oceanview product, in one place.",
-  note: "Rates are subject to change. Confirm availability and state approvals with the Sales Desk.",
+  subtitle: "Explore our latest guaranteed MYGA rates and Fixed Indexed Annuity crediting options.",
+  note: "Effective 2026-11-20. Eligible states: not confirmed. CurrentRate MYGA effective 2026-12-07.",
 }
 
 export const INDEX = [
   { id: "harbourview-myga", label: "Harbourview MYGA" },
-  { id: "horizon-myga", label: "Horizon MYGA" },
   { id: "currentrate-myga", label: "CurrentRate MYGA" },
   { id: "sky-harbourview-myga", label: "Sky Harbourview MYGA" },
   { id: "harbourview-fia", label: "Harbourview FIA" },
   { id: "caplock-fia", label: "CapLock FIA" },
-  { id: "topsider-fia", label: "Topsider FIA" },
 ]
 
 export const MYGA_PRODUCTS = [
@@ -23,40 +21,26 @@ export const MYGA_PRODUCTS = [
     id: "harbourview-myga",
     group: "Fixed Annuities",
     name: "Harbourview MYGA",
-    desc: "Multi-Year Guaranteed Annuity rates for 2, 3, 4, 5, 6, 7 and 10-year surrender charge periods.",
+    desc: "Multi-Year Guaranteed Annuity rates for 2,3,4, 5,6, 7, and 10-year surrender charge periods.",
     terms: ["2-Year", "3-Year", "4-Year", "5-Year", "6-Year", "7-Year", "10-Year"],
     bands: [
-      { label: "Standard ($20K+)", values: ["4.80%", "4.95%", "5.35%", "5.15%", "5.75%", "5.30%", "5.85%"] },
-      { label: "Select ($70K+)", values: ["5.15%", "5.30%", "5.70%", "5.50%", "6.10%", "5.65%", "6.20%"] },
-      { label: "Premier ($100K+)", values: ["5.15%", "5.30%", "5.70%", "5.50%", "6.10%", "5.65%", "6.20%"] },
+      { label: "$20,000-$69,999", values: ["5.00%", "5.35%", "5.75%", "5.40%", "5.80%", "5.60%", "5.90%"] },
+      { label: "$70,000+", values: ["5.35%", "5.70%", "6.10%", "5.75%", "6.15%", "5.95%", "6.25%"] },
     ],
-    note: "Rates effective as of the current rate schedule. Subject to change.",
+    note: "Effective 2026-11-20. Eligible states: not confirmed.",
     rateSheet: true,
-  },
-  {
-    id: "horizon-myga",
-    group: "Fixed Annuities",
-    name: "Horizon MYGA",
-    desc: "Guarantee periods of 3, 5, 7 and 10 years. Horizon rates are quoted at application.",
-    terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
-    bands: [
-      { label: "Standard ($20K+)", values: ["—", "—", "—", "—"] },
-      { label: "Select ($70K+)", values: ["—", "—", "—", "—"] },
-      { label: "Premier ($100K+)", values: ["—", "—", "—", "—"] },
-    ],
-    note: "Current Horizon rates are provided by the Sales Desk at the time of application and confirmed on the rate sheet.",
-    rateSheet: true,
-    requestRates: true,
-    detail: "Available terms: 3, 5, 7 and 10 years · Bands: Standard ($20K+), Select ($70K+), Premier ($100K+)",
   },
   {
     id: "currentrate-myga",
     group: "Fixed Annuities",
     name: "CurrentRate MYGA",
-    desc: "CurrentRate Multi-Year Guaranteed Annuity rates, 5-year surrender charge period.",
-    terms: ["5-Year"],
-    bands: [{ label: "Standard ($20K+)", values: ["6.50%"] }],
-    note: "Rates effective as of the current rate schedule. Subject to change.",
+    desc: "CurrentRate Multi-Year Guaranteed Annuity rates 5 year surrender charge period.",
+    terms: ["5-Year Contract"],
+    bands: [
+      { label: "Approved First-Year Rate", values: ["7.15%"] },
+      { label: "Approved Guaranteed Renewal Spread", values: ["1.00%"] },
+    ],
+    note: "Effective 2026-12-07. Eligible states: not confirmed.",
     rateSheet: true,
   },
   {
@@ -66,11 +50,10 @@ export const MYGA_PRODUCTS = [
     desc: "Sky Harbourview Multi-Year Guaranteed Annuity rates for 3, 5, 7 and 10-year surrender charge periods.",
     terms: ["3-Year", "5-Year", "7-Year", "10-Year"],
     bands: [
-      { label: "Standard ($20K+)", values: ["4.85%", "5.40%", "5.70%", "5.90%"] },
-      { label: "Select ($70K+)", values: ["5.20%", "5.75%", "6.05%", "6.25%"] },
-      { label: "Premier ($100K+)", values: ["5.20%", "5.75%", "6.05%", "6.25%"] },
+      { label: "$20,000-$69,999", values: ["5.25%", "5.60%", "5.70%", "5.90%"] },
+      { label: "$70,000+", values: ["5.60%", "5.95%", "6.05%", "6.25%"] },
     ],
-    note: "Rates effective as of the current rate schedule. Subject to change.",
+    note: "Effective 2026-11-20. Eligible states: not confirmed.",
     rateSheet: true,
   },
 ]
@@ -81,7 +64,7 @@ export const FIA_PRODUCTS = [
     group: "Fixed Indexed Annuities",
     name: "Harbourview FIA",
     desc: "Cap and participation rates across major market indices.",
-    terms: ["3 Year", "5 Year", "7 Year", "10 Year"],
+    terms: ["3 Year - Year 1", "5 Year - Year 1", "7 Year - Year 1", "10 Year - Year 1"],
     groups: [
       {
         label: "Participation Rates",
@@ -105,11 +88,11 @@ export const FIA_PRODUCTS = [
       {
         label: "Fixed Rate",
         rows: [
-          { strategy: "Fixed Rate", values: ["7.75%*", "7.25%*", "8.60%*", "9.05%*"] },
+          { strategy: "Fixed Rate*", values: ["7.75%", "7.25%", "9.00%", "9.40%"] },
         ],
       },
     ],
-    note: "* Fixed rates apply to the first contract year. Rates effective as of the current rate schedule and subject to change.",
+    note: "* Fixed rates apply to the first contract year. Effective 2026-11-20. Eligible states: not confirmed.",
     rateSheet: true,
   },
   {
@@ -120,11 +103,11 @@ export const FIA_PRODUCTS = [
     terms: ["5 Year", "7 Year"],
     groups: [
       {
-        label: "Guaranteed Cap Rates",
+        label: "Guaranteed n-yr Caps",
         rows: [
-          { strategy: "S&P 500 Annual Point-to-Point w/ Cap Rate Guarantee*", values: ["9.50%", "9.45%"] },
-          { strategy: "Nasdaq-100 Annual Point-to-Point w/ Cap Rate Guarantee*", values: ["9.50%", "9.45%"] },
-          { strategy: "Russell 2000 Annual Point-to-Point w/ Cap Rate Guarantee*", values: ["9.50%", "9.45%"] },
+          { strategy: "S&P 500 Annual Point-to-Point w/ Cap Rate Guarantee*", values: ["9.60%", "9.55%"] },
+          { strategy: "Nasdaq-100 Annual Point-to-Point w/ Cap Rate Guarantee*", values: ["9.60%", "9.55%"] },
+          { strategy: "Russell 2000 Annual Point-to-Point w/ Cap Rate Guarantee*", values: ["9.60%", "9.55%"] },
         ],
       },
       {
@@ -137,7 +120,7 @@ export const FIA_PRODUCTS = [
         ],
       },
       {
-        label: "Participation Rates",
+        label: "Pars",
         rows: [
           { strategy: "S&P 500 Annual Point-to-Point w/ Participation Rate", values: ["45.00%", "50.00%"] },
           { strategy: "S&P 500 2-Year Annual Point-to-Point w/ Participation Rate", values: ["55.00%", "60.00%"] },
@@ -150,39 +133,8 @@ export const FIA_PRODUCTS = [
         rows: [{ strategy: "Fixed Rate", values: ["3.50%", "3.50%"] }],
       },
     ],
-    note: "* Guaranteed cap rates for the selected Cap Rate Guarantee Strategy. Rates effective as of the current rate schedule and subject to change.",
+    note: "* Guaranteed cap rates for the selected Cap Rate Guarantee Strategy. Effective 2026-11-20. Eligible states: not confirmed.",
     rateSheet: true,
-  },
-  {
-    id: "topsider-fia",
-    group: "Fixed Indexed Annuities",
-    name: "Topsider FIA",
-    desc: "Index crediting strategies across the S&P 500, Nasdaq-100 and Russell 2000, plus a fixed-interest strategy.",
-    terms: ["Rate"],
-    groups: [
-      {
-        label: "Index Strategies",
-        rows: [
-          { strategy: "S&P 500 — Annual Point to Point with Cap Rate", values: ["—"] },
-          { strategy: "S&P 500 — Annual Point to Point with Participation Rate", values: ["—"] },
-          { strategy: "S&P 500 — 2-Year Point to Point with Participation Rate", values: ["—"] },
-          { strategy: "S&P 500 — Monthly Average Annual Point to Point with Cap Rate", values: ["—"] },
-          { strategy: "S&P 500 — Daily Risk Control 5% Participation Rate", values: ["—"] },
-          { strategy: "S&P 500 — Daily Risk Control 10% Participation Rate", values: ["—"] },
-          { strategy: "Nasdaq-100 — Annual Point to Point with Cap Rate", values: ["—"] },
-          { strategy: "Nasdaq-100 — Annual Point to Point with Participation Rate", values: ["—"] },
-          { strategy: "Nasdaq-100 — 2-Year Point to Point with Participation Rate", values: ["—"] },
-          { strategy: "Russell 2000 — Annual Point to Point with Cap Rate", values: ["—"] },
-          { strategy: "Russell 2000 — Annual Point to Point with Participation Rate", values: ["—"] },
-          { strategy: "Russell 2000 — Daily Risk Control 10% Participation Rate", values: ["—"] },
-          { strategy: "Fixed Interest Rate", values: ["—"] },
-        ],
-      },
-    ],
-    note: "Current Topsider rates are provided by the Sales Desk at the time of application and confirmed on the rate sheet.",
-    rateSheet: true,
-    requestRates: true,
-    detail: "13 index strategies across the S&P 500, Nasdaq-100 and Russell 2000, plus a fixed-interest strategy.",
   },
 ]
 

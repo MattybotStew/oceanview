@@ -83,12 +83,14 @@ const FEATURES = [
 export default function AgentPortalPage() {
   return (
     <main>
-      <PageHero
-        eyebrow="For Professionals"
-        title="Agent Portal"
-        titleAccent="Secure access for licensed agents."
-        image="assets/lighthouse.jpg"
-      />
+      <div className="inner-hero-match">
+        <PageHero
+          eyebrow="For Professionals"
+          title="Agent Portal"
+          titleAccent="Secure access for licensed agents."
+          image="assets/local/agent-portal/hero-woman-on-phone.webp"
+        />
+      </div>
 
       <section style={S.section}>
         <div className="ov-container">

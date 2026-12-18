@@ -9,7 +9,6 @@ export const ISSUES = [
   { volume: 2, issue: 1, date: "June 2023", href: "https://oceanviewlife.com/wp-content/uploads/2025/04/Vol2_Issue1_June2023.pdf" },
   { volume: 2, issue: 2, date: "", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000001Mkrd/C7oLGj2_aHkfJC0bY3AFbU5jg6VRZBqay0AgNqkYFVk" },
   { volume: 2, issue: 3, date: "", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000001yVQ9/9hQqwNlUhJOgA9khCkHito17PiENmj10kqLnemQhRGQ" },
-  { volume: 3, issue: 1, date: "", href: "https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000005RH6j/2KPqwPWXF0YlDOMC72MLbef6VLAyPIE8hsOFaBYvTJw" },
 ]
 
 export const HERO = {
@@ -37,7 +36,7 @@ export const INTRO = {
 export const ARCHIVE = {
   eyebrow: "Newsletter archive",
   heading: "Every issue, ready to download",
-  sub: "Ten issues across three volumes. Each issue is a PDF download.",
+  sub: "Nine issues across two volumes. Each issue is a PDF download.",
 }
 
 export const RELATED = {

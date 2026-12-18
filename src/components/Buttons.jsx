@@ -34,11 +34,11 @@ export function PillGhost({ children, hero, light, onClick, style, type, disable
   return <Btn variant={light ? "ghost-light" : "ghost"} size={hero ? "lg" : "sm"} onClick={onClick} style={style} type={type} disabled={disabled} className={className}>{children}</Btn>;
 }
 
-export function TextLink({ children, onClick, color, style }) {
+export function TextLink({ children, onClick, color, style, chevron }) {
   return (
     <button type="button" onClick={onClick} className="ov-text-link" style={{ color: color || "var(--ov-navy-600)", ...style }}>
       <span>{children}</span>
-      <span className="ov-text-link-arrow" aria-hidden="true">→</span>
+      <span className="ov-text-link-arrow" aria-hidden="true">{chevron ? '›' : '→'}</span>
     </button>
   );
 }

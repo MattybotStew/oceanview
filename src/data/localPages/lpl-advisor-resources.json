@@ -1,0 +1,211 @@
+{
+ "slug": "lpl-advisor-resources",
+ "id": "lpl-advisor-resources",
+ "title": "LPL Advisor Resources",
+ "hero": {
+  "title": "Strength. Simplicity. Competitive Value.",
+  "lead": "Dependable retirement solutions built to perform — and simple enough to explain in any client meeting.",
+  "image": "/assets/local/lpl-advisor-resources/hero-Oceanview_two-women-hiking-in-the-woods-fia-account-myga-rates.webp"
+ },
+ "sections": [
+  {
+   "heading": null,
+   "eyebrow": null,
+   "items": [
+    {
+     "type": "link",
+     "t": "Explore Products",
+     "href": "/products/"
+    }
+   ]
+  },
+  {
+   "heading": "Annuity solutions for every retirement goal.",
+   "eyebrow": "FEATURED PRODUCTS",
+   "items": [
+    {
+     "type": "p",
+     "t": "Whether your client is focused on predictable guaranteed growth or index-linked upside with principal protection, Oceanview has a solution built for them."
+    },
+    {
+     "type": "sub",
+     "t": "Harbourview FIA"
+    },
+    {
+     "type": "p",
+     "t": "Designed for clients seeking both asset protection from market volatility and growth potential from market gains — with principal never directly exposed to market loss."
+    },
+    {
+     "type": "link",
+     "t": "View Product Details",
+     "href": "/products/harbourview-fixed-indexed-annuity/"
+    },
+    {
+     "type": "sub",
+     "t": "Horizon MYGA"
+    },
+    {
+     "type": "p",
+     "t": "A Single Premium Deferred Annuity for clients seeking a straightforward retirement savings accumulation vehicle — offering principal protection, a guaranteed interest rate, and tax-deferred earnings."
+    },
+    {
+     "type": "link",
+     "t": "Learn More About MYGAs",
+     "href": "/products/oceanview-horizon/"
+    }
+   ]
+  },
+  {
+   "heading": "Built for advisors who expect more.",
+   "eyebrow": "WHY OCEANVIEW",
+   "items": [
+    {
+     "type": "p",
+     "t": "We focus exclusively on fixed annuity solutions — every product, every rate, and every service decision reflects a singular commitment to the retirement market."
+    },
+    {
+     "type": "sub",
+     "t": "Financial Strength"
+    },
+    {
+     "type": "p",
+     "t": "An A (Excellent) A.M. Best rating backed by the capital strength of Bayview Asset Management."
+    },
+    {
+     "type": "sub",
+     "t": "Transparent by Design"
+    },
+    {
+     "type": "p",
+     "t": "Clear terms, no hidden fees, transparent renewal rates — your clients always know what to expect."
+    },
+    {
+     "type": "sub",
+     "t": "Competitive Rates"
+    },
+    {
+     "type": "p",
+     "t": "Top-tier crediting strategies across fixed and indexed products, consistently among the industry's best."
+    },
+    {
+     "type": "sub",
+     "t": "Advisor-First Support"
+    },
+    {
+     "type": "p",
+     "t": "Fast, responsive, and built around you — from case design to in-force policy service."
+    }
+   ]
+  },
+  {
+   "heading": "How John and Betty protected their savings — while still growing what matters most.",
+   "eyebrow": "CASE STUDY",
+   "items": [
+    {
+     "type": "p",
+     "t": "A retired couple used the Harbourview Fixed Indexed Annuity to shield their savings from market volatility while achieving meaningful growth for their loved ones."
+    },
+    {
+     "type": "link",
+     "t": "Read Their Story",
+     "href": "/case-studies/"
+    }
+   ]
+  },
+  {
+   "heading": "Everything you need to close.",
+   "eyebrow": "ADVISOR RESOURCES",
+   "items": [
+    {
+     "type": "p",
+     "t": "Client brochures, rate sheets, and sales tools — all in one place. Questions? Call the Simplicity Sales Desk: 1-855-805-7684"
+    },
+    {
+     "type": "link",
+     "t": "1-855-805-7684",
+     "href": "tel:18558057684"
+    },
+    {
+     "type": "sub",
+     "t": "CLIENT BROCHURES"
+    },
+    {
+     "type": "link",
+     "t": "CLIENT BROCHURE Harbourview FIA Client Brochure",
+     "href": "http://https"
+    },
+    {
+     "type": "sub",
+     "t": "RATE SHEETS"
+    },
+    {
+     "type": "link",
+     "t": "RATE SHEET Harbourview FIA Client Rate Sheet",
+     "href": "/rates/"
+    },
+    {
+     "type": "link",
+     "t": "RATE SHEET — CALIFORNIA Harbourview FIA Client Rate Sheet (CA)",
+     "href": "/rates/"
+    },
+    {
+     "type": "sub",
+     "t": "SALES TOOLS"
+    },
+    {
+     "type": "link",
+     "t": "ALLOCATION STRATEGY Anchoring Allocations",
+     "href": "/sales-tools/"
+    },
+    {
+     "type": "link",
+     "t": "RETIREMENT PLANNING The New 60/40 Approach",
+     "href": "/sales-tools/"
+    },
+    {
+     "type": "link",
+     "t": "CREDITING STRATEGY S&P 500 Index Crediting Strategy",
+     "href": "/sales-tools/"
+    },
+    {
+     "type": "link",
+     "t": "RATE STRATEGY Rates That Keep Pace",
+     "href": "/sales-tools/"
+    },
+    {
+     "type": "link",
+     "t": "RISK CONTROL S&P 500 Daily Risk Control 10% Vol Strategy",
+     "href": "/sales-tools/"
+    },
+    {
+     "type": "sub",
+     "t": "ADDITIONAL"
+    },
+    {
+     "type": "link",
+     "t": "WHOLESALER MAP Simplicity Wholesaler Map",
+     "href": "/annuity-brochures-applications-forms/"
+    }
+   ]
+  },
+  {
+   "heading": "Ready to bring Oceanview to your clients?",
+   "eyebrow": "GET IN TOUCH",
+   "items": [
+    {
+     "type": "p",
+     "t": "Complete a general inquiry or reach our sales team directly — a dedicated representative will follow up."
+    },
+    {
+     "type": "link",
+     "t": "Contact Us",
+     "href": "/contact/"
+    }
+   ]
+  }
+ ],
+ "images": [
+  "/assets/local/lpl-advisor-resources/01-hero-beach-couple-1024x585.png"
+ ],
+ "blocksIn": 56
+}

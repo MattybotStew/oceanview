@@ -97,15 +97,17 @@ function BoardCard({ name, bio }) {
 
 export default function BoardPage() {
   return (
-    <div style={{ background: "#fff" }}>
-      <PageHero
-        image="assets/lighthouse.jpg"
-        eyebrow="Board of Directors"
-        title="Independent oversight. Proven expertise."
-        subtitle="Our independent Board brings together decades of financial services expertise to provide rigorous governance and strategic oversight of Oceanview Life and Annuity Company."
-        ctaPrimary="Leadership"
-        onPrimary={() => { window.location.hash = 'leadership'; }}
-      />
+    <main style={{ background: "#fff" }}>
+      <div className="board-hero-match">
+        <PageHero
+          image="assets/local/board/hero-sunset-beach.webp"
+          eyebrow="Board of Directors"
+          title="Independent oversight. Proven expertise."
+          subtitle="Our independent Board brings together decades of financial services expertise to provide rigorous governance and strategic oversight of Oceanview Life and Annuity Company."
+          ctaPrimary="Leadership"
+          onPrimary={() => { window.location.hash = 'leadership'; }}
+        />
+      </div>
 
       <section style={S.section}>
         <div className="ov-container">
@@ -123,12 +125,13 @@ export default function BoardPage() {
             eyebrow="Work With Us"
             title="Backed by experienced leadership"
             titleAccent="built for the long term."
+            headingStyle={{ fontWeight: 400, fontSize: "clamp(28px, 3vw, 43.2px)", lineHeight: 1.1 }}
             body="Our board brings decades of insurance, finance, and regulatory expertise — giving advisors and clients the confidence of a well-governed company."
             cta="Contact Us"
             onClick={() => { window.location.hash = 'contact'; }}
           />
         </div>
       </section>
-    </div>
+    </main>
   );
 }

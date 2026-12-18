@@ -1,0 +1,337 @@
+[
+ {
+  "route": "harbourview-fia",
+  "localPath": "/products/harbourview-fixed-indexed-annuity/",
+  "repoDoc": 15218,
+  "localDoc": 16359,
+  "heightDelta": 1141,
+  "text": {
+   "repo": 102,
+   "local": 118,
+   "pairs": 98,
+   "repoOnly": 4,
+   "localOnly": 20
+  },
+  "images": {
+   "repo": 1,
+   "local": 1,
+   "matched": 1,
+   "sameHashes": 1,
+   "nameMatched": 0,
+   "repoOnly": 0,
+   "localOnly": 0,
+   "aspectBad": []
+  },
+  "repoOnlyText": [
+   {
+    "tag": "P",
+    "text": "S&P 500 Annual Point-to-Point with Cap Rate, Year 1.",
+    "y": 1443
+   },
+   {
+    "tag": "P",
+    "text": "Effective 2026-11-20. Eligible states: not confirmed.",
+    "y": 1483
+   },
+   {
+    "tag": "P",
+    "text": "Surrender-charge percentages may vary by state.",
+    "y": 8680
+   },
+   {
+    "tag": "P",
+    "text": "id=\"pdt-important-information\" style=\"scroll-margin-top:140px;\">",
+    "y": 12887
+   }
+  ],
+  "localOnlyText": [
+   {
+    "tag": "P",
+    "text": "Harbourview FIA",
+    "y": 228
+   },
+   {
+    "tag": "P",
+    "text": "Product overview",
+    "y": 1461
+   },
+   {
+    "tag": "P",
+    "text": "Why Harbourview FIA",
+    "y": 1982
+   },
+   {
+    "tag": "H2",
+    "text": "How Harbourview FIA Works",
+    "y": 2873
+   },
+   {
+    "tag": "P",
+    "text": "When it may fit",
+    "y": 3543
+   },
+   {
+    "tag": "P",
+    "text": "A deliberate tradeoff",
+    "y": 4293
+   },
+   {
+    "tag": "P",
+    "text": "Crediting approaches",
+    "y": 4702
+   },
+   {
+    "tag": "P",
+    "text": "Allocation options",
+    "y": 5492
+   },
+   {
+    "tag": "H2",
+    "text": "Allocation Options Available",
+    "y": 5520
+   },
+   {
+    "tag": "P",
+    "text": "Premium can be allocated across the following crediting strategies.",
+    "y": 5584
+   },
+   {
+    "tag": "P",
+    "text": "Choosing a strategy",
+    "y": 6361
+   },
+   {
+    "tag": "H2",
+    "text": "Understand the Cap",
+    "y": 7048
+   },
+   {
+    "tag": "P",
+    "text": "Accessing your money",
+    "y": 8525
+   },
+   {
+    "tag": "P",
+    "text": "*Surrender-charge percentages may vary by state.",
+    "y": 9420
+   },
+   {
+    "tag": "P",
+    "text": "Added protection",
+    "y": 9784
+   },
+   {
+    "tag": "P",
+    "text": "Settlement options",
+    "y": 11071
+   },
+   {
+    "tag": "P",
+    "text": "Annuities, Explained",
+    "y": 12050
+   },
+   {
+    "tag": "P",
+    "text": "Retirement Planning in Practice",
+    "y": 12394
+   },
+   {
+    "tag": "P",
+    "text": "For Financial Professionals",
+    "y": 12769
+   },
+   {
+    "tag": "H2",
+    "text": "Important Information",
+    "y": 13559
+   }
+  ],
+  "imgRepoOnly": [],
+  "imgLocalOnly": []
+ },
+ {
+  "route": "harbourview-myga",
+  "localPath": "/products/harbourview-fixed-annuity-series/",
+  "repoDoc": 13388,
+  "localDoc": 13381,
+  "heightDelta": -7,
+  "text": {
+   "repo": 112,
+   "local": 103,
+   "pairs": 92,
+   "repoOnly": 20,
+   "localOnly": 11
+  },
+  "images": {
+   "repo": 1,
+   "local": 1,
+   "matched": 1,
+   "sameHashes": 1,
+   "nameMatched": 0,
+   "repoOnly": 0,
+   "localOnly": 0,
+   "aspectBad": []
+  },
+  "repoOnlyText": [
+   {
+    "tag": "P",
+    "text": "Standard band ($20,000–$69,999). $70,000+ band: 5.35%–6.25% by term.",
+    "y": 1392
+   },
+   {
+    "tag": "P",
+    "text": "Effective 2026-11-20. Eligible states: not confirmed.",
+    "y": 1432
+   },
+   {
+    "tag": "P",
+    "text": "What is an MVA? A Market Value Adjustment may apply to withdrawals that are subject to surrender charges. The MVA can increase or decrease the surrender value of the applicable withdrawal depending on market interest rates and the formula described in the contract. The MVA does not apply in California. Learn More About Market Value Adjustments.",
+    "y": 6148
+   },
+   {
+    "tag": "P",
+    "text": "Multi-Year Rate Certainty",
+    "y": 7790
+   },
+   {
+    "tag": "P",
+    "text": "Know the applicable rate for the selected guarantee period. May be worth considering when the client priority is: “I want to know my rate in advance.”",
+    "y": 7821
+   },
+   {
+    "tag": "P",
+    "text": "Annual Rate Responsiveness",
+    "y": 7790
+   },
+   {
+    "tag": "P",
+    "text": "Know the first-year rate and the contract-defined methodology that determines the credited rate annually beginning in year two. May be worth considering when the client priority is: “I want some connection to future interest rates.”",
+    "y": 7821
+   },
+   {
+    "tag": "P",
+    "text": "Learn How MYGAs Work.",
+    "y": 8660
+   },
+   {
+    "tag": "P",
+    "text": "Current Rate Sheet. Product Spec Sheet. Client Brochure. Forms & Documents. State Availability. Compare Harbourview & CurrentRate. Client Conversation Tools. Discuss a Case With Sales. Agent Portal.",
+    "y": 10020
+   },
+   {
+    "tag": "P",
+    "text": "This material is intended for general educational purposes and does not provide individualized investment, tax or legal advice or recommend the purchase or replacement of any financial product.",
+    "y": 10287
+   },
+   {
+    "tag": "P",
+    "text": "The Harbourview Multi-Year Guaranteed Annuity is a single premium deferred annuity designed for long-term retirement purposes. Product features, form numbers, rates, guarantees, surrender provisions and availability may vary by state.",
+    "y": 10348
+   },
+   {
+    "tag": "P",
+    "text": "Rates are guaranteed for the guarantee period selected at policy issue, subject to the terms of the contract. At the end of a guarantee period, a new renewal rate may apply. Future renewal rates are not known in advance and may be higher or lower than the initial rate, subject to applicable contractual guarantees.",
+    "y": 10434
+   },
+   {
+    "tag": "P",
+    "text": "Guarantees are subject to the claims-paying ability of Oceanview Life and Annuity Company.",
+    "y": 10519
+   },
+   {
+    "tag": "P",
+    "text": "Withdrawals in excess of applicable free partial withdrawal amounts may be subject to surrender charges and a Market Value Adjustment. An MVA may increase or decrease the amount received depending on market interest rates and the contract formula. MVA provisions do not apply in California.",
+    "y": 10557
+   },
+   {
+    "tag": "P",
+    "text": "Withdrawals reduce contract value and may reduce future interest or other contract benefits. Taxable distributions may be subject to ordinary income tax. Certain taxable distributions before age 59½ may also be subject to an additional federal tax unless an exception applies.",
+    "y": 10642
+   },
+   {
+    "tag": "P",
+    "text": "Annuities purchased within an IRA or another tax-qualified retirement arrangement do not provide additional tax deferral because the underlying account is already tax-deferred. Other contractual guarantees and insurance features should be evaluated independently.",
+    "y": 10728
+   },
+   {
+    "tag": "P",
+    "text": "Oceanview Life and Annuity Company and its representatives do not provide tax or legal advice. Consult qualified tax and legal professionals regarding your individual circumstances.",
+    "y": 10813
+   },
+   {
+    "tag": "P",
+    "text": "Annuities are products of the insurance industry. They are not guaranteed by a bank or credit union, are not insured by the FDIC, NCUA/NCUSIF or any other federal government agency, are not deposits and may lose value.",
+    "y": 10875
+   },
+   {
+    "tag": "P",
+    "text": "Annuities issued by Oceanview Life and Annuity Company, 1331 17th Street, Suite 1050, Denver, CO 80202. In California, Oceanview does business as Oceanview Life and Annuity Insurance Company.",
+    "y": 10936
+   },
+   {
+    "tag": "P",
+    "text": "id=\"pdt-important-information\" style=\"scroll-margin-top:140px;\">",
+    "y": 11210
+   }
+  ],
+  "localOnlyText": [
+   {
+    "tag": "P",
+    "text": "Harbourview MYGA",
+    "y": 274
+   },
+   {
+    "tag": "P",
+    "text": "Product overview",
+    "y": 1406
+   },
+   {
+    "tag": "P",
+    "text": "When to explore",
+    "y": 3761
+   },
+   {
+    "tag": "P",
+    "text": "What to consider",
+    "y": 4410
+   },
+   {
+    "tag": "P",
+    "text": "What is an MVA? A Market Value Adjustment may apply to withdrawals that are subject to surrender charges. The MVA can increase or decrease the surrender value of the applicable withdrawal depending on market interest rates and the formula described in the contract. The MVA does not apply in California.",
+    "y": 6071
+   },
+   {
+    "tag": "P",
+    "text": "End of guarantee period",
+    "y": 6237
+   },
+   {
+    "tag": "P",
+    "text": "Multi-Year Rate Certainty. Know the applicable rate for the selected guarantee period. May be worth considering when the client priority is: “I want to know my rate in advance.”",
+    "y": 7732
+   },
+   {
+    "tag": "P",
+    "text": "Annual Rate Responsiveness. Know the first-year rate and the contract-defined methodology that determines the credited rate annually beginning in year two. May be worth considering when the client priority is: “I want some connection to future interest rates.”",
+    "y": 7732
+   },
+   {
+    "tag": "P",
+    "text": "Annuities, explained",
+    "y": 8450
+   },
+   {
+    "tag": "P",
+    "text": "Retirement planning in practice",
+    "y": 8764
+   },
+   {
+    "tag": "P",
+    "text": "For financial professionals",
+    "y": 9889
+   }
+  ],
+  "imgRepoOnly": [],
+  "imgLocalOnly": []
+ }
+]

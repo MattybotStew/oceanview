@@ -7,7 +7,7 @@ export function assetUrl(path) {
   return `${import.meta.env.BASE_URL}${normalized}`
 }
 
-export function Eyebrow({ light, children, style }) {
+export function Eyebrow({ light, compact, children, style }) {
   const lineColor    = light ? 'rgba(112,186,191,.6)' : '#2494C1'
   const textColor    = light ? '#70BABF' : '#2494C1'
 
@@ -17,8 +17,8 @@ export function Eyebrow({ light, children, style }) {
       <span style={{
         fontFamily: 'var(--ov-ff-sans)',
         fontWeight: 600,
-        fontSize: 11,
-        letterSpacing: '0.1em',
+        fontSize: compact ? 10 : 11,
+        letterSpacing: compact ? '1.4px' : '0.1em',
         textTransform: 'uppercase',
         color: textColor,
       }}>

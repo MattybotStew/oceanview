@@ -977,7 +977,7 @@ function Layout() {
         <div style={S.cardHd}>Landing-page helpers</div>
         <div style={S.note}>
           <span style={S.mono}>.nsg-split</span> / <span style={S.mono}>.nsg-split-reverse</span> — two-column content for National Senior Games (and similar landings); stacks ≤ breakpoint in tokens.css<br />
-          Partner landings (Cetera, LPL) share hero card + navy/teal band patterns via <span style={S.mono}>PartnerLandingPage</span>
+          Partner landings (Cetera, LPL) share the refined microsite shell <span style={S.mono}>PartnerMicrosite</span> — local utility bar, compact hero, rate groups, product stories, resources, strength strip, support panels, final band, disclosures (<span style={S.mono}>.pm-*</span> in tokens.css)
         </div>
       </div>
     </div>

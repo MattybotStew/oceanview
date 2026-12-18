@@ -23,7 +23,7 @@ const DISCLOSURES = APPLICATION_PRODUCTS.flatMap(p =>
 )
 
 const S = {
-  h2:   { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(26px,3vw,40px)', letterSpacing: '-0.025em', lineHeight: 1.12, margin: 0 },
+  h2:   { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,3vw,43.2px)', letterSpacing: '-0.025em', lineHeight: 1.1, margin: 0 },
   lede: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, lineHeight: 1.7, margin: 0, maxWidth: '60ch' },
 }
 
@@ -89,48 +89,33 @@ const MYGA_BROCHURES = [
   {
     icon: Shield,
     tag: 'Multi-Year Guaranteed Annuity',
-    title: 'Horizon MYGA Product Brochure',
-    body: 'An overview of the Horizon MYGA — predictable, tax-deferred growth through a guaranteed interest rate over a defined accumulation period.',
-  },
-  {
-    icon: Shield,
-    tag: 'Multi-Year Guaranteed Annuity',
     title: 'Sky Harbourview MYGA Product Brochure',
     docTitle: 'Sky Harbourview MYGA Brochure',
-    body: 'An overview of the Sky Harbourview MYGA — guaranteed returns, tax-deferred growth, and a death benefit for beneficiaries included at no additional cost.',
+    body: 'An overview of the Sky Harbourview MYGA — guaranteed returns, tax-deferred growth, and a death benefit included for beneficiaries at no additional cost.',
   },
-]
-
-const FLEX_BROCHURES = [
   {
     icon: RefreshCw,
-    tag: 'Fixed Annuities with Flexibility',
-    title: 'Current Rate Fixed Annuity Brochure',
+    tag: 'Multi-Year Guaranteed Annuity',
+    title: 'CurrentRate MYGA Product Brochure',
     docTitle: 'CurrentRate MYGA Brochure',
-    body: 'An overview of the Current Rate Fixed Annuity — guaranteed interest today with the flexibility to adjust your growth approach as retirement goals evolve.',
-  },
-  {
-    icon: TrendingUp,
-    tag: 'Fixed Annuities with Flexibility',
-    title: 'Harbourview Fixed Indexed Annuity Brochure',
-    docTitle: 'Harbourview FIA Brochure',
-    body: 'An overview of the Harbourview FIA — index-linked interest crediting with 100% principal protection, multiple crediting strategies, and flexible term options.',
+    body: 'An overview of the CurrentRate MYGA — guaranteed interest today with the flexibility to adjust your growth approach as retirement goals evolve.',
   },
 ]
 
 const FIA_BROCHURES = [
   {
+    icon: TrendingUp,
+    tag: 'Fixed Indexed Annuity',
+    title: 'Harbourview Fixed Indexed Annuity Brochure',
+    docTitle: 'Harbourview FIA Brochure',
+    body: 'An overview of the Harbourview FIA — index-linked interest crediting with 100% principal protection, multiple crediting strategies, and flexible term options.',
+  },
+  {
     icon: BarChart2,
     tag: 'Fixed Indexed Annuity',
     title: 'CapLock Fixed Indexed Annuity Brochure',
     docTitle: 'CapLock FIA Brochure',
-    body: 'An overview of CapLock — clearly defined index crediting parameters with transparency around how interest is credited to the contract.',
-  },
-  {
-    icon: ArrowUpFromLine,
-    tag: 'Fixed Indexed Annuity',
-    title: 'Topsider Fixed Indexed Annuity Brochure',
-    body: 'An overview of Topsider — an accumulation-focused fixed indexed annuity built to emphasize upside growth potential within a protected framework.',
+    body: 'An overview of CapLock FIA — clearly defined index crediting parameters with transparency around how interest is credited to the contract.',
   },
 ]
 
@@ -164,7 +149,6 @@ function DocRow({ label, title, url }) {
 function BrochuresPanel() {
   const bands = [
     { bg: '#fff', eyebrow: 'Fixed Annuities', title: 'MYGA & Fixed Annuity Brochures', lede: 'Client-ready overviews for our multi-year guaranteed annuity and fixed annuity products.', items: MYGA_BROCHURES, tint: true },
-    { bg: 'var(--ov-surface-tint)', eyebrow: 'Fixed Annuities with Flexibility', title: 'Flexible growth brochures', lede: 'Current Rate and Harbourview FIA — the same grouping used in the product navigation.', items: FLEX_BROCHURES, tint: true },
     { bg: 'var(--ov-navy-1000)', eyebrow: 'Fixed Indexed Annuities', title: 'FIA Brochures', lede: 'Overviews of our index-linked annuity products — clear explanations of how each product works and who it suits.', items: FIA_BROCHURES, dark: true },
   ]
   return (
@@ -276,11 +260,11 @@ export default function BrochuresPage() {
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>Client Resources</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,62px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '18ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '18ch' }}>
             Brochures, Applications &amp; Forms
           </h1>
           <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '56ch' }}>
-            Product brochures, specification sheets, state-specific application packages, and service forms — ready to view or download as PDF.
+            Product brochures, specification sheets, application packets, and service forms — ready to view or download as PDF.
           </p>
         </div>
       </section>

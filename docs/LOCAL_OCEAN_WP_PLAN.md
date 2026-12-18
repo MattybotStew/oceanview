@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Local site** | `ocean` → `~/Local Sites/ocean/app/public/` |
+| **Local site** | `oceanview` → `~/Local Sites/oceanview/app/public/` (`https://oceanview.local/`) |
 | **Staging source** | WP Engine **Oceanview** → **Stg** (`oceanviewstg.wpengine.com`) |
 | **Prototype (truth)** | This repo — `npm run dev` → `#home`, `#products`, `#contact`, etc. |
 | **Visual diff spec** | [Figma Design QA](https://www.figma.com/design/fe7PYQtVJ2pNZ1VR6lznWz/2026-Oceanview-Design?node-id=9253-2) (WP left, prototype right) |
@@ -20,13 +20,13 @@
 - [x] WP Admin → **Settings → Permalinks → Save** once.
 - [x] Front page loads and matches staging (not empty WP).
 - [x] Note active **child theme** path:  
-      `~/Local Sites/ocean/app/public/wp-content/themes/<child-theme>/`  
+      `~/Local Sites/oceanview/app/public/wp-content/themes/<child-theme>/`  
       → **`oceanviewlife`** (a top-level theme, *not* `x-child` / `x`).
 
 **Terminal:**
 
 ```bash
-cd ~/Local\ Sites/ocean/app/public
+cd ~/Local\ Sites/oceanview/app/public
 ls wp-content/themes
 ```
 
@@ -103,7 +103,7 @@ Never push Local DB to **production** without staging sign-off and snapshot.
 
 ```text
 Read AGENTS.md “Master plan — WordPress vs prototype”, docs/LOCAL_OCEAN_WP_PLAN.md, docs/DESIGN_QA_WP_HANDOFF.md.
-Local root: ~/Local Sites/ocean/app/public/  Theme: oceanviewlife
+Local root: ~/Local Sites/oceanview/app/public/  Theme: oceanviewlife
 Phase 1 (Q0) is LIVE on WPE staging and verified — next: Phase 2 WPBakery (Products nav, Contact tabs, Blog grid, Home bands).
 Compare to npm run dev (hash routes). Ticker stays on WP (104px stack). Scope: layout/type/UI only, not copy.
 ```
