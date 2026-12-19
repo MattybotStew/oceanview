@@ -22,6 +22,7 @@
 | 02 | 2026-12-19 | Add `html, body { overflow-x: clip; }` (`/pickleball/` `+130px` desktop overflow → `0px`), boost `.ov-prd-card--dark .ov-prd-rate-lbl` contrast (`0.55 → 0.78`), and clear all `<44px` mobile tap targets across all 92 pages (`92 → 0`) | Theme | `oceanviewlife/oceanview-wpbakery.css` (`9470dc9`, `c39335d`) | ✅ | ✅ | ⏳ | ⏳ |
 | 03 | 2026-12-19 | Render `/blog/` featured hero heading as `<h1 class="ov-h2">` (`h1=0 → h1=1`) | Plugin (`tcm-vc`) | `tcm-vc/class/vc_featured_post.php:91` | ✅ | ✅ | ⏳ | ⏳ |
 | 04 | 2026-12-19 | Add `'extra_class' => ''` default + `esc_attr()` (clears PHP 8.2 `Undefined variable $extra_class` warning) | Plugin (`tcm-vc`) | `tcm-vc/class/vc_products_accordion_details.php:146-158` | ✅ | ✅ | ⏳ | ⏳ |
+| 05 | 2026-12-19 | Complete all 14 `PP Editorial New`/`PP Mori` `@font-face` rules + `"Editorial New"` alias (fixes `/rates/`, `/contact-us/`, `/compliance-corner/` fallback); align Home, Compliance Corner, Renewal Rates, MYGA Comparison headings & `td.ov-cr-rate` cells to upright `400`; remove Home/LPL/Cetera hero heading italics (`B02` + `B04` promoted) | Theme | `oceanviewlife/oceanview-wpbakery.css` (`b3e05fa`) | ✅ | ✅ | ⏳ | ⏳ |
 
 ---
 
@@ -32,9 +33,7 @@
 | # | Priority | Change | Target (when promoted to Local WP) | Mirror (`:4174`) | Local WP | Staging | Prod | Notes |
 |---|---|---|---|:---:|:---:|:---:|:---:|---|
 | B01 | P1 | Solve `PROFESSIONALS` double-popup flow: kept 2 links (`Agent Portal`, `Sales Tools`) + `View all professional resources ›` + `"For licensed financial professionals only."`; clicking any link in Popup #1 sets `snp_snppopup-welcome2221=1; path=/; SameSite=Lax` so Popup #2 only fires on direct landings; full-card border hover + chevron nudge + `44×44` close btn | `oceanviewlife/header.php`, `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified both paths in Playwright (Path A skips `#2221`; Path B direct visit fires `#2221`) |
-| B02 | P1 | Home `<h1>` & card/banner headings aligned to upright `400` weight (removed `800` + italic overrides); LPL hero & closing banner upright accent | `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified on `/` & `/lpl-landing-page/` (`w400`, `fontStyle: normal`) |
 | B03 | P1 | Dark-hero eyebrow contrast (`#2494C1` → `#70BABF`) on Products, MYGA, FIA, Client Resources, navy bands, and dark CTA banners | `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified `rgb(112, 186, 191)` on `/products/` & `/client-resources/` |
-| B04 | P1 | Fix `/rates/` `<h1>` font fallback (`"Editorial New"` → `"PP Editorial New"` via `.ov-h1..h3` `--ov-ff-display` + `"Editorial New"` `@font-face` alias) | `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified `PP Editorial New` loaded & rendered on `/rates/` |
 | B05 | P1 | Fix mobile `/products/` sticky sub-nav: slide away via `.is-past` once scrolled past product catalog (never covers footer, zero layout jump) & fit both category pills side-by-side (`175×44`, zero clipping) at `390px` | `oceanview-wpbakery.css`, `tcm-vc/class/vc_prd_scrollspy_nav.php` | ✅ | ⏳ | ⏳ | ⏳ | Verified at `390×844` (stuck + footer) |
 
 ---

@@ -32,8 +32,13 @@ Shared session log for all AI agents. Newest entries at the top.
     - `B04`: `/rates/` `<h1>` renders loaded `PP Editorial New` (`w400`) + `"Editorial New"` font alias added.
     - `B05`: Mobile `/products/` (`390×844`) shows both category pills side-by-side (`175×44`, unclipped) and slides `.ov-prd-nav` away (`.is-past`) once scrolled past the catalog so the footer is unobstructed.
   - Updated `docs/LOCAL_CHANGES_QUEUE.md` Section 2 (`Mirror ✅ / Local WP ⏳ / Staging ⏳ / Prod ⏳`).
+- **Local WP font-weight & `@font-face` audit + fixes verified live on `https://oceanview.local/`:**
+  - Audited 17 core pages on `https://oceanview.local/` and fixed `oceanviewlife/oceanview-wpbakery.css` (committed & pushed to private `MattybotStew/oceanview-wp-theme`, and mirrored into `wp-mirror/` without overwriting `B01`/`B03`/`B05`):
+    - Declared all 14 bundled `.otf` files (`PP Editorial New` 200/400/800 + `PP Mori` 200/400/600/900 normal & italic) + `"Editorial New"` `@font-face` alias + `#content .ov-h1..h3` `--ov-ff-display` (cleared Times New Roman fallback on `/rates/`, `/contact-us/`, `/compliance-corner/`).
+    - Aligned Home (`/`), Compliance Corner (`page-id-1951`), Renewal Rates (`page-id-6728`), and MYGA Comparison (`.ov-myga-hero`) `800` heading overrides to `400`, removed Home/LPL/Cetera hero heading italics, and changed `td.ov-cr-rate` (`600 → 400`, eliminating faux-bold on `PP Editorial New`). Kept intentional `800` stat numbers & product category pill labels matching React.
+  - Re-audited all 17 live pages on `https://oceanview.local/`: every `h1`/`h2` now computes as `PP Editorial New 400 normal`. Promoted `#05` (`B02` + `B04`) into Section 1 of `docs/LOCAL_CHANGES_QUEUE.md`.
 
-**Next:** Let Matt explore `B01–B05` live at `http://localhost:4174/`; once he signs off on what he wants kept, port approved changes cleanly to Local WP (`oceanviewlife` + `tcm-vc`) — still holding all WPE staging/prod uploads until Matt explicitly says go.
+**Next:** Continue iterating on `B01`/`B03`/`B05` in `http://localhost:4174/` and port approved items to Local WP — holding all WPE staging/prod uploads until Matt explicitly says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 
