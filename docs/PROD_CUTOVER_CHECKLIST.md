@@ -7,18 +7,21 @@
 
 ## Phase A — Before Cutover (On Staging + Local Theme)
 
-### 1. Promote Local Theme QA Commit (`9470dc9`) to Staging via SFTP
-Only **2 files** changed in private repo `MattybotStew/oceanview-wp-theme` since the Dec 14 staging sync (`45c81d7..9470dc9`):
-- `wp-content/themes/oceanviewlife/footer.php` — update-safe `window.snp_resp` guard (eliminates Ninja Popups 4.7.5 `Syntax error, unrecognized expression: #` on `/professionals/`, `/sales-tools/`, `/product-brochures/`, `/agent-portal/`).
-- `wp-content/themes/oceanviewlife/oceanview-wpbakery.css` — `html, body { overflow-x: clip; }` (fixes `/pickleball/` `+130px` desktop overflow), `.ov-prd-card--dark .ov-prd-rate-lbl` contrast (`0.55 → 0.78`), and `@media (max-width: 767px)` `≥44px` tap targets (`.ov-footer-social-btn`, footer checkbox, `.ov-btn`, `.ov-text-link`, `.ov-back-link`, `.gform_button`).
+### 1. Promote Local Theme & `tcm-vc` Fixes (`c39335d`) to Staging via SFTP (when ready)
+Only **4 files** changed on Local since the Dec 14 staging sync (nothing uploaded until you say go):
+- **Theme (`MattybotStew/oceanview-wp-theme` @ `45c81d7..c39335d`):**
+  - `wp-content/themes/oceanviewlife/footer.php` — update-safe `window.snp_resp` guard (eliminates Ninja Popups 4.7.5 `Syntax error, unrecognized expression: #` on `/professionals/`, `/sales-tools/`, `/product-brochures/`, `/agent-portal/`).
+  - `wp-content/themes/oceanviewlife/oceanview-wpbakery.css` — `html, body { overflow-x: clip; }` (fixes `/pickleball/` `+130px` desktop overflow), `.ov-prd-card--dark .ov-prd-rate-lbl` contrast (`0.55 → 0.78`), and `@media (max-width: 767px)` `≥44px` tap targets across all 92 published pages (`92 → 0`).
+- **Custom Oceanview plugin (`tcm-vc`, on Local):**
+  - `wp-content/plugins/tcm-vc/class/vc_featured_post.php` — `<h1 class="ov-h2">` so `/blog/` (`id=1933`) has a proper `<h1>`.
+  - `wp-content/plugins/tcm-vc/class/vc_products_accordion_details.php` — add `'extra_class' => ''` default + `esc_attr()` (eliminates PHP 8.2 `Undefined variable $extra_class` warning).
 
-> Never push the Local DB to staging. Upload only the two theme files via `docs/wpbakery/staging-patch/remote.sh` and `cmp` after download.
+> Never push the Local DB to staging. Upload only the 4 files above via `docs/wpbakery/staging-patch/remote.sh` and `cmp` after download.
 
-### 2. Fix 3 Live Copy Typos + `/blog/` H1 Directly in Staging WP Admin
+### 2. Fix 3 Live Copy Typos Directly in Staging WP Admin
 - [ ] **Post `#7502` (`/insights/`):** `"4 Artices"` → `"4 Articles"`
 - [ ] **Post `#61` (`/products/`):** `"Anual"` → `"Annual"`
 - [ ] **Post `#7580` (`/fia-overview/`):** `"credits are calculated..."` → `"Credits are calculated..."` (and confirm with stakeholders whether hero `"three products"` should read `"two products"` to match `"TWO FIA PRODUCTS"`).
-- [ ] **Post `#1933` (`/blog/`):** Confirm hero title renders as `<h1>` (currently `h1=0` on Local/staging).
 
 ### 3. Compliance & ACF Shared-Rates Sign-Off (Critical!)
 Since Dec 14 removed the `ov_rates_public_enabled()` environment gate in `inc/shared-rates.php`, **whatever is saved in ACF renders live immediately on production**. Before pushing staging → prod, verify in WP Admin → Shared Rates:

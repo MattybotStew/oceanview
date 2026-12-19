@@ -14,12 +14,13 @@ Shared session log for all AI agents. Newest entries at the top.
   - **P1:** Uncaught jQuery `Syntax error, unrecognized expression: #` on `/agent-portal/`, `/product-brochures/`, `/professionals/`, `/sales-tools/`; `+130px` desktop overflow on `/pickleball/` at `1440px`; `25` published pages with hardcoded `oceanviewstg.wpengine.com` links/PDFs (needs search-replace on prod cutover).
   - **P2:** Mobile `<44px` tap targets on WP (`.ov-footer-social-btn` `30×30`, footer checkbox `13×20`, `.ov-btn` `43px`, `.ov-text-link` `29px`); `11` pages with `h1 !== 1` (incl. `/blog/` `h1=0`, `/fixed-indexed-annuity-calculator/` `h1=44`); PHP 8.2 warning `$extra_class` in `tcm-vc/class/vc_products_accordion_details.php:157`.
 
-- **Theme fixes committed & pushed (`MattybotStew/oceanview-wp-theme` @ `9470dc9`):**
-  - `footer.php`: added update-safe `window.snp_resp` guard against empty `#snp_popup` value — verified `0` uncaught JS errors across `/professionals/`, `/sales-tools/`, `/product-brochures/`, `/agent-portal/` even on viewport resize.
-  - `oceanview-wpbakery.css`: added `html, body { overflow-x: clip; }` (verified `/pickleball/` `1440px` `sw: 1440`, down from `1570`), boosted `.ov-prd-card--dark .ov-prd-rate-lbl` contrast (`0.55 → 0.78`), and added `@media (max-width: 767px)` `≥44px` touch targets (`.ov-footer-social-btn` `44×44`, footer checkbox `44×44` hitbox preserving `20×20` box, `.ov-btn`, `.ov-text-link`, `.ov-back-link`, `.gform_button`).
-- **Prod runbook:** wrote `docs/PROD_CUTOVER_CHECKLIST.md` covering SFTP staging promotion of the 2 updated theme files, the 3 WP Admin typos + `/blog/` H1, ACF rate schedule sign-off, WPE backup + `oceanviewstg.wpengine.com` search-replace, post-cutover smoke tests, and rollback.
+- **Local WP fixes verified across all 92 pages (nothing uploaded to WPE staging — holding until Matt says go):**
+  - **Theme (`MattybotStew/oceanview-wp-theme` @ `c39335d`):** `footer.php` (`window.snp_resp` guard → `0` JS errors across all 92 pages); `oceanview-wpbakery.css` (`overflow-x: clip` → `0` overflow at `1440px` & `390px`, dark-card badge opacity `0.55 → 0.78`, and mobile `≤767px` `≥44px` tap targets clearing **all 92 pages from `92 → 0`** — footer social icons, footer/content/Gravity Forms checkboxes, `.ov-btn`/`.ov-text-link`/`.ov-back-link`, filter/rate/MSCI tabs, `.ov-resource-card__icon-link`, Slick carousel dots via `background-clip: content-box`, `.ov-info-card__link`/`.ov-cr-card__pending a`, TrustArc banner buttons).
+  - **Custom plugin (`wp-content/plugins/tcm-vc` on Local):** `vc_featured_post.php:91` (`<h1 class="ov-h2">` so `/blog/` now has `h1=1`), `vc_products_accordion_details.php:146-157` (added `'extra_class' => ''` + `esc_attr()` fixing PHP 8.2 warning).
+  - **Verified:** `92/92` HTTP 200, `0` broken images, `0` JS errors, `0` overflow (`1440px` & `390px`), `0` `<44px` mobile tap targets, `/blog/` `h1=1`, and `tests/shared-rates-regression.php` PASSED.
+- **Prod runbook:** wrote `docs/PROD_CUTOVER_CHECKLIST.md` listing the exact 4 Local files (`footer.php`, `oceanview-wpbakery.css`, `vc_featured_post.php`, `vc_products_accordion_details.php`), the 3 WP Admin typos, ACF rate sign-off, WPE backup + `oceanviewstg.wpengine.com` search-replace, post-cutover smoke tests, and rollback.
 
-**Next:** SFTP-upload `footer.php` and `oceanview-wpbakery.css` (`9470dc9`) to WPE staging when ready, or optionally add `npm run qa` to GitHub Actions CI.
+**Next:** Continue nailing down any remaining Local items (e.g. fixing the 3 WP copy typos on Local or inspecting remaining legacy `h1 !== 1` pages) until Matt says to upload to staging.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 
