@@ -468,6 +468,7 @@ function GlossaryTab() {
 
       <input
         type="text"
+        aria-label="Search glossary terms or definitions"
         placeholder="Search terms or definitions…"
         value={query}
         onChange={e => { setQuery(e.target.value); setLetter(""); }}

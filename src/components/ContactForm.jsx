@@ -116,8 +116,9 @@ export default function ContactForm() {
       {step === 1 && (
         <div style={S.fieldGroup}>
           <div style={S.field}>
-            <label style={S.label}>What brings you here? <span style={{ color: '#2494C1' }}>*</span></label>
+            <label htmlFor="contact-inquiry-type" style={S.label}>What brings you here? <span style={{ color: '#2494C1' }}>*</span></label>
             <select
+              id="contact-inquiry-type"
               style={{ ...S.select, ...focusStyle('type'), color: inquiryType ? '#0D1F4E' : '#828282' }}
               value={inquiryType}
               onChange={e => { setInquiryType(e.target.value); setIsPolicyHolder(''); setIsAppointed(''); setNpn('') }}
@@ -223,34 +224,34 @@ export default function ContactForm() {
             <div style={S.fieldRow2}>
               {[['email', 'Email', 'email'], ['phone', 'Phone', 'tel']].map(([k, label, type]) => (
                 <div key={k} style={{ ...S.field, flex: 1, minWidth: 160 }}>
-                  <label style={S.label}>{label} <span style={{ color: '#2494C1' }}>*</span></label>
-                  <input required type={type} value={form[k]} onChange={setField(k)} onFocus={() => setFocusedField(k)} onBlur={() => setFocusedField(null)} style={{ ...S.input, ...focusStyle(k) }} />
+                  <label htmlFor={`contact-${k}`} style={S.label}>{label} <span style={{ color: '#2494C1' }}>*</span></label>
+                  <input id={`contact-${k}`} required type={type} value={form[k]} onChange={setField(k)} onFocus={() => setFocusedField(k)} onBlur={() => setFocusedField(null)} style={{ ...S.input, ...focusStyle(k) }} />
                 </div>
               ))}
             </div>
 
             <div style={S.fieldRow2}>
               <div style={{ ...S.field, flex: 2, minWidth: 160 }}>
-                <label style={S.label}>State <span style={{ color: '#2494C1' }}>*</span></label>
-                <select required value={form.state} onChange={setField('state')} onFocus={() => setFocusedField('state')} onBlur={() => setFocusedField(null)} style={{ ...S.select, ...focusStyle('state'), color: form.state ? '#0D1F4E' : '#828282' }}>
+                <label htmlFor="contact-state" style={S.label}>State <span style={{ color: '#2494C1' }}>*</span></label>
+                <select id="contact-state" required value={form.state} onChange={setField('state')} onFocus={() => setFocusedField('state')} onBlur={() => setFocusedField(null)} style={{ ...S.select, ...focusStyle('state'), color: form.state ? '#0D1F4E' : '#828282' }}>
                   <option value="" disabled>Select state</option>
                   {US_STATES.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
               </div>
               <div style={{ ...S.field, flex: 1, minWidth: 100 }}>
-                <label style={S.label}>Zip Code <span style={{ color: '#2494C1' }}>*</span></label>
-                <input required type="text" inputMode="numeric" maxLength={5} value={form.zip} onChange={setField('zip')} onFocus={() => setFocusedField('zip')} onBlur={() => setFocusedField(null)} style={{ ...S.input, ...focusStyle('zip') }} />
+                <label htmlFor="contact-zip" style={S.label}>Zip Code <span style={{ color: '#2494C1' }}>*</span></label>
+                <input id="contact-zip" required type="text" inputMode="numeric" maxLength={5} value={form.zip} onChange={setField('zip')} onFocus={() => setFocusedField('zip')} onBlur={() => setFocusedField(null)} style={{ ...S.input, ...focusStyle('zip') }} />
               </div>
             </div>
 
             <div style={S.field}>
-              <label style={S.label}>Question or Comment <span style={{ color: '#2494C1' }}>*</span></label>
-              <textarea required value={form.message} onChange={setField('message')} onFocus={() => setFocusedField('message')} onBlur={() => setFocusedField(null)} style={{ ...S.textarea, ...(focusedField === 'message' ? { borderColor: '#2494C1', boxShadow: '0 0 0 3px rgba(36,148,193,.12)' } : {}) }} placeholder="How can we help?" />
+              <label htmlFor="contact-message" style={S.label}>Question or Comment <span style={{ color: '#2494C1' }}>*</span></label>
+              <textarea id="contact-message" required value={form.message} onChange={setField('message')} onFocus={() => setFocusedField('message')} onBlur={() => setFocusedField(null)} style={{ ...S.textarea, ...(focusedField === 'message' ? { borderColor: '#2494C1', boxShadow: '0 0 0 3px rgba(36,148,193,.12)' } : {}) }} placeholder="How can we help?" />
             </div>
 
             <div style={S.field}>
-              <label style={S.label}>How did you hear about us?</label>
-              <select value={form.heardAbout} onChange={setField('heardAbout')} onFocus={() => setFocusedField('heard')} onBlur={() => setFocusedField(null)} style={{ ...S.select, ...focusStyle('heard'), color: form.heardAbout ? '#0D1F4E' : '#828282' }}>
+              <label htmlFor="contact-heard" style={S.label}>How did you hear about us?</label>
+              <select id="contact-heard" value={form.heardAbout} onChange={setField('heardAbout')} onFocus={() => setFocusedField('heard')} onBlur={() => setFocusedField(null)} style={{ ...S.select, ...focusStyle('heard'), color: form.heardAbout ? '#0D1F4E' : '#828282' }}>
                 <option value="">Select an option</option>
                 {HEARD_OPTIONS.map(o => <option key={o} value={o}>{o}</option>)}
               </select>

@@ -29,8 +29,11 @@ Shared session log for all AI agents. Newest entries at the top.
   - Fixed dark-card rate-badge contrast (`#374151 → rgba(242,252,255,0.78)`) and `"Anual"` → `"Annual"` in `ProductsPage.jsx`, `"4 Artices"` → `"4 Articles"` in `InsightsPage.jsx`, and `"credits are calculated"` → `"Credits are calculated"` in `FIAOverviewPage.jsx`.
   - Added `pull_request` trigger to `.github/workflows/deploy.yml` (deploy job guarded with `github.event_name != 'pull_request'`) so PRs run `npm ci && npm run build` automatically before merge.
   - Identified exact Local WP published post IDs containing the matching typos/staging links (`#7502` `/insights/`, `#61` `/products/`, `#7580` `/fia-overview/`, plus 10+ pages still referencing `oceanviewstg.wpengine.com`).
+- **A11y landmark/label sweep + permanent `npm run qa` gate:**
+  - Fixed all 7 routes flagged across the 86-route landmark/heading/label audit: added `aria-label` on search inputs (`ClientResourcesPage.jsx`, `NewsroomPage.jsx`, `StateApprovalPage.jsx`), wired `htmlFor`/`id` across `ContactForm.jsx` selects/inputs/textarea and `DesignPage.jsx` form samples, switched `LeadershipPage.jsx`, `NavDropdownsPage.jsx`, and `DesignPage.jsx` roots to `<main>`, and replaced `DesignPage.jsx`'s specimen `<h1>` with a styled `<div>` so every route has exactly 1 `<h1>` and 1 `<main>`.
+  - Checked in `scripts/qa-sweep.mjs` wired to `npm run qa` and `npm run check` (`npm run build && npm run qa`).
 
-**Verified:** `npm run build` passes cleanly in `2.03s` (0 warnings, 0 errors); Playwright across all **86 routes** at `390px`: `0` empty/failed lazy chunks, `0` `<44px` non-inline tap targets, `0` horizontal overflow, `0` console/page errors; spot-checked `320 / 390 / 1024 / 1440px` (`0` overflow) and footer checkbox click toggle (`44×44`, `checked: true`).
+**Verified:** `npm run check` (`npm run build` in `2.09s` + `npm run qa` in `10s`): **86 routes × `[1440px, 390px]` PASSED** — `0` errors, `0` overflow, `0` broken images, `0` landmark/label issues, `0` `<44px` mobile targets.
 
 **Loose ends:**
 - Before staging → prod WP cutover: fix matching typos on WP pages (`#7502`, `#61`, `#7580`), confirm `oceanviewstg.wpengine.com` URL search-replace on prod migration, confirm `reviewed_date` (FIA) / `valid_through` in ACF, and confirm client wording on `#fia-overview` (`"three products"` vs `"TWO FIA PRODUCTS"`).

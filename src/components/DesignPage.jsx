@@ -519,7 +519,7 @@ function Typography() {
       <div style={S.card}>
         <div style={S.cardHd}>Live samples</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <h1 style={{ margin: 0 }}>Heading one sample</h1>
+          <div style={{ fontFamily: 'var(--ov-ff-display)', fontSize: 'var(--ov-fz-h1)', fontWeight: 400, lineHeight: 1.08, letterSpacing: '-0.02em', color: '#0D1F4E', margin: 0 }}>Heading one sample</div>
           <h2 style={{ margin: 0 }}>Heading two sample</h2>
           <h3 style={{ margin: 0 }}>Heading three sample</h3>
           <p style={{ margin: 0 }}>Body copy uses PP Mori at 16px / 1.6 with muted navy-grey for long-form readability.</p>
@@ -862,8 +862,8 @@ function Forms() {
       <div style={{ ...S.card, background: 'var(--ov-footer-bg)' }}>
         <div style={{ ...S.cardHd, color: 'rgba(255,255,255,0.5)' }}>Newsletter — dark (Footer)</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 400 }}>
-          <label style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#fff' }}>Email Address</label>
-          <input type="email" placeholder="you@email.com" readOnly style={{
+          <label htmlFor="ds-email" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: '#fff' }}>Email Address</label>
+          <input id="ds-email" type="email" placeholder="you@email.com" readOnly style={{
             height: 44, padding: '0 14px', borderRadius: 6,
             border: '1px solid rgba(255,255,255,.18)',
             background: 'rgba(255,255,255,.06)', color: '#fff',
@@ -880,12 +880,12 @@ function Forms() {
         <div style={S.cardHd}>Contact / light form inputs</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 400 }}>
           <div>
-            <label style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-900)', display: 'block', marginBottom: 6 }}>Full Name</label>
-            <input type="text" placeholder="Your name" readOnly style={lightInput} />
+            <label htmlFor="ds-name" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-900)', display: 'block', marginBottom: 6 }}>Full Name</label>
+            <input id="ds-name" type="text" placeholder="Your name" readOnly style={lightInput} />
           </div>
           <div>
-            <label style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-900)', display: 'block', marginBottom: 6 }}>Message</label>
-            <textarea placeholder="Tell us how we can help…" readOnly style={{
+            <label htmlFor="ds-message" style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-900)', display: 'block', marginBottom: 6 }}>Message</label>
+            <textarea id="ds-message" placeholder="Tell us how we can help…" readOnly style={{
               ...lightInput, height: 'auto', minHeight: 100, padding: '12px 14px', resize: 'vertical',
             }} />
           </div>
@@ -1110,7 +1110,7 @@ export default function DesignPage() {
   const systemSections = SECTIONS.filter(s => s.group === 'system');
 
   return (
-    <div className="ds-page" style={S.page}>
+    <main className="ds-page" style={S.page}>
       <nav className="ds-sidebar" style={S.sidebar} aria-label="Design system sections">
         <div style={S.sbTitle}>WPBakery</div>
         {wpbSections.map(s => (
@@ -1139,6 +1139,6 @@ export default function DesignPage() {
         <Layout />
         <Patterns />
       </div>
-    </div>
+    </main>
   );
 }

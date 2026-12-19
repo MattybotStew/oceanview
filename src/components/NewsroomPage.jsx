@@ -183,6 +183,7 @@ export default function NewsroomPage() {
         <div style={S.searchWrap}>
           <input
             type="text"
+            aria-label="Search newsroom"
             style={S.searchInput}
             placeholder="Search newsroom…"
             value={query}

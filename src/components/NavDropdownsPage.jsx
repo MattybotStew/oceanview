@@ -311,7 +311,7 @@ export default function NavDropdownsPage() {
   const showMobile = view === 'mobile' || view === 'both'
 
   return (
-    <div style={S.page}>
+    <main style={S.page}>
       <div style={S.inner}>
         <h1 style={S.title}>Nav — desktop &amp; mobile</h1>
         <p style={S.lead}>
@@ -418,6 +418,6 @@ export default function NavDropdownsPage() {
           </section>
         )}
       </div>
-    </div>
+    </main>
   )
 }

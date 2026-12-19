@@ -98,7 +98,7 @@ const executiveTeam = [
 
 export default function LeadershipPage() {
   return (
-    <div style={{ background: "#fff" }}>
+    <main style={{ background: "#fff" }}>
       <PageHero
         image="assets/local/leadership/hero-older-couple-agent.webp"
         eyebrow="Leadership"
@@ -163,6 +163,6 @@ export default function LeadershipPage() {
           />
         </div>
       </section>
-    </div>
+    </main>
   );
 }

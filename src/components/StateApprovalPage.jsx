@@ -111,6 +111,7 @@ export default function StateApprovalPage() {
           <div style={{ display: 'flex', gap: 12, marginBottom: 28, flexWrap: 'wrap', alignItems: 'center' }}>
             <input
               type="text"
+              aria-label="Search states"
               placeholder="Search state…"
               value={query}
               onChange={e => setQuery(e.target.value)}
