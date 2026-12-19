@@ -2,6 +2,20 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-19 (Local WP 92-page Playwright QA sweep) — Antigravity (Gemini)
+
+**Ask:** Run a full Playwright QA sweep against Local WordPress (`https://oceanview.local/`).
+
+**Done:**
+- Extracted all **92 published WP pages** (`post_type=page`) and audited every URL at `1440×900` and `390×844` via Playwright, plus inspected `logs/php/error.log`.
+- Saved full prioritized findings to `docs/parity/WP-LOCAL-QA.md`.
+- **Clean baseline:** `92/92` HTTP 200, `0` broken images, `0` mobile overflow at `390px`, `0` real 4xx/5xx requests (only expected local AccessiBe config 404).
+- **Key findings:**
+  - **P1:** Uncaught jQuery `Syntax error, unrecognized expression: #` on `/agent-portal/`, `/product-brochures/`, `/professionals/`, `/sales-tools/`; `+130px` desktop overflow on `/pickleball/` at `1440px`; `25` published pages with hardcoded `oceanviewstg.wpengine.com` links/PDFs (needs search-replace on prod cutover).
+  - **P2:** Mobile `<44px` tap targets on WP (`.ov-footer-social-btn` `30×30`, footer checkbox `13×20`, `.ov-btn` `43px`, `.ov-text-link` `29px`); `11` pages with `h1 !== 1` (incl. `/blog/` `h1=0`, `/fixed-indexed-annuity-calculator/` `h1=44`); PHP 8.2 warning `$extra_class` in `tcm-vc/class/vc_products_accordion_details.php:157`.
+
+**Next:** Either fix the WP theme/JS bugs in `oceanviewlife` (jQuery `#` error, `/pickleball/` overflow, mobile `<44px` CSS) and prepare a staging deploy, or write `docs/PROD_CUTOVER_CHECKLIST.md`.
+
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 
 **Ask:** Review status of repo and Local WordPress (`oceanview.local`), then clean up and commit the repo working tree.
