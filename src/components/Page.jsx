@@ -1,80 +1,102 @@
 // Page.jsx — Top-level shell: hash router + global header/CTA/footer
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import Header from './Header.jsx'
-import HomePage from './HomePage.jsx'
 import Footer from './Footer.jsx'
 import BackToTop from './BackToTop.jsx'
-import FAQPage from './FAQPage.jsx'
-import StubPage from './StubPage.jsx'
-import LeadershipPage from './LeadershipPage.jsx'
-import ProductsPage from './ProductsPage.jsx'
-import CompanyPage from './CompanyPage.jsx'
-import ClientResourcesPage from './ClientResourcesPage.jsx'
-import InsightsPage from './InsightsPage.jsx'
-import ProfessionalsPage from './ProfessionalsPage.jsx'
-import SalesToolsPage from './SalesToolsPage.jsx'
-import AgentFAQsPage from './AgentFAQsPage.jsx'
-import ContactPage from './ContactPage.jsx'
-import LPLLandingPage from './LPLLandingPage.jsx'
-import CeteraLandingPage from './CeteraLandingPage.jsx'
-import NationalSeniorGamesPage from './NationalSeniorGamesPage.jsx'
-import ProtectionForWhatsNextPage from './ProtectionForWhatsNextPage.jsx'
-import BlogPage from './BlogPage.jsx'
-import BlogArticlePage from './BlogArticlePage.jsx'
-import PressReleasePickleballPage from './PressReleasePickleballPage.jsx'
-import PickleballPage from './PickleballPage.jsx'
-import BlogProtectionAgentArticlePage from './BlogProtectionAgentArticlePage.jsx'
-import BlogProtectionClientArticlePage from './BlogProtectionClientArticlePage.jsx'
-import HarbourviewFIAPage from './HarbourviewFIAPage.jsx'
-import HarbourviewMYGAPage from './HarbourviewMYGAPage.jsx'
-import SkyHarbourviewMYGAPage from './SkyHarbourviewMYGAPage.jsx'
-import HorizonMYGAPage from './HorizonMYGAPage.jsx'
-import CurrentRateFIAPage from './CurrentRateFIAPage.jsx'
-import CapLockFIAPage from './CapLockFIAPage.jsx'
-import LevelCapFIAPage from './LevelCapFIAPage.jsx'
-import TopsiderFIAPage from './TopsiderFIAPage.jsx'
-import BoardPage from './BoardPage.jsx'
-import NewsroomPage from './NewsroomPage.jsx'
-import WhitePapersPage from './WhitePapersPage.jsx'
-import CaseStudiesPage from './CaseStudiesPage.jsx'
-import RetirementRiskPage from './RetirementRiskPage.jsx'
-import LifeEventsPage from './LifeEventsPage.jsx'
-import DownloadsPage from './DownloadsPage.jsx'
-import OurStoryPage from './OurStoryPage.jsx'
-import IndividualsPage from './IndividualsPage.jsx'
-import StateApprovalPage from './StateApprovalPage.jsx'
-import DisclaimersPage from './DisclaimersPage.jsx'
-import PrivacyPage from './PrivacyPage.jsx'
-import TermsPage from './TermsPage.jsx'
-import AccessibilityPage from './AccessibilityPage.jsx'
-import AgentPortalPage from './AgentPortalPage.jsx'
-import DesignPage from './DesignPage.jsx'
-import NavDropdownsPage from './NavDropdownsPage.jsx'
-import ProductTabExamplesPage from './ProductTabExamplesPage.jsx'
-import RRSMarketRiskPage from './RRSMarketRiskPage.jsx'
-import RRSInflationRiskPage from './RRSInflationRiskPage.jsx'
-import RRSLongevityRiskPage from './RRSLongevityRiskPage.jsx'
-import RRSInterestRateRiskPage from './RRSInterestRateRiskPage.jsx'
-import LESApproachingRetirementPage from './LESApproachingRetirementPage.jsx'
-import LESMarketVolatilityPage from './LESMarketVolatilityPage.jsx'
-import LESFinancialWindfallPage from './LESFinancialWindfallPage.jsx'
-import LESCareerTransitionsPage from './LESCareerTransitionsPage.jsx'
-import FIAOverviewPage from './FIAOverviewPage.jsx'
-import SP500StrategyPage from './SP500StrategyPage.jsx'
-import RussellStrategyPage from './RussellStrategyPage.jsx'
-import NasdaqStrategyPage from './NasdaqStrategyPage.jsx'
-import BrochuresPage from './BrochuresPage.jsx'
-import AlzheimersAwarenessPage from './AlzheimersAwarenessPage.jsx'
-import RenewalRatesPage from './RenewalRatesPage.jsx'
 import HomeV2Page from './HomeV2Page.jsx'
-import ComparisonPage from './ComparisonPage.jsx'
-import HowMygasComparePage from './HowMygasComparePage.jsx'
-import ComplianceCornerPage from './ComplianceCornerPage.jsx'
-import RatesPage from './RatesPage.jsx'
-import { mygaComparison, fiaComparison } from '../data/comparisons.js'
-import LocalPage from './LocalPage.jsx'
-import { LOCAL_PAGES } from '../data/localPages/index.js'
-import MsciWorldPage from './MsciWorldPage.jsx'
+import { LOCAL_PAGE_TITLES, LOCAL_PAGE_LOADERS } from '../data/localPages/index.js'
+
+// Route-level code splitting: HomeV2Page + chrome stay eager; all other routes load on demand.
+const HomePage = lazy(() => import('./HomePage.jsx'))
+const FAQPage = lazy(() => import('./FAQPage.jsx'))
+const StubPage = lazy(() => import('./StubPage.jsx'))
+const LeadershipPage = lazy(() => import('./LeadershipPage.jsx'))
+const ProductsPage = lazy(() => import('./ProductsPage.jsx'))
+const CompanyPage = lazy(() => import('./CompanyPage.jsx'))
+const ClientResourcesPage = lazy(() => import('./ClientResourcesPage.jsx'))
+const InsightsPage = lazy(() => import('./InsightsPage.jsx'))
+const ProfessionalsPage = lazy(() => import('./ProfessionalsPage.jsx'))
+const SalesToolsPage = lazy(() => import('./SalesToolsPage.jsx'))
+const AgentFAQsPage = lazy(() => import('./AgentFAQsPage.jsx'))
+const ContactPage = lazy(() => import('./ContactPage.jsx'))
+const LPLLandingPage = lazy(() => import('./LPLLandingPage.jsx'))
+const CeteraLandingPage = lazy(() => import('./CeteraLandingPage.jsx'))
+const NationalSeniorGamesPage = lazy(() => import('./NationalSeniorGamesPage.jsx'))
+const ProtectionForWhatsNextPage = lazy(() => import('./ProtectionForWhatsNextPage.jsx'))
+const BlogPage = lazy(() => import('./BlogPage.jsx'))
+const BlogArticlePage = lazy(() => import('./BlogArticlePage.jsx'))
+const PressReleasePickleballPage = lazy(() => import('./PressReleasePickleballPage.jsx'))
+const PickleballPage = lazy(() => import('./PickleballPage.jsx'))
+const BlogProtectionAgentArticlePage = lazy(() => import('./BlogProtectionAgentArticlePage.jsx'))
+const BlogProtectionClientArticlePage = lazy(() => import('./BlogProtectionClientArticlePage.jsx'))
+const HarbourviewFIAPage = lazy(() => import('./HarbourviewFIAPage.jsx'))
+const HarbourviewMYGAPage = lazy(() => import('./HarbourviewMYGAPage.jsx'))
+const SkyHarbourviewMYGAPage = lazy(() => import('./SkyHarbourviewMYGAPage.jsx'))
+const HorizonMYGAPage = lazy(() => import('./HorizonMYGAPage.jsx'))
+const CurrentRateFIAPage = lazy(() => import('./CurrentRateFIAPage.jsx'))
+const CapLockFIAPage = lazy(() => import('./CapLockFIAPage.jsx'))
+const LevelCapFIAPage = lazy(() => import('./LevelCapFIAPage.jsx'))
+const TopsiderFIAPage = lazy(() => import('./TopsiderFIAPage.jsx'))
+const BoardPage = lazy(() => import('./BoardPage.jsx'))
+const NewsroomPage = lazy(() => import('./NewsroomPage.jsx'))
+const WhitePapersPage = lazy(() => import('./WhitePapersPage.jsx'))
+const CaseStudiesPage = lazy(() => import('./CaseStudiesPage.jsx'))
+const RetirementRiskPage = lazy(() => import('./RetirementRiskPage.jsx'))
+const LifeEventsPage = lazy(() => import('./LifeEventsPage.jsx'))
+const DownloadsPage = lazy(() => import('./DownloadsPage.jsx'))
+const OurStoryPage = lazy(() => import('./OurStoryPage.jsx'))
+const IndividualsPage = lazy(() => import('./IndividualsPage.jsx'))
+const StateApprovalPage = lazy(() => import('./StateApprovalPage.jsx'))
+const DisclaimersPage = lazy(() => import('./DisclaimersPage.jsx'))
+const PrivacyPage = lazy(() => import('./PrivacyPage.jsx'))
+const TermsPage = lazy(() => import('./TermsPage.jsx'))
+const AccessibilityPage = lazy(() => import('./AccessibilityPage.jsx'))
+const AgentPortalPage = lazy(() => import('./AgentPortalPage.jsx'))
+const DesignPage = lazy(() => import('./DesignPage.jsx'))
+const NavDropdownsPage = lazy(() => import('./NavDropdownsPage.jsx'))
+const ProductTabExamplesPage = lazy(() => import('./ProductTabExamplesPage.jsx'))
+const RRSMarketRiskPage = lazy(() => import('./RRSMarketRiskPage.jsx'))
+const RRSInflationRiskPage = lazy(() => import('./RRSInflationRiskPage.jsx'))
+const RRSLongevityRiskPage = lazy(() => import('./RRSLongevityRiskPage.jsx'))
+const RRSInterestRateRiskPage = lazy(() => import('./RRSInterestRateRiskPage.jsx'))
+const LESApproachingRetirementPage = lazy(() => import('./LESApproachingRetirementPage.jsx'))
+const LESMarketVolatilityPage = lazy(() => import('./LESMarketVolatilityPage.jsx'))
+const LESFinancialWindfallPage = lazy(() => import('./LESFinancialWindfallPage.jsx'))
+const LESCareerTransitionsPage = lazy(() => import('./LESCareerTransitionsPage.jsx'))
+const FIAOverviewPage = lazy(() => import('./FIAOverviewPage.jsx'))
+const SP500StrategyPage = lazy(() => import('./SP500StrategyPage.jsx'))
+const RussellStrategyPage = lazy(() => import('./RussellStrategyPage.jsx'))
+const NasdaqStrategyPage = lazy(() => import('./NasdaqStrategyPage.jsx'))
+const BrochuresPage = lazy(() => import('./BrochuresPage.jsx'))
+const AlzheimersAwarenessPage = lazy(() => import('./AlzheimersAwarenessPage.jsx'))
+const RenewalRatesPage = lazy(() => import('./RenewalRatesPage.jsx'))
+const HowMygasComparePage = lazy(() => import('./HowMygasComparePage.jsx'))
+const ComplianceCornerPage = lazy(() => import('./ComplianceCornerPage.jsx'))
+const RatesPage = lazy(() => import('./RatesPage.jsx'))
+const MsciWorldPage = lazy(() => import('./MsciWorldPage.jsx'))
+
+const MygaComparisonPage = lazy(() =>
+  Promise.all([import('./ComparisonPage.jsx'), import('../data/comparisons.js')])
+    .then(([{ default: C }, { mygaComparison }]) => ({ default: () => <C page={mygaComparison} /> }))
+)
+const FiaComparisonPage = lazy(() =>
+  Promise.all([import('./ComparisonPage.jsx'), import('../data/comparisons.js')])
+    .then(([{ default: C }, { fiaComparison }]) => ({ default: () => <C page={fiaComparison} /> }))
+)
+
+// Cached lazy wrapper per ported local-WP route so LocalPage + JSON load on demand
+const LOCAL_LAZY_COMPONENTS = {}
+function getLocalPageComponent(route) {
+  if (!LOCAL_LAZY_COMPONENTS[route]) {
+    LOCAL_LAZY_COMPONENTS[route] = lazy(() =>
+      Promise.all([import('./LocalPage.jsx'), LOCAL_PAGE_LOADERS[route]()])
+        .then(([{ default: LocalPage }, { default: data }]) => ({
+          default: () => <LocalPage data={data} />,
+        }))
+    )
+  }
+  return LOCAL_LAZY_COMPONENTS[route]
+}
 
 const STUB_ROUTES = {
   // Top-level nav
@@ -138,7 +160,7 @@ const PAGE_ROUTES = new Set([
   // legacy aliases kept for any existing links
   "harbourview", "sky-harbourview", "fia-harbourview",
   ...Object.keys(STUB_ROUTES),
-  ...Object.keys(LOCAL_PAGES),
+  ...Object.keys(LOCAL_PAGE_LOADERS),
 ]);
 
 export default function Page() {
@@ -268,7 +290,7 @@ export default function Page() {
       "press-release-pickleball-2026": "Oceanview Life and Annuity Company is the Title Sponsor of the 2026 Oceanview USA Pickleball National Championships, October 31–November 8, 2026 in San Diego.",
       "rates": "Current MYGA and FIA rates for every Oceanview product — guaranteed rates, caps and participation rates in one place.",
     };
-    document.title = titles[route] || (LOCAL_PAGES[route] ? `${LOCAL_PAGES[route].title} — Oceanview` : "Oceanview Life and Annuity");
+    document.title = titles[route] || (LOCAL_PAGE_TITLES[route] ? `${LOCAL_PAGE_TITLES[route]} — Oceanview` : "Oceanview Life and Annuity");
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) {
       meta = document.createElement('meta');
@@ -286,7 +308,10 @@ export default function Page() {
 
   const renderPage = () => {
     if (route === 'msci-world-fixed-indexed-annuity') return <MsciWorldPage />;
-    if (LOCAL_PAGES[route]) return <LocalPage data={LOCAL_PAGES[route]} />;
+    if (LOCAL_PAGE_LOADERS[route]) {
+      const LazyLocal = getLocalPageComponent(route);
+      return <LazyLocal />;
+    }
     if (STUB_ROUTES[route]) {
       const { title, eyebrow } = STUB_ROUTES[route];
       return <StubPage title={title} eyebrow={eyebrow} />;
@@ -363,8 +388,8 @@ export default function Page() {
       case "home":
       case "home-v2":            return <HomeV2Page goto={goto} />;
       case "home-legacy":        return <HomePage goto={goto} />;
-      case "harbourview-currentrate-myga-comparison": return <ComparisonPage page={mygaComparison} />;
-      case "caplock-harbourview-fia-comparison":      return <ComparisonPage page={fiaComparison} />;
+      case "harbourview-currentrate-myga-comparison": return <MygaComparisonPage />;
+      case "caplock-harbourview-fia-comparison":      return <FiaComparisonPage />;
       case "how-oceanview-mygas-compare":             return <HowMygasComparePage />;
       case "compliance-corner":                        return <ComplianceCornerPage />;
       case "rates":                                    return <RatesPage />;
@@ -380,7 +405,9 @@ export default function Page() {
         <Header active={ROUTE_TO_NAV[route] || ""} onNav={goto} />
       </div>
       <div id="main-content" tabIndex={-1} style={{ outline: "none" }}>
-        {renderPage()}
+        <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
+          {renderPage()}
+        </Suspense>
       </div>
       <Footer hideSignup={route === "national-senior-games" || route === "alzheimers-awareness" || route === "cetera-landing" || route === "lpl-landing" || HOME_V2_ROUTES.has(route)} />
       <BackToTop />

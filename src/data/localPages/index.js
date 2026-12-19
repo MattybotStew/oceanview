@@ -1,45 +1,49 @@
 // Designed pages ported from the local WordPress site (oceanview.local).
 // Content is generated from the live local pages; see docs/LOCAL_PAGE_PORT.md.
 import linkMap from './linkMap.json'
-import cetera from './cetera-advisor-resources.json'
-import conversion from './conversion.json'
-import fiaMygaTools from './fia-myga-sales-tools.json'
-import getAppointed from './get-appointed-now.json'
-import mygaCompare from './harbourview-myga-or-currentrate-myga.json'
-import joinList from './join-our-email-list.json'
-import legacy from './leave-a-legacy.json'
-import lpl from './lpl-advisor-resources.json'
-import mygaTools from './myga-sales-tools.json'
-import equalWeight from './products-equal-weight-allocation.json'
-import fixedInterest from './products-fixed-interest-strategy-fia-oceanview.json'
-import msci from './products-msci-world-fixed-indexed-annuity.json'
-import fiaRates from './professionals-fia-annuity-rates.json'
-import thoughtLp from './thought-leadership-lp.json'
-import thoughtRetire from './thought-leadership-navigating-your-retirement.json'
-import topsiderContact from './topsider-fia-contact-page.json'
-import topsiderIllustration from './topsider-fia-illustration-page.json'
-import webinar from './webinar-karen-hao.json'
 
-// Repo route -> ported page data
-export const LOCAL_PAGES = {
-  'cetera-advisor-resources': cetera,
-  'conversion': conversion,
-  'fia-myga-sales-tools': fiaMygaTools,
-  'get-appointed-now': getAppointed,
-  'harbourview-myga-or-currentrate-myga': mygaCompare,
-  'join-our-email-list': joinList,
-  'leave-a-legacy': legacy,
-  'lpl-advisor-resources': lpl,
-  'myga-sales-tools': mygaTools,
-  'equal-weight-allocation': equalWeight,
-  'fixed-interest-strategy-fia-oceanview': fixedInterest,
-  'msci-world-fixed-indexed-annuity': msci,
-  'fia-annuity-rates': fiaRates,
-  'thought-leadership-lp': thoughtLp,
-  'thought-leadership-navigating-your-retirement': thoughtRetire,
-  'topsider-fia-contact-page': topsiderContact,
-  'topsider-fia-illustration-page': topsiderIllustration,
-  'webinar-karen-hao': webinar,
+// Route -> document title (kept lightweight so JSON payloads load on demand)
+export const LOCAL_PAGE_TITLES = {
+  'cetera-advisor-resources': 'Cetera Advisor Resources',
+  'conversion': 'Conversion Page',
+  'fia-myga-sales-tools': 'FIA & MYGA Sales Tools',
+  'get-appointed-now': 'Get Appointed Now',
+  'harbourview-myga-or-currentrate-myga': 'How Oceanview MYGAs Compare',
+  'join-our-email-list': 'Consumer Inquiry',
+  'leave-a-legacy': 'Meet John and Betty: A Hypothetical FIA Case Study',
+  'lpl-advisor-resources': 'LPL Advisor Resources',
+  'myga-sales-tools': 'MYGA Sales Tools for Insurance Agents',
+  'equal-weight-allocation': 'Equal Weight Allocation Option',
+  'fixed-interest-strategy-fia-oceanview': 'FIA Fixed Interest Strategy',
+  'msci-world-fixed-indexed-annuity': 'MSCI World FIA Crediting Strategy',
+  'fia-annuity-rates': 'Introductory Harbourview FIA Rates',
+  'thought-leadership-lp': 'Thought Leadership',
+  'thought-leadership-navigating-your-retirement': 'Thought Leadership - Navigating Your Retirement',
+  'topsider-fia-contact-page': 'Topsider FIA Contact Page',
+  'topsider-fia-illustration-page': 'Topsider FIA Illustration Page',
+  'webinar-karen-hao': 'Webinar Karen Hao',
+}
+
+// Repo route -> lazy loader for ported page JSON
+export const LOCAL_PAGE_LOADERS = {
+  'cetera-advisor-resources': () => import('./cetera-advisor-resources.json'),
+  'conversion': () => import('./conversion.json'),
+  'fia-myga-sales-tools': () => import('./fia-myga-sales-tools.json'),
+  'get-appointed-now': () => import('./get-appointed-now.json'),
+  'harbourview-myga-or-currentrate-myga': () => import('./harbourview-myga-or-currentrate-myga.json'),
+  'join-our-email-list': () => import('./join-our-email-list.json'),
+  'leave-a-legacy': () => import('./leave-a-legacy.json'),
+  'lpl-advisor-resources': () => import('./lpl-advisor-resources.json'),
+  'myga-sales-tools': () => import('./myga-sales-tools.json'),
+  'equal-weight-allocation': () => import('./products-equal-weight-allocation.json'),
+  'fixed-interest-strategy-fia-oceanview': () => import('./products-fixed-interest-strategy-fia-oceanview.json'),
+  'msci-world-fixed-indexed-annuity': () => import('./products-msci-world-fixed-indexed-annuity.json'),
+  'fia-annuity-rates': () => import('./professionals-fia-annuity-rates.json'),
+  'thought-leadership-lp': () => import('./thought-leadership-lp.json'),
+  'thought-leadership-navigating-your-retirement': () => import('./thought-leadership-navigating-your-retirement.json'),
+  'topsider-fia-contact-page': () => import('./topsider-fia-contact-page.json'),
+  'topsider-fia-illustration-page': () => import('./topsider-fia-illustration-page.json'),
+  'webinar-karen-hao': () => import('./webinar-karen-hao.json'),
 }
 
 // Local path (as written in WP links) -> repo route, for every local page we know about.

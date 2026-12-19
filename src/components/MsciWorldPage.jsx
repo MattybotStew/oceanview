@@ -3,9 +3,7 @@
 // interactive 5-tab detail block + related-products photo carousel match local /products/msci-world-fixed-indexed-annuity/.
 import { useState, useEffect } from 'react'
 import PageHero from './PageHero.jsx'
-import { LOCAL_PAGES } from '../data/localPages/index.js'
-
-const DATA = LOCAL_PAGES['msci-world-fixed-indexed-annuity']
+import DATA from '../data/localPages/products-msci-world-fixed-indexed-annuity.json'
 const SALESFORCE_PDF = 'https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Pd000004OjMg/axrPMyxR9jEoW.nP7bbkufiOE6HLcUXjloKQ3XBAIR4'
 const SALESFORCE_BROCHURE = 'https://oceanviewlife.my.salesforce.com/sfc/p/6g000005gt9s/a/Dm0000004H1C/vkXAPnkLEirSCD4ixkqBIUACGzeyl86VKP05hTpLlLw'
 

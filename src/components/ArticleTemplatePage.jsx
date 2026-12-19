@@ -1,6 +1,17 @@
 import { Fragment } from 'react'
 import { PillMint, PillGhost } from './Buttons.jsx'
-import * as Icons from 'lucide-react'
+import {
+  BarChart2,
+  Briefcase,
+  Clock,
+  DollarSign,
+  Download,
+  Gift,
+  Percent,
+  ShieldCheck,
+  TrendingDown,
+} from 'lucide-react'
+const Icons = { BarChart2, Briefcase, Clock, DollarSign, Download, Gift, Percent, ShieldCheck, TrendingDown }
 import CTABanner from './CTABanner.jsx'
 import { Eyebrow } from './common.jsx'
 

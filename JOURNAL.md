@@ -18,12 +18,19 @@ Shared session log for all AI agents. Newest entries at the top.
   - `src/styles/tokens.css` (`@media (max-width: 767px)`): expanded touch targets to `≥44×44px` for `.ov-text-link`, `.ov-touch-target`, `.msci-tab-nav a`, `.strategy-page a`, text inputs/selects, and `<input type="checkbox">` (44×44 transparent hitbox preserving the 20×20 visual box); stacked `.ds-page`/`.ds-sidebar` on mobile so `#design` form fields aren't squeezed to 30px.
   - Component wiring: `ClientResourcesPage.jsx` (`Download PDF` + 25 Service Form pills), `MsciWorldPage.jsx` (44×44 transparent wrappers around 11×11 carousel dots on mobile), `RatesPage.jsx` (`RateSheetLink`), `ContactPage.jsx` (department phone/email links), `AlzheimersAwarenessPage.jsx` (resource org & helpline links), `ProductTabExamplesPage.jsx` (5 jump pills), `DesignPage.jsx` (`.ds-page`/`.ds-sidebar`/`.ds-content` + link samples).
   - Updated `docs/parity/QA-SWEEP.md` (`390px` failing routes: `86 → 0`).
+- **Local WP `shared-rates-regression.php` + ACF schedule audit:**
+  - Ran `tests/shared-rates-regression.php` against `oceanview.local` via Local's PHP 8.2.29 (`memory_limit=512M` + site `mysqld.sock`): **all assertions + live atomic-save test passed**.
+  - Audited all 8 `ov_rates_products()` × `general`/`ca`: 5 core products configured (`harbourview-myga`, `sky-harbourview-myga`, `harbourview-fia`, `caplock-fia` eff `2026-11-20`; `currentrate-myga` eff `2026-12-07`); `levelcap-fia`, `horizon-myga`, `topsider-fia` cleanly fail closed (`rate_acf_missing`). Pre-prod metadata flags: `valid_through` is blank on all 10 configured schedules; `reviewed_date` is blank on `harbourview-fia` and `caplock-fia`.
+- **React bundle code-splitting (`Page.jsx`, `src/data/localPages/index.js`, `MsciWorldPage.jsx`, `ArticleTemplatePage.jsx`):**
+  - Converted all non-home routes + `ComparisonPage`/`comparisons.js` + 18 local-WP JSON pages to `React.lazy` + `Suspense` (keeping `HomeV2Page`, `Header`, `Footer`, `BackToTop` eager).
+  - Replaced `import * as Icons from 'lucide-react'` in `ArticleTemplatePage.jsx` with the 9 used icons (`BarChart2`, `Briefcase`, `Clock`, `DollarSign`, `Download`, `Gift`, `Percent`, `ShieldCheck`, `TrendingDown`).
+  - Result: main chunk `index-*.js` dropped **89%** (`2,218 kB` → `244.5 kB`, gzip `482.6 kB` → `73.5 kB`); `ArticleTemplatePage` dropped **98.4%** (`931.6 kB` → `14.9 kB`); **0 Vite chunk-size warnings**.
 
-**Verified:** `npm run build` passes cleanly (0 errors); Playwright across all 86 routes at 390px: `0` `<44px` non-inline tap targets, `0` horizontal overflow, `0` console/page errors; spot-checked `320 / 390 / 1024 / 1440px` (`0` overflow) and footer checkbox click toggle (`44×44`, `checked: true`).
+**Verified:** `npm run build` passes cleanly in `2.03s` (0 warnings, 0 errors); Playwright across all **86 routes** at `390px`: `0` empty/failed lazy chunks, `0` `<44px` non-inline tap targets, `0` horizontal overflow, `0` console/page errors; spot-checked `320 / 390 / 1024 / 1440px` (`0` overflow) and footer checkbox click toggle (`44×44`, `checked: true`).
 
 **Loose ends:**
-- Optionally push Local theme repo to a new private GitHub remote (e.g. `MattybotStew/oceanview-wp-theme`).
-- Next high-leverage steps: run `tests/shared-rates-regression.php` + audit ACF rate schedules on Local WP before any staging → prod cutover; optional React route code-splitting (`React.lazy`) to shrink the 2.2 MB single bundle.
+- Optionally push Local theme repo (`45c81d7`) to a new private GitHub remote (e.g. `MattybotStew/oceanview-wp-theme`).
+- Before staging → prod WP cutover: confirm with Mae/compliance whether `reviewed_date` (FIA) / `valid_through` should be populated in ACF and clean up the flagged WP copy items (`"4 Artices"` on Insights, `#fia-overview` `"three products"` vs `"TWO FIA PRODUCTS"`, `/disclaimers/` staging URLs).
 
 ## 2026-12-09 (Figma `OceanView Master`: Row 3 Audiences & Professionals + Row 4 Utility & Legal — 15 pages × 1440/1024/390) — Antigravity (Gemini)
 
