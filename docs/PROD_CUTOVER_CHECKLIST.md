@@ -7,21 +7,24 @@
 
 ## Phase A — Before Cutover (On Staging + Local Theme)
 
-### 1. Promote Local Theme & `tcm-vc` Fixes (`c39335d`) to Staging via SFTP (when ready)
-Only **4 files** changed on Local since the Dec 14 staging sync (nothing uploaded until you say go):
-- **Theme (`MattybotStew/oceanview-wp-theme` @ `45c81d7..c39335d`):**
+### 1. Promote Local Theme & `tcm-vc` Fixes (`6aafbde`) to Staging via SFTP (when ready)
+Only **6 files** changed on Local since the Dec 14 staging sync (nothing uploaded until you say go — see [`docs/LOCAL_CHANGES_QUEUE.md`](LOCAL_CHANGES_QUEUE.md) for the full `#01–#10` table):
+- **Theme (`MattybotStew/oceanview-wp-theme` @ `45c81d7..6aafbde`):**
+  - `wp-content/themes/oceanviewlife/header.php` — single-step `PROFESSIONALS` popup flow (`snp_snppopup-welcome2221=1` cookie + `"For licensed financial professionals only."` note), plus removed duplicate Font Awesome 5.15.4 and unused render-blocking GSAP/ScrollTrigger `<script>` tags.
   - `wp-content/themes/oceanviewlife/footer.php` — update-safe `window.snp_resp` guard (eliminates Ninja Popups 4.7.5 `Syntax error, unrecognized expression: #` on `/professionals/`, `/sales-tools/`, `/product-brochures/`, `/agent-portal/`).
-  - `wp-content/themes/oceanviewlife/oceanview-wpbakery.css` — `html, body { overflow-x: clip; }` (fixes `/pickleball/` `+130px` desktop overflow), `.ov-prd-card--dark .ov-prd-rate-lbl` contrast (`0.55 → 0.78`), and `@media (max-width: 767px)` `≥44px` tap targets across all 92 published pages (`92 → 0`).
+  - `wp-content/themes/oceanviewlife/oceanview-wpbakery.css` — `html, body { overflow-x: clip; }` (`/pickleball/` overflow), dark-card rate label contrast (`0.55 → 0.78`), `@media (max-width: 767px)` `≥44px` tap targets (`92 → 0`), complete 14-file `PP Editorial New`/`PP Mori` `@font-face` + `"Editorial New"` alias, upright-`400` headings & `td.ov-cr-rate` cells, `#70BABF` dark-hero/navy/CTA eyebrows, `PROFESSIONALS` popup polish, and mobile `/products/` sticky sub-nav pills & `.is-past` auto-hide.
 - **Custom Oceanview plugin (`tcm-vc`, on Local):**
   - `wp-content/plugins/tcm-vc/class/vc_featured_post.php` — `<h1 class="ov-h2">` so `/blog/` (`id=1933`) has a proper `<h1>`.
   - `wp-content/plugins/tcm-vc/class/vc_products_accordion_details.php` — add `'extra_class' => ''` default + `esc_attr()` (eliminates PHP 8.2 `Undefined variable $extra_class` warning).
+  - `wp-content/plugins/tcm-vc/class/vc_prd_scrollspy_nav.php` — toggle `.is-past` when scrolled past the last product section so the mobile sticky bar never covers the footer.
 
-> Never push the Local DB to staging. Upload only the 4 files above via `docs/wpbakery/staging-patch/remote.sh` and `cmp` after download.
+> Never push the Local DB to staging. Upload only the 6 files above via `docs/wpbakery/staging-patch/remote.sh` and `cmp` after download.
 
-### 2. Fix 3 Live Copy Typos Directly in Staging WP Admin
-- [ ] **Post `#7502` (`/insights/`):** `"4 Artices"` → `"4 Articles"`
-- [ ] **Post `#61` (`/products/`):** `"Anual"` → `"Annual"`
-- [ ] **Post `#7580` (`/fia-overview/`):** `"credits are calculated..."` → `"Credits are calculated..."` (and confirm with stakeholders whether hero `"three products"` should read `"two products"` to match `"TWO FIA PRODUCTS"`).
+### 2. Fix 4 Live Copy Typos Directly in Staging WP Admin (already fixed on Local WP)
+- [ ] **Post `#7502` (`/insights/`):** `"Retirement Risk Series 4 Artices"` → `"Retirement Risk Series 4 Articles"`
+- [ ] **Post `#61` (`/products/`):** `"S&amp;P 500 Anual Point-to-Point w/ Cap"` → `"S&amp;P 500 Annual Point-to-Point w/ Cap"`
+- [ ] **Post `#7580` (`/products/fia-overview/`):** `"credits are calculated in part..."` → `"Credits are calculated in part..."` (and confirm with stakeholders whether hero `"three products"` should read `"two products"` to match `"TWO FIA PRODUCTS"`).
+- [ ] **Post `#6158` (`/rates/`):** `"rates for 2,3,4, 5,6, 7, and 10-year"` → `"rates for 2, 3, 4, 5, 6, 7, and 10-year"`
 
 ### 3. Compliance & ACF Shared-Rates Sign-Off (Critical!)
 Since Dec 14 removed the `ov_rates_public_enabled()` environment gate in `inc/shared-rates.php`, **whatever is saved in ACF renders live immediately on production**. Before pushing staging → prod, verify in WP Admin → Shared Rates:
@@ -51,6 +54,7 @@ Since Dec 14 removed the `ov_rates_public_enabled()` environment gate in `inc/sh
   ```
 - [ ] **6. Flush caches & re-save Permalinks** (WP Admin → Settings → Permalinks → Save; WPE → Purge All Caches).
 - [ ] **7. Verify Search Engine Visibility** (WP Admin → Settings → Reading → ensure **"Discourage search engines"** is **UNCHECKED** on Production!).
+- [ ] **8. Deactivate QA-only plugins on Production** — deactivate **BugHerd (`bugherd/bugherd.php`)** so the QA sidebar widget does not load for public visitors.
 
 ---
 
@@ -59,7 +63,7 @@ Since Dec 14 removed the `ov_rates_public_enabled()` environment gate in `inc/sh
 - [ ] **HTTP & Redirects:** Home `/`, `/products/`, `/rates/`, `/client-resources/`, `/professionals/`, `/individuals/`, `/insights/`, `/contact/`, `/lpl-landing-page/`, `/cetera-landing-page/`, `/pickleball/` all return `200` over HTTPS on `https://oceanviewlife.com/`.
 - [ ] **Zero staging URL leaks:** Spot-check page source on `/`, `/products/`, `/insights/`, `/professionals/`, and `/annuity-brochures-applications-forms/` — `0` references to `oceanviewstg.wpengine.com`.
 - [ ] **Rates tables:** Verify `/rates/`, `/products/harbourview-fixed-annuity-series/`, `/products/currentrate-myga/`, `/products/harbourview-fixed-indexed-annuity/` render approved General + California rates accurately.
-- [ ] **Header & Ticker:** Confirm 104px header stack at rest (32px ticker + 72px nav), smooth collapse to 73px on scroll, mobile hamburger drawer works, and `hide_main_nav` pages hide nav cleanly without JS errors.
+- [ ] **Header & Popups:** Confirm `72px` fixed header at rest and on scroll, mobile hamburger drawer works, `PROFESSIONALS` popup skips Ninja Popup `#2221` when clicked through (while direct `/professionals/` landings still trigger `#2221`), and `hide_main_nav` pages hide nav cleanly without JS errors.
 - [ ] **Forms & Popups:** Submit test inquiry on `/contact/` (Gravity Forms) and verify `/professionals/` + `/sales-tools/` load with **0 console/JS errors** on window resize.
 - [ ] **AccessiBe & Analytics:** Confirm `cdn.acsbapp.com` loads cleanly on `oceanviewlife.com` (no 404) and GA4/GTM tags fire.
 - [ ] **Visual check at 1440px & 390px:** Zero horizontal overflow (including `/pickleball/`), dark-card rate badges readable on `/products/`, mobile footer social buttons & newsletter checkbox comfortably tappable.

@@ -40,8 +40,12 @@ Shared session log for all AI agents. Newest entries at the top.
 - **Promoted `B01`, `B03`, `B05` into Local WP & re-synced `wp-mirror/` (all 8 items `#01–#08` ready on Local):**
   - Applied `B01` (`header.php`, `oceanview-wpbakery.css`), `B03` (`oceanview-wpbakery.css`), and `B05` (`oceanview-wpbakery.css`, `tcm-vc/class/vc_prd_scrollspy_nav.php`) to Local WP, PHP-linted clean, verified live on `https://oceanview.local/` (`0` JS errors, `B01` both paths verified, `#70BABF` dark eyebrows, mobile `/products/` pills `175×44` + `.is-past` footer clear).
   - Committed & pushed private `MattybotStew/oceanview-wp-theme` (`0f21f8f`), ran `npm run mirror:sync` (`192/192` pages rebuilt from Local WP), and promoted `#06–#08` into Section 1 of `docs/LOCAL_CHANGES_QUEUE.md` (6 files listed for SFTP when Matt says go).
+- **Completed `B06` (4 copy typos) & `B07` Phase 1 (`header.php` perf cleanup + media/plugin audit):**
+  - Fixed all 4 copy typos on Local WP via `wp_update_post` (`#7502` `"4 Articles"`, `#61` `"Annual"`, `#7580` `"Credits are calculated"`, `#6158` `"2, 3, 4, 5, 6, 7"`) and verified live.
+  - Audited active plugins & `<head>` assets: removed duplicate render-blocking Font Awesome 5.15.4 (`functions.php:215` loads 6.7.2) + unused GSAP 3.12.5 & ScrollTrigger (`0` uses across 192 pages) from `header.php` (`6aafbde`), confirmed reCAPTCHA v3 is already `defer`'d for footer Gravity Form, added BugHerd (`bugherd/bugherd.php`) prod deactivation to `docs/PROD_CUTOVER_CHECKLIST.md`, and catalogued the oversized `wp-content/uploads/` media (`9.4–11 MB` AdobeStock JPEGs + `1.5–4.3 MB` `/blog/` PNGs) for Matt's sign-off before compressing.
+  - Re-synced `wp-mirror/` (`192/192` pages) and updated `docs/LOCAL_CHANGES_QUEUE.md` (`#01–#10`).
 
-**Next:** Remaining Local backlog is `B06` (4 WP Admin copy typos), `B07` (performance: `/blog/` PNG compression + hero WebPs + reCAPTCHA/BugHerd audit), and `B08` (compliance ACF rate sign-off + prod cutover). Holding all WPE staging/prod uploads until Matt explicitly says go.
+**Next:** Ask Matt whether to compress the oversized `wp-content/uploads/` images (`B07` Phase 2, keeping originals backed up) or move to `B08` / WPE staging upload review. Holding all WPE staging/prod uploads until Matt explicitly says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 

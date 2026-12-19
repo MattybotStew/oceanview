@@ -28,6 +28,8 @@
 | 06 | 2026-12-19 | `PROFESSIONALS` single-step popup (`B01`): keep 2 links (`Agent Portal`, `Sales Tools`) + `View all professional resources ›` + `"For licensed financial professionals only."`; clicking any link sets `snp_snppopup-welcome2221=1; path=/; SameSite=Lax` so Popup #2 only fires on direct landings; full-card border hover, chevron nudge, `44×44` close btn | Theme | `oceanviewlife/header.php`, `oceanview-wpbakery.css` (`0f21f8f`) | ✅ | ✅ | ⏳ | ⏳ |
 | 07 | 2026-12-19 | Dark-hero eyebrow WCAG contrast (`B03`): `#2494C1` → `#70BABF` on Products, MYGA, FIA, Client Resources, navy bands, and dark CTA banners | Theme | `oceanviewlife/oceanview-wpbakery.css` (`0f21f8f`) | ✅ | ✅ | ⏳ | ⏳ |
 | 08 | 2026-12-19 | Mobile `/products/` sticky sub-nav (`B05`): slide away via `.is-past` once scrolled past product catalog (never covers footer, zero layout jump) + fit both category pills side-by-side (`175×44`, zero clipping) at `390px` | Theme + Plugin (`tcm-vc`) | `oceanview-wpbakery.css` (`0f21f8f`), `tcm-vc/class/vc_prd_scrollspy_nav.php` | ✅ | ✅ | ⏳ | ⏳ |
+| 09 | 2026-12-19 | Fix 4 copy typos (`B06`): `#7502` (`/insights/` `"4 Artices"` → `"4 Articles"`), `#61` (`/products/` `"Anual"` → `"Annual"`), `#7580` (`/products/fia-overview/` `"credits are calculated"` → `"Credits are calculated"`), `#6158` (`/rates/` `"2,3,4, 5,6, 7"` → `"2, 3, 4, 5, 6, 7"`) | WP Admin DB (manual on Staging) | Posts `#7502`, `#61`, `#7580`, `#6158` | ✅ | ✅ | ⏳ | ⏳ |
+| 10 | 2026-12-19 | Remove 3 dead/duplicate render-blocking `<head>` tags (`B07` Phase 1): duplicate Font Awesome 5.15.4 (`functions.php:215` loads 6.7.2) + unused GSAP 3.12.5 & ScrollTrigger (`0` uses across all 192 pages) | Theme | `oceanviewlife/header.php` (`6aafbde`) | ✅ | ✅ | ⏳ | ⏳ |
 
 ---
 
@@ -35,8 +37,7 @@
 
 | # | Priority | Planned Change | Layer | Target | Notes |
 |---|---|---|---|---|---|
-| B06 | P1 | Fix 3 live copy typos + `/rates/` comma spacing (`"4 Artices"`, `"Anual"`, lowercase `"credits are calculated..."`, `"2,3,4, 5,6, 7"`) | WP Admin DB | Posts `#7502`, `#61`, `#7580`, `#6158` | Manual WP Admin edits (never push Local DB) |
-| B07 | P2 | Compress `/blog/` 5 uncompressed PNGs (`11.67 MB` payload) & `>1 MB` hero WebPs on Home/MYGA/FIA; audit BugHerd widget & double-loaded reCAPTCHA (`359 KB × 2`) | Media / Plugins | `wp-content/uploads/` + WPCode/plugins | Major LCP / Core Web Vitals win |
+| B07 | P2 | Compress oversized `wp-content/uploads/` media: 3 raw `9.4–11 MB` AdobeStock JPEGs (`AdobeStock_332272301`, `229915874`, `229915587`), `1.5–4.3 MB` `/blog/` PNGs (`hero-beach-couple-1-scaled.png`, `Designer-4.png`, `blog_asset_older-couple-1.png`, `family.png`), and `1.0–1.8 MB` hero WebPs; deactivate `bugherd/bugherd.php` at prod cutover (reCAPTCHA v3 verified already `defer`'d for footer Gravity Form) | Media / Plugins | `wp-content/uploads/` + WP Smush / Plugins | Needs Matt approval before overwriting media originals |
 | B08 | P2 | Compliance sign-off on ACF shared rates (`reviewed_date` on FIA, `valid_through`, withheld products) + `oceanviewstg.wpengine.com` search-replace across 25 pages at prod cutover | WP Admin / WPE | Shared Rates ACF + Prod DB | See [`docs/PROD_CUTOVER_CHECKLIST.md`](PROD_CUTOVER_CHECKLIST.md) |
 
 ---
