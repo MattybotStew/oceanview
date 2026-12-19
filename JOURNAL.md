@@ -22,8 +22,9 @@ Shared session log for all AI agents. Newest entries at the top.
 - **Visual frontend inspection + exact Local WP static mirror (`wp-mirror/`):**
   - Visually inspected 10 core Local WP pages at `1440px` & `390px` (noted P1 polish items: Home `<h1>` still `w800` italic, dark-hero eyebrow `#2494C1` contrast, `/rates/` `"Editorial New"` font typo, mobile `/products/` sticky bar over footer, plus `/blog/` 11.7 MB PNGs & double-modal `PROFESSIONALS` flow cookie `snp_snppopup-welcome2221=1`).
   - Built repeatable `scripts/sync-wp-mirror.mjs` (`npm run mirror:sync`) and `scripts/serve-wp-mirror.mjs` (`npm run mirror:serve` → `http://localhost:4174/` + `/_directory.html`), syncing **192/192 published Local WP URLs** (`92` pages, `63` blog, `10` pro-blog, `23` press releases, `4` training videos) + 948 local assets + theme fonts/images + `gravityforms/assets/js/dist/` into gitignored `wp-mirror/` (`388 MB`, ~15s sync). Verified 13 core mirror routes in Playwright (`13/13` HTTP 200, `0` broken images, `0` overflow).
+  - Created `docs/LOCAL_CHANGES_QUEUE.md` (and wired it into `AGENTS.md` rules + doc map) as the single living promotion tracker for all Local theme, `tcm-vc` plugin, and WP Admin edits (`Local → Mirror → Staging → Prod`), pre-loaded with `#01–#04` ready on Local and `B01–B08` planned backlog.
 
-**Next:** Explore via `http://localhost:4174/` (`npm run mirror:serve`), apply the `PROFESSIONALS` single-popup cookie fix (`snp_snppopup-welcome2221=1`) and P1 Local WP visual polish (Home `400` upright H1, dark-hero eyebrow `#70BABF`, `/rates/` font fix, mobile `/products/` sticky bar), then re-sync mirror via `npm run mirror:sync`. Holding all WPE staging uploads until Matt says go.
+**Next:** Start knocking out `B01` (`PROFESSIONALS` single-popup flow) and `B02–B05` (P1 Local WP visual polish), logging each row in `docs/LOCAL_CHANGES_QUEUE.md` and refreshing `wp-mirror/` via `npm run mirror:sync`. Holding all WPE staging uploads until Matt says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 

@@ -6,6 +6,8 @@ This file is read by Claude Code and any other LLM assistants working in this re
 
 Read `.clinerules` at the start of every session. It is kept up-to-date by both Claude Code and Cline and contains current project state, recent changes, tech stack rules, file conventions, and things NOT to do. After making any change (no matter how small), update `.clinerules` to reflect what was done so Cline stays in sync.
 
+For **Local WordPress changes (`~/Local Sites/oceanview/`)**: log every theme, `tcm-vc` plugin, or WP Admin change in [`docs/LOCAL_CHANGES_QUEUE.md`](docs/LOCAL_CHANGES_QUEUE.md), commit theme changes to private `MattybotStew/oceanview-wp-theme`, and run `npm run mirror:sync` to refresh `wp-mirror/`. **Never upload anything to WPE staging or production until Matt explicitly says go.**
+
 ## Session continuity
 
 This project is worked on by multiple AI agents (Claude Code, Gemini CLI, Deep Code, Grok, …).
@@ -61,6 +63,7 @@ Open via URL/hash only. Do not “fix” by adding nav links unless stakeholders
 | [`docs/DESIGN_QA_WP_HANDOFF.md`](docs/DESIGN_QA_WP_HANDOFF.md) | Full gap list (G1–G9) + SFTP notes |
 | [`docs/RATE_PAGES_INVENTORY.md`](docs/RATE_PAGES_INVENTORY.md) | **Where every published rate lives** — staging + production + prototype surfaces, the 4 shortcodes and their attributes, conflicts, and the one-source plan for Mae/Mikko |
 | [`docs/PROD_CUTOVER_CHECKLIST.md`](docs/PROD_CUTOVER_CHECKLIST.md) | **Staging → Production cutover runbook** — SFTP theme delta (`9470dc9`), ACF rate sign-off, `oceanviewstg.wpengine.com` search-replace, smoke checks, rollback |
+| [`docs/LOCAL_CHANGES_QUEUE.md`](docs/LOCAL_CHANGES_QUEUE.md) | **Active Local WP → Staging upload queue** — every Local theme, `tcm-vc` plugin, and WP Admin change with Local/Mirror/Staging/Prod status |
 
 **Fix tiers:** **Q0** = sitewide SFTP bundle (Phase 1). **Q1** = small per-page CSS or builder tweak. **S** = structural rebuild (nav shell, tabs, grid).
 
