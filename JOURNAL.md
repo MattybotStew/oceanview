@@ -13,7 +13,7 @@ Shared session log for all AI agents. Newest entries at the top.
 - Pushed `homepage-ambest-disclosure`, fast-forwarded `main`, and merged `homepage-ambest-disclosure` into `main`.
 - Audited Local WP theme diff vs live WPE staging: confirmed `oceanview-wpbakery.css` (372,582 bytes, SHA-1 `50298a02…`), `header.php` (`hide_main_nav`), and compiled `library/dist/` assets are already in sync between Local and staging — no SFTP push needed.
 - Repo hygiene: configured global git author (`Matthew Stewart <220251022+MattybotStew@users.noreply.github.com>`), deleted merged `homepage-ambest-disclosure` branch locally & on `origin`, and updated `AGENTS.md` staging status from Oct 21 (295KB) to verified Dec 14/18 (372KB).
-- Initialized Git (`main`, baseline commit `45c81d7`, 431 files) with `.gitignore` (`.DS_Store`, `.config.codekit3`, `.env*`, `**/AGENTS.md`) inside `~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/`.
+- Initialized Git (`main`, baseline commit `45c81d7`, 431 files) with `.gitignore` (`.DS_Store`, `.config.codekit3`, `.env*`, `**/AGENTS.md`) inside `~/Local Sites/oceanview/app/public/wp-content/themes/oceanviewlife/` and pushed to new **private** GitHub repo `MattybotStew/oceanview-wp-theme`.
 - **Mobile `<44px` tap-target sweep (86 routes → 0 failing):**
   - `src/styles/tokens.css` (`@media (max-width: 767px)`): expanded touch targets to `≥44×44px` for `.ov-text-link`, `.ov-touch-target`, `.msci-tab-nav a`, `.strategy-page a`, text inputs/selects, and `<input type="checkbox">` (44×44 transparent hitbox preserving the 20×20 visual box); stacked `.ds-page`/`.ds-sidebar` on mobile so `#design` form fields aren't squeezed to 30px.
   - Component wiring: `ClientResourcesPage.jsx` (`Download PDF` + 25 Service Form pills), `MsciWorldPage.jsx` (44×44 transparent wrappers around 11×11 carousel dots on mobile), `RatesPage.jsx` (`RateSheetLink`), `ContactPage.jsx` (department phone/email links), `AlzheimersAwarenessPage.jsx` (resource org & helpline links), `ProductTabExamplesPage.jsx` (5 jump pills), `DesignPage.jsx` (`.ds-page`/`.ds-sidebar`/`.ds-content` + link samples).
@@ -33,7 +33,6 @@ Shared session log for all AI agents. Newest entries at the top.
 **Verified:** `npm run build` passes cleanly in `2.03s` (0 warnings, 0 errors); Playwright across all **86 routes** at `390px`: `0` empty/failed lazy chunks, `0` `<44px` non-inline tap targets, `0` horizontal overflow, `0` console/page errors; spot-checked `320 / 390 / 1024 / 1440px` (`0` overflow) and footer checkbox click toggle (`44×44`, `checked: true`).
 
 **Loose ends:**
-- Optionally push Local theme repo (`45c81d7`) to a new private GitHub remote (e.g. `MattybotStew/oceanview-wp-theme`).
 - Before staging → prod WP cutover: fix matching typos on WP pages (`#7502`, `#61`, `#7580`), confirm `oceanviewstg.wpengine.com` URL search-replace on prod migration, confirm `reviewed_date` (FIA) / `valid_through` in ACF, and confirm client wording on `#fia-overview` (`"three products"` vs `"TWO FIA PRODUCTS"`).
 
 ## 2026-12-09 (Figma `OceanView Master`: Row 3 Audiences & Professionals + Row 4 Utility & Legal — 15 pages × 1440/1024/390) — Antigravity (Gemini)

@@ -48,7 +48,7 @@ Open via URL/hash only. Do not “fix” by adding nav links unless stakeholders
 | **Local WP `oceanview`** — `~/Local Sites/oceanview/app/public/` (`https://oceanview.local/`) | Build & verify before SFTP |
 | **Ticker on WP** | **Stays** — 32px strip + 72px nav = **104px** stack; collapses on scroll (→ 73px). Prototype has **no ticker** (72px only). **Do not remove** the ticker to match Figma/prototype. |
 
-**Theme on Local/staging:** `oceanviewlife` at `wp-content/themes/oceanviewlife/` (top-level — **not** `x-child` / `x`). Local theme is now its own Git repo (`main`, baseline `45c81d7`, `.gitignore` excludes `.DS_Store`, `.config.codekit3`, `.env*`, `**/AGENTS.md`). WP does **not** auto-sync from this prototype repo; theme mirrors live in `docs/wpbakery/`.
+**Theme on Local/staging:** `oceanviewlife` at `wp-content/themes/oceanviewlife/` (top-level — **not** `x-child` / `x`). Local theme is now its own Git repo (`main`, baseline `45c81d7`, private remote `MattybotStew/oceanview-wp-theme`, `.gitignore` excludes `.DS_Store`, `.config.codekit3`, `.env*`, `**/AGENTS.md`). WP does **not** auto-sync from this prototype repo; theme mirrors live in `docs/wpbakery/`.
 
 ### Doc map (read before WP work)
 
