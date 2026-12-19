@@ -100,7 +100,7 @@ export default function FIAOverviewPage() {
             </div>
             <div className="fia-overview-cards-col" style={{ display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
               {[
-                { title: 'Index-Linked Upside', body: 'credits are calculated in part based on the performance of market indexes like the S&P 500, Nasdaq-100, or Russell 2000**, subject to applicable crediting terms.' },
+                { title: 'Index-Linked Upside', body: 'Credits are calculated in part based on the performance of market indexes like the S&P 500, Nasdaq-100, or Russell 2000**, subject to applicable crediting terms.' },
                 { title: 'Zero-Floor Protection', body: 'A market downturn can never reduce account value due to index loss — principal is always protected.' },
                 { title: 'Locked-In Strategy Terms', body: 'Caps, participation rates, and spreads are declared for each crediting term and guaranteed for that period.' },
               ].map((f, i) => (

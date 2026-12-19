@@ -25,12 +25,16 @@ Shared session log for all AI agents. Newest entries at the top.
   - Converted all non-home routes + `ComparisonPage`/`comparisons.js` + 18 local-WP JSON pages to `React.lazy` + `Suspense` (keeping `HomeV2Page`, `Header`, `Footer`, `BackToTop` eager).
   - Replaced `import * as Icons from 'lucide-react'` in `ArticleTemplatePage.jsx` with the 9 used icons (`BarChart2`, `Briefcase`, `Clock`, `DollarSign`, `Download`, `Gift`, `Percent`, `ShieldCheck`, `TrendingDown`).
   - Result: main chunk `index-*.js` dropped **89%** (`2,218 kB` → `244.5 kB`, gzip `482.6 kB` → `73.5 kB`); `ArticleTemplatePage` dropped **98.4%** (`931.6 kB` → `14.9 kB`); **0 Vite chunk-size warnings**.
+- **Polish & CI gate:**
+  - Fixed dark-card rate-badge contrast (`#374151 → rgba(242,252,255,0.78)`) and `"Anual"` → `"Annual"` in `ProductsPage.jsx`, `"4 Artices"` → `"4 Articles"` in `InsightsPage.jsx`, and `"credits are calculated"` → `"Credits are calculated"` in `FIAOverviewPage.jsx`.
+  - Added `pull_request` trigger to `.github/workflows/deploy.yml` (deploy job guarded with `github.event_name != 'pull_request'`) so PRs run `npm ci && npm run build` automatically before merge.
+  - Identified exact Local WP published post IDs containing the matching typos/staging links (`#7502` `/insights/`, `#61` `/products/`, `#7580` `/fia-overview/`, plus 10+ pages still referencing `oceanviewstg.wpengine.com`).
 
 **Verified:** `npm run build` passes cleanly in `2.03s` (0 warnings, 0 errors); Playwright across all **86 routes** at `390px`: `0` empty/failed lazy chunks, `0` `<44px` non-inline tap targets, `0` horizontal overflow, `0` console/page errors; spot-checked `320 / 390 / 1024 / 1440px` (`0` overflow) and footer checkbox click toggle (`44×44`, `checked: true`).
 
 **Loose ends:**
 - Optionally push Local theme repo (`45c81d7`) to a new private GitHub remote (e.g. `MattybotStew/oceanview-wp-theme`).
-- Before staging → prod WP cutover: confirm with Mae/compliance whether `reviewed_date` (FIA) / `valid_through` should be populated in ACF and clean up the flagged WP copy items (`"4 Artices"` on Insights, `#fia-overview` `"three products"` vs `"TWO FIA PRODUCTS"`, `/disclaimers/` staging URLs).
+- Before staging → prod WP cutover: fix matching typos on WP pages (`#7502`, `#61`, `#7580`), confirm `oceanviewstg.wpengine.com` URL search-replace on prod migration, confirm `reviewed_date` (FIA) / `valid_through` in ACF, and confirm client wording on `#fia-overview` (`"three products"` vs `"TWO FIA PRODUCTS"`).
 
 ## 2026-12-09 (Figma `OceanView Master`: Row 3 Audiences & Professionals + Row 4 Utility & Legal — 15 pages × 1440/1024/390) — Antigravity (Gemini)
 

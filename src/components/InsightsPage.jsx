@@ -15,7 +15,7 @@ const FEATURED = {
 const ARTICLES = [
   {
     eyebrow: "Retirement Risk",
-    meta: "Retirement Risk Series 4 Artices",
+    meta: "Retirement Risk Series 4 Articles",
     title: "Market Risk",
     desc: "Market risk, also known as systematic risk, refers to the potential for investment losses due to factors that affect the overall performance of financial markets.",
     img: "assets/local/insights/market-risk.webp",

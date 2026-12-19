@@ -89,7 +89,7 @@ function ProductCard({ eyebrow, heading, body, bullets, label, linkText = "Learn
         {rate ? (
           <div style={{ ...PS.rateBadge, ...(dark && { background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.12)' }) }}>
             <div style={{ ...PS.rateBadgeVal, ...(dark && { color: '#71BABF' }) }}>{rate}</div>
-            <div style={{ ...PS.rateBadgeLbl, ...(dark && { color: 'rgb(55, 65, 81)' }) }}>{rateTerm}</div>
+            <div style={{ ...PS.rateBadgeLbl, ...(dark && { color: 'rgba(242, 252, 255, 0.78)' }) }}>{rateTerm}</div>
           </div>
         ) : (
           // Invisible spacer to maintain consistent layout when badge is absent
@@ -155,7 +155,7 @@ const PRODUCTS = {
   },
   harbourviewFIA: {
     href: "#harbourview-fia",
-    eyebrow: "Harbourview FIA", rate: "8.50% 7-Year", rateTerm: "S&P 500 Anual Point-to-Point w/ Cap",
+    eyebrow: "Harbourview FIA", rate: "8.50% 7-Year", rateTerm: "S&P 500 Annual Point-to-Point w/ Cap",
     heading: "Balanced growth potential with principal protection",
     body: "Offers the opportunity for interest credits based on the performance of a market index, while providing protection of principal from market downturns.",
     bullets: ["Are seeking growth potential linked to a market index", "Value protection of principal from market downturns", "Prefer a balanced, long-term accumulation approach", "Want multiple crediting options within a structured framework", "Want guaranteed interest during an initial period"],
