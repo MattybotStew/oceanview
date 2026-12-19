@@ -30,6 +30,7 @@
 | 08 | 2026-12-19 | Mobile `/products/` sticky sub-nav (`B05`): slide away via `.is-past` once scrolled past product catalog (never covers footer, zero layout jump) + fit both category pills side-by-side (`175×44`, zero clipping) at `390px` | Theme + Plugin (`tcm-vc`) | `oceanview-wpbakery.css` (`0f21f8f`), `tcm-vc/class/vc_prd_scrollspy_nav.php` | ✅ | ✅ | ⏳ | ⏳ |
 | 09 | 2026-12-19 | Fix 4 copy typos (`B06`): `#7502` (`/insights/` `"4 Artices"` → `"4 Articles"`), `#61` (`/products/` `"Anual"` → `"Annual"`), `#7580` (`/products/fia-overview/` `"credits are calculated"` → `"Credits are calculated"`), `#6158` (`/rates/` `"2,3,4, 5,6, 7"` → `"2, 3, 4, 5, 6, 7"`) | WP Admin DB (manual on Staging) | Posts `#7502`, `#61`, `#7580`, `#6158` | ✅ | ✅ | ⏳ | ⏳ |
 | 10 | 2026-12-19 | Remove 3 dead/duplicate render-blocking `<head>` tags (`B07` Phase 1): duplicate Font Awesome 5.15.4 (`functions.php:215` loads 6.7.2) + unused GSAP 3.12.5 & ScrollTrigger (`0` uses across all 192 pages) | Theme | `oceanviewlife/header.php` (`6aafbde`) | ✅ | ✅ | ⏳ | ⏳ |
+| 11 | 2026-12-19 | Compress 117 oversized `wp-content/uploads/` images (`≥500 KB`): **`147.56 MB → 34.20 MB` (`-113.36 MB`, `-76.8%`)** preserving filenames, formats, & `-WxH` thumbnail dims (Home hero `1027→197 KB`, Products hero `848→159 KB`, 3 raw AdobeStock JPEGs `9.7–11.5 MB → 286–353 KB`, `/blog/` PNGs `-77%`). Untouched originals backed up at `~/Local Sites/oceanview/uploads-originals-backup-2026-12-19/` | Media (`uploads/`) | 117 files listed in [`docs/parity/OPTIMIZED-MEDIA-2026-12-19.json`](parity/OPTIMIZED-MEDIA-2026-12-19.json) | ✅ | ✅ | ⏳ | ⏳ |
 
 ---
 
@@ -37,8 +38,7 @@
 
 | # | Priority | Planned Change | Layer | Target | Notes |
 |---|---|---|---|---|---|
-| B07 | P2 | Compress oversized `wp-content/uploads/` media: 3 raw `9.4–11 MB` AdobeStock JPEGs (`AdobeStock_332272301`, `229915874`, `229915587`), `1.5–4.3 MB` `/blog/` PNGs (`hero-beach-couple-1-scaled.png`, `Designer-4.png`, `blog_asset_older-couple-1.png`, `family.png`), and `1.0–1.8 MB` hero WebPs; deactivate `bugherd/bugherd.php` at prod cutover (reCAPTCHA v3 verified already `defer`'d for footer Gravity Form) | Media / Plugins | `wp-content/uploads/` + WP Smush / Plugins | Needs Matt approval before overwriting media originals |
-| B08 | P2 | Compliance sign-off on ACF shared rates (`reviewed_date` on FIA, `valid_through`, withheld products) + `oceanviewstg.wpengine.com` search-replace across 25 pages at prod cutover | WP Admin / WPE | Shared Rates ACF + Prod DB | See [`docs/PROD_CUTOVER_CHECKLIST.md`](PROD_CUTOVER_CHECKLIST.md) |
+| B08 | P2 | Compliance sign-off on ACF shared rates (`reviewed_date` on FIA, `valid_through`, withheld products), deactivate `bugherd/bugherd.php`, and run `oceanviewstg.wpengine.com` search-replace across 25 pages at prod cutover | WP Admin / WPE | Shared Rates ACF + Prod DB | See [`docs/PROD_CUTOVER_CHECKLIST.md`](PROD_CUTOVER_CHECKLIST.md) |
 
 ---
 

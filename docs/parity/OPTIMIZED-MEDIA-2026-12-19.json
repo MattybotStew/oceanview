@@ -1,0 +1,947 @@
+{
+  "backupDir": "/Users/matthewstewart/Local Sites/oceanview/uploads-originals-backup-2026-12-19",
+  "filesScanned": 121,
+  "filesOptimized": 117,
+  "totalBeforeMB": 147.56,
+  "totalAfterMB": 34.2,
+  "savedMB": 113.36,
+  "savedPct": 76.8,
+  "files": [
+    {
+      "path": "wp-content/uploads/2026/04/AdobeStock_332272301.jpeg",
+      "beforeKB": 11451.8,
+      "afterKB": 352.6,
+      "savedPct": 96.9,
+      "origDims": "7952x2807",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2024/06/AdobeStock_229915874.jpeg",
+      "beforeKB": 10084.9,
+      "afterKB": 307.2,
+      "savedPct": 97.0,
+      "origDims": "8256x5504",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2024/06/AdobeStock_229915587.jpeg",
+      "beforeKB": 9660.4,
+      "afterKB": 286.0,
+      "savedPct": 97.0,
+      "origDims": "8256x5504",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-1-scaled.png",
+      "beforeKB": 4394.8,
+      "afterKB": 442.3,
+      "savedPct": 89.9,
+      "origDims": "2560x1463",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-1-2048x1170.png",
+      "beforeKB": 3032.0,
+      "afterKB": 429.8,
+      "savedPct": 85.8,
+      "origDims": "2048x1170",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-2048x1170.png",
+      "beforeKB": 2827.6,
+      "afterKB": 388.1,
+      "savedPct": 86.3,
+      "origDims": "2048x1170",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2022/05/Hero-Sales-Tools-1.png",
+      "beforeKB": 2085.0,
+      "afterKB": 152.3,
+      "savedPct": 92.7,
+      "origDims": "2880x558",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2023/04/Fixed-Interest-Strategy-Hero.jpg",
+      "beforeKB": 2010.7,
+      "afterKB": 274.8,
+      "savedPct": 86.3,
+      "origDims": "1460x1560",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/Designer-4.png",
+      "beforeKB": 2259.3,
+      "afterKB": 616.5,
+      "savedPct": 72.7,
+      "origDims": "1536x1024",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/blog_asset_four.jpg",
+      "beforeKB": 1798.5,
+      "afterKB": 224.3,
+      "savedPct": 87.5,
+      "origDims": "2160x1200",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-1-1536x878.png",
+      "beforeKB": 1761.6,
+      "afterKB": 261.5,
+      "savedPct": 85.2,
+      "origDims": "1536x878",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-FAQs.jpg",
+      "beforeKB": 1586.1,
+      "afterKB": 131.9,
+      "savedPct": 91.7,
+      "origDims": "2400x996",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-1536x878.png",
+      "beforeKB": 1654.5,
+      "afterKB": 247.0,
+      "savedPct": 85.1,
+      "origDims": "1536x878",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2024/02/thought-leadership.jpg",
+      "beforeKB": 1537.9,
+      "afterKB": 167.0,
+      "savedPct": 89.1,
+      "origDims": "2400x996",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/07/blog_asset_older-couple-1.png",
+      "beforeKB": 1887.6,
+      "afterKB": 573.2,
+      "savedPct": 69.6,
+      "origDims": "960x960",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/family.png",
+      "beforeKB": 1564.1,
+      "afterKB": 303.1,
+      "savedPct": 80.6,
+      "origDims": "960x960",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/04/Global-Footer-Image.jpeg",
+      "beforeKB": 1506.4,
+      "afterKB": 268.4,
+      "savedPct": 82.2,
+      "origDims": "1440x1500",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/oceanview_senior-games_swimmer.webp",
+      "beforeKB": 1832.4,
+      "afterKB": 632.3,
+      "savedPct": 65.5,
+      "origDims": "1920x1440",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-Leadership1.jpg",
+      "beforeKB": 1284.5,
+      "afterKB": 108.4,
+      "savedPct": 91.6,
+      "origDims": "2400x996",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2023/08/Hero-Blog.jpg",
+      "beforeKB": 1282.2,
+      "afterKB": 124.7,
+      "savedPct": 90.3,
+      "origDims": "2416x1012",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-Blog.jpg",
+      "beforeKB": 1260.0,
+      "afterKB": 118.9,
+      "savedPct": 90.6,
+      "origDims": "2400x996",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/07/blog_asset_lighthouse.jpg",
+      "beforeKB": 1376.5,
+      "afterKB": 268.4,
+      "savedPct": 80.5,
+      "origDims": "1440x1500",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-Newsroom.jpg",
+      "beforeKB": 1210.0,
+      "afterKB": 167.7,
+      "savedPct": 86.1,
+      "origDims": "2400x996",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/02/middle-aged-caucasian-couple-looking-over-water-outlook-vintage_retirement-solutions-multi-year-guaranteed-annuity.webp",
+      "beforeKB": 1501.7,
+      "afterKB": 505.8,
+      "savedPct": 66.3,
+      "origDims": "1920x1240",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/03/middle-aged-caucasian-couple-reaching-out-to-each-other-on-river-scene-myga-annuity.webp",
+      "beforeKB": 1449.5,
+      "afterKB": 461.1,
+      "savedPct": 68.2,
+      "origDims": "1920x1263",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/09/Image.jpg",
+      "beforeKB": 1125.3,
+      "afterKB": 177.6,
+      "savedPct": 84.2,
+      "origDims": "1400x800",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/middle-aged-woman-biking-in-Thailand_multi-year-guaranteed-annuity2.webp",
+      "beforeKB": 1416.0,
+      "afterKB": 492.4,
+      "savedPct": 65.2,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/06/pickeball.jpg",
+      "beforeKB": 1068.5,
+      "afterKB": 151.2,
+      "savedPct": 85.8,
+      "origDims": "1400x800",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2024/10/OceanviewLifeandAnnuity_New6040_Sept202024_Agents-previewimage.jpg",
+      "beforeKB": 1185.4,
+      "afterKB": 292.4,
+      "savedPct": 75.3,
+      "origDims": "1093x1415",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-scaled.png",
+      "beforeKB": 1297.1,
+      "afterKB": 404.2,
+      "savedPct": 68.8,
+      "origDims": "2560x1463",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/12/asain-couple-holding-hands-in-the-ocean-with-duckie-floaties-laughing-life-annuity-retirement-plan-1.webp",
+      "beforeKB": 1221.0,
+      "afterKB": 329.4,
+      "savedPct": 73.0,
+      "origDims": "1920x1281",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/twowomencoupleinfrontofrvinthewoodslookingateachother_safe-money-strategies-retirement.webp",
+      "beforeKB": 1397.5,
+      "afterKB": 538.2,
+      "savedPct": 61.5,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/two-women-hiking-in-the-woods-looking-up-fixed-annuity-rates-today-flip.webp",
+      "beforeKB": 1207.2,
+      "afterKB": 355.0,
+      "savedPct": 70.6,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-SP-500.jpg",
+      "beforeKB": 996.0,
+      "afterKB": 147.2,
+      "savedPct": 85.2,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/06/older-couple-sitting-on-a-sailboat-out-on-the-ocean-retirement-solutions-fia-myga.webp",
+      "beforeKB": 1026.7,
+      "afterKB": 197.2,
+      "savedPct": 80.8,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/oceanview_couple-on-harbourview-doc-annuity-products-copy.webp",
+      "beforeKB": 1204.2,
+      "afterKB": 381.6,
+      "savedPct": 68.3,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/retired-caucasian-woman-golfing-in-the-mountains-fixed-index-annuity2.webp",
+      "beforeKB": 1157.2,
+      "afterKB": 337.9,
+      "savedPct": 70.8,
+      "origDims": "1950x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/10/3e866f34371c68bd582aaafd424a0254b39051b1.jpg",
+      "beforeKB": 927.1,
+      "afterKB": 109.3,
+      "savedPct": 88.2,
+      "origDims": "2166x1210",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/11/oceanview_seniorgames_pickleball_player.webp",
+      "beforeKB": 1030.2,
+      "afterKB": 212.9,
+      "savedPct": 79.3,
+      "origDims": "1920x1268",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/sunset-beach-ocean-pinks-blues-retirement-solutions-edit.webp",
+      "beforeKB": 1150.3,
+      "afterKB": 337.1,
+      "savedPct": 70.7,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/oceanview-retirement-solutions-african-american-family-multi-generational-cooking-dinner-copy.webp",
+      "beforeKB": 1021.5,
+      "afterKB": 214.4,
+      "savedPct": 79.0,
+      "origDims": "1920x1281",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/three-men-walking-talking-at-golf-course-myga-fia-annuity.webp",
+      "beforeKB": 1114.7,
+      "afterKB": 312.1,
+      "savedPct": 72.0,
+      "origDims": "1921x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/blog_asset_hero-couple.jpg",
+      "beforeKB": 876.7,
+      "afterKB": 87.3,
+      "savedPct": 90.0,
+      "origDims": "1440x900",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2025/11/chess-set-pale-rook-blue-background-life-annuities.png",
+      "beforeKB": 924.5,
+      "afterKB": 138.3,
+      "savedPct": 85.0,
+      "origDims": "960x640",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/couple-on-the-beach-praising-their-dog.webp",
+      "beforeKB": 1038.6,
+      "afterKB": 252.7,
+      "savedPct": 75.7,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/box-image4.png",
+      "beforeKB": 916.9,
+      "afterKB": 146.2,
+      "savedPct": 84.1,
+      "origDims": "1170x522",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/FIA-Hero1.jpg",
+      "beforeKB": 872.3,
+      "afterKB": 102.9,
+      "savedPct": 88.2,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/04/mid-50s-man-walking-out-of-building-best-paying-annuities.webp",
+      "beforeKB": 996.9,
+      "afterKB": 232.2,
+      "savedPct": 76.7,
+      "origDims": "1920x1214",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/12/oceanview_couple_in_rv_looking_at_computer_fia_myga_retirement_decisions-1.webp",
+      "beforeKB": 1114.4,
+      "afterKB": 352.1,
+      "savedPct": 68.4,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-nasdaq.jpg",
+      "beforeKB": 894.0,
+      "afterKB": 132.7,
+      "savedPct": 85.2,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Russel-2000-Hero.jpg",
+      "beforeKB": 903.3,
+      "afterKB": 143.7,
+      "savedPct": 84.1,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/hispanic-couple-enjoying-a-day-out-on-the-harbour-retirement-solutions.webp",
+      "beforeKB": 994.3,
+      "afterKB": 238.2,
+      "savedPct": 76.0,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-Sky.jpg",
+      "beforeKB": 814.4,
+      "afterKB": 101.8,
+      "savedPct": 87.5,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2022/04/Popup-BG.png",
+      "beforeKB": 809.3,
+      "afterKB": 102.5,
+      "savedPct": 87.3,
+      "origDims": "1920x836",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-Products.jpg",
+      "beforeKB": 818.2,
+      "afterKB": 113.6,
+      "savedPct": 86.1,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/caucasian-couple-sitting-on-a-dock_myga_fia_retirement-solutions.webp",
+      "beforeKB": 848.0,
+      "afterKB": 158.8,
+      "savedPct": 81.3,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Home-Hero.jpg",
+      "beforeKB": 832.4,
+      "afterKB": 143.9,
+      "savedPct": 82.7,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/south-east-asian-couple-enjoying-coconuts-togther-laughing-myga-fia-retirement-solutions-gradient.jpg",
+      "beforeKB": 987.5,
+      "afterKB": 302.9,
+      "savedPct": 69.3,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/12/group-of-baby-boomer-friends-taking-a-selfie-on-a-hike_retirement-products-multi-year-guaranteed-annuity-1.webp",
+      "beforeKB": 940.1,
+      "afterKB": 256.9,
+      "savedPct": 72.7,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/01/asian-couple-walking-along-beach-during-day-pointing-out-fixed-index-annuity-copy-2.png",
+      "beforeKB": 986.1,
+      "afterKB": 313.8,
+      "savedPct": 68.2,
+      "origDims": "960x640",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-1-1024x585.png",
+      "beforeKB": 796.8,
+      "afterKB": 125.0,
+      "savedPct": 84.3,
+      "origDims": "1024x585",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/caucasian-couple-walking-through-hiking-path-scaled.jpg",
+      "beforeKB": 1328.6,
+      "afterKB": 700.3,
+      "savedPct": 47.3,
+      "origDims": "2560x1707",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2024/01/vintage-sunset-pink-beach-scaled.jpg",
+      "beforeKB": 1144.5,
+      "afterKB": 516.9,
+      "savedPct": 54.8,
+      "origDims": "2560x1707",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/11/Designer-4-1024x683.png",
+      "beforeKB": 894.9,
+      "afterKB": 267.4,
+      "savedPct": 70.1,
+      "origDims": "1024x683",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/10/renewal_hero_new.png",
+      "beforeKB": 943.5,
+      "afterKB": 321.6,
+      "savedPct": 65.9,
+      "origDims": "960x614",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/hero-beach-couple-1024x585.png",
+      "beforeKB": 734.2,
+      "afterKB": 114.0,
+      "savedPct": 84.5,
+      "origDims": "1024x585",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2024/02/sales-tool.jpg",
+      "beforeKB": 734.8,
+      "afterKB": 120.0,
+      "savedPct": 83.7,
+      "origDims": "1800x747",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/family-768x768.png",
+      "beforeKB": 786.0,
+      "afterKB": 175.5,
+      "savedPct": 77.7,
+      "origDims": "768x768",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Hero-About.jpg",
+      "beforeKB": 764.5,
+      "afterKB": 155.1,
+      "savedPct": 79.7,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2024/05/Image.png",
+      "beforeKB": 788.5,
+      "afterKB": 182.8,
+      "savedPct": 76.8,
+      "origDims": "720x720",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/middle-aged-couple-man-holding-tablet-woman-looking-at-him.webp",
+      "beforeKB": 836.3,
+      "afterKB": 236.8,
+      "savedPct": 71.7,
+      "origDims": "1623x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/10/Fixed-Indexed-Annuity-Calculator-New-Banner.png",
+      "beforeKB": 661.4,
+      "afterKB": 66.7,
+      "savedPct": 89.9,
+      "origDims": "1200x558",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/01/asain-couple-holding-hands-in-the-ocean-with-duckie-floaties-laughing-life-annuity-retirement-plan.png",
+      "beforeKB": 941.6,
+      "afterKB": 359.8,
+      "savedPct": 61.8,
+      "origDims": "960x640",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/06/Happy-retired-couple-planning-their-financial-future-together-1.jpg",
+      "beforeKB": 674.3,
+      "afterKB": 94.3,
+      "savedPct": 86.0,
+      "origDims": "720x720",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/05/oceanview_stacked-rocks-carin-balanced-growth-annuity-products.jpg",
+      "beforeKB": 754.3,
+      "afterKB": 176.1,
+      "savedPct": 76.6,
+      "origDims": "1200x630",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2025/07/oceanview_life_annuity_older-professional-gentleman-in-blazer-glasses-walking-fixed-index-annuity-1.png",
+      "beforeKB": 893.4,
+      "afterKB": 328.2,
+      "savedPct": 63.3,
+      "origDims": "960x611",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2020/04/contact-banner.jpg",
+      "beforeKB": 698.2,
+      "afterKB": 136.6,
+      "savedPct": 80.4,
+      "origDims": "1440x330",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/blog_asset_older-couple-1-768x768.png",
+      "beforeKB": 922.2,
+      "afterKB": 361.2,
+      "savedPct": 60.8,
+      "origDims": "768x768",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/oceanveiw_life_annuity_older-couple-meeting-with-agent.webp",
+      "beforeKB": 683.8,
+      "afterKB": 125.5,
+      "savedPct": 81.6,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/06/Happy-retired-couple-planning-their-financial-future-together.jpg",
+      "beforeKB": 661.4,
+      "afterKB": 106.7,
+      "savedPct": 83.9,
+      "origDims": "720x720",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Box-Image6.jpg",
+      "beforeKB": 645.1,
+      "afterKB": 97.4,
+      "savedPct": 84.9,
+      "origDims": "1170x522",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2020/04/home-hero.jpg",
+      "beforeKB": 645.8,
+      "afterKB": 111.6,
+      "savedPct": 82.7,
+      "origDims": "1440x585",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/12/older-middle-aged-asian-woman-drinking-tea-in-kitchen_life-annuities-retirement-solutions-1.webp",
+      "beforeKB": 609.3,
+      "afterKB": 82.7,
+      "savedPct": 86.4,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/11/special-rate.jpg",
+      "beforeKB": 609.6,
+      "afterKB": 85.1,
+      "savedPct": 86.0,
+      "origDims": "863x735",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/oceanview_life_annuity_two-men-laughing-over-lunch_confident-retirement-solutions.webp",
+      "beforeKB": 741.4,
+      "afterKB": 236.3,
+      "savedPct": 68.1,
+      "origDims": "1080x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Image-MYGA1.jpg",
+      "beforeKB": 582.7,
+      "afterKB": 100.9,
+      "savedPct": 82.7,
+      "origDims": "980x980",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/06/elder-caucasian-woman-sitting-in-backyard-on-computer-copy.webp",
+      "beforeKB": 587.9,
+      "afterKB": 110.6,
+      "savedPct": 81.2,
+      "origDims": "1920x1080",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/box-image5.jpg",
+      "beforeKB": 559.3,
+      "afterKB": 82.5,
+      "savedPct": 85.3,
+      "origDims": "1170x522",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/07/Box3-Image.jpg",
+      "beforeKB": 505.1,
+      "afterKB": 62.1,
+      "savedPct": 87.7,
+      "origDims": "1170x522",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/01/gen-x-cacuasian-couple-sitting-on-sail-boat-retirement-options-FIA-sm.png",
+      "beforeKB": 663.2,
+      "afterKB": 220.5,
+      "savedPct": 66.8,
+      "origDims": "960x641",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2024/06/Image-from-Adobe-Express-1.png",
+      "beforeKB": 584.4,
+      "afterKB": 149.1,
+      "savedPct": 74.5,
+      "origDims": "1238x694",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/07/Active-adults-enjoying-an-outdoor-walk-1.png",
+      "beforeKB": 530.7,
+      "afterKB": 110.9,
+      "savedPct": 79.1,
+      "origDims": "576x432",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/04/asian_couple_sitting_on_bench_taking_a_selfie_fixed_annuity_index_retirement_solutions-copy.webp",
+      "beforeKB": 651.9,
+      "afterKB": 242.8,
+      "savedPct": 62.8,
+      "origDims": "1200x800",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/04/Beach-during-low-tide-at-Olympic-National-Park-WA-myga-annuity.webp",
+      "beforeKB": 518.2,
+      "afterKB": 146.4,
+      "savedPct": 71.7,
+      "origDims": "1200x800",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/Designer-4-768x512.png",
+      "beforeKB": 521.4,
+      "afterKB": 164.6,
+      "savedPct": 68.4,
+      "origDims": "768x512",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/AdobeStock_1239343089-scaled.jpeg",
+      "beforeKB": 769.4,
+      "afterKB": 414.1,
+      "savedPct": 46.2,
+      "origDims": "2560x1707",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/11/AdobeStock_245746498-scaled.jpeg",
+      "beforeKB": 694.0,
+      "afterKB": 371.2,
+      "savedPct": 46.5,
+      "origDims": "2560x1707",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2023/04/Screen-Shot-2023-01-19-at-9.17.33-AM.png",
+      "beforeKB": 607.5,
+      "afterKB": 295.1,
+      "savedPct": 51.4,
+      "origDims": "1996x2478",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2024/06/mixedracecouplelookingoverpaperswithwhiteman-vintage-copy-scaled.jpg",
+      "beforeKB": 742.1,
+      "afterKB": 454.1,
+      "savedPct": 38.8,
+      "origDims": "2560x1707",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2025/02/baby-boomer-cacausian-couple-enjoys-picnic-by-the-lake-scaled.jpg",
+      "beforeKB": 781.8,
+      "afterKB": 505.6,
+      "savedPct": 35.3,
+      "origDims": "2560x1706",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2024/10/older-caucasin-couple-arms-spread-out-looking-at-ocean-viewing-their-backs-copy-scaled.jpg",
+      "beforeKB": 712.8,
+      "afterKB": 444.4,
+      "savedPct": 37.7,
+      "origDims": "2560x1706",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2023/04/Screen-Shot-2023-01-18-at-9.24.36-AM.png",
+      "beforeKB": 602.8,
+      "afterKB": 338.7,
+      "savedPct": 43.8,
+      "origDims": "1738x2158",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2025/10/sunset-beach-ocean-pinks-blues-retirement-solutions-copy-scaled.jpg",
+      "beforeKB": 706.1,
+      "afterKB": 449.1,
+      "savedPct": 36.4,
+      "origDims": "2560x1708",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/04/Oceanview_Life-Events_PT3_Managing-Financial-Windfalls_FINAL-pdf.jpg",
+      "beforeKB": 509.6,
+      "afterKB": 262.2,
+      "savedPct": 48.5,
+      "origDims": "1088x1408",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/alt_image.png",
+      "beforeKB": 507.2,
+      "afterKB": 260.8,
+      "savedPct": 48.6,
+      "origDims": "769x395",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/04/Oceanview_Equal-Weight-Allocation-Option_OnePager-1-pdf.jpg",
+      "beforeKB": 559.2,
+      "afterKB": 316.3,
+      "savedPct": 43.4,
+      "origDims": "1088x1408",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2022/06/vintage-film-beach-sand-scaled.jpg",
+      "beforeKB": 692.9,
+      "afterKB": 456.9,
+      "savedPct": 34.1,
+      "origDims": "2560x1715",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2024/01/vintage-sunset-pink-beach-2048x1365.jpg",
+      "beforeKB": 710.0,
+      "afterKB": 496.7,
+      "savedPct": 30.0,
+      "origDims": "2048x1365",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2026/11/caucasian-couple-walking-through-hiking-path-2048x1365.jpg",
+      "beforeKB": 887.9,
+      "afterKB": 677.3,
+      "savedPct": 23.7,
+      "origDims": "2048x1365",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2024/06/AdobeStock_219684114-scaled.jpeg",
+      "beforeKB": 562.1,
+      "afterKB": 389.2,
+      "savedPct": 30.8,
+      "origDims": "2560x1707",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2025/09/AdobeStock_1249297267-scaled.jpeg",
+      "beforeKB": 540.7,
+      "afterKB": 376.7,
+      "savedPct": 30.3,
+      "origDims": "2560x1435",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2025/05/caucasian-baby-boomer-motorcycle-couple-in-open-field-retirement-solutions-fia-myga-copy-scaled.jpg",
+      "beforeKB": 520.9,
+      "afterKB": 357.0,
+      "savedPct": 31.5,
+      "origDims": "1707x2560",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/11/AdobeStock_1239343089-2048x1365.jpeg",
+      "beforeKB": 553.0,
+      "afterKB": 402.4,
+      "savedPct": 27.2,
+      "origDims": "2048x1365",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2024/06/AdobeStock_584791928-scaled.jpeg",
+      "beforeKB": 517.0,
+      "afterKB": 375.0,
+      "savedPct": 27.5,
+      "origDims": "2560x1707",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2026/11/caucasian-couple-walking-through-hiking-path-1536x1024.jpg",
+      "beforeKB": 528.4,
+      "afterKB": 397.8,
+      "savedPct": 24.7,
+      "origDims": "1536x1024",
+      "keptDims": true
+    },
+    {
+      "path": "wp-content/uploads/2023/04/Screen-Shot-2023-01-19-at-9.23.37-AM.png",
+      "beforeKB": 895.0,
+      "afterKB": 765.8,
+      "savedPct": 14.4,
+      "origDims": "1960x2386",
+      "keptDims": false
+    },
+    {
+      "path": "wp-content/uploads/2025/04/baby-boomer-white-couple-arm-around-shoulder-hiking-vintage.jpg",
+      "beforeKB": 523.1,
+      "afterKB": 451.8,
+      "savedPct": 13.6,
+      "origDims": "1920x1280",
+      "keptDims": true
+    }
+  ]
+}

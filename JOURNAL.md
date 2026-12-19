@@ -44,8 +44,11 @@ Shared session log for all AI agents. Newest entries at the top.
   - Fixed all 4 copy typos on Local WP via `wp_update_post` (`#7502` `"4 Articles"`, `#61` `"Annual"`, `#7580` `"Credits are calculated"`, `#6158` `"2, 3, 4, 5, 6, 7"`) and verified live.
   - Audited active plugins & `<head>` assets: removed duplicate render-blocking Font Awesome 5.15.4 (`functions.php:215` loads 6.7.2) + unused GSAP 3.12.5 & ScrollTrigger (`0` uses across 192 pages) from `header.php` (`6aafbde`), confirmed reCAPTCHA v3 is already `defer`'d for footer Gravity Form, added BugHerd (`bugherd/bugherd.php`) prod deactivation to `docs/PROD_CUTOVER_CHECKLIST.md`, and catalogued the oversized `wp-content/uploads/` media (`9.4–11 MB` AdobeStock JPEGs + `1.5–4.3 MB` `/blog/` PNGs) for Matt's sign-off before compressing.
   - Re-synced `wp-mirror/` (`192/192` pages) and updated `docs/LOCAL_CHANGES_QUEUE.md` (`#01–#10`).
+- **Completed `B07` Phase 2 (Local WP media optimization — `-113.36 MB`, `-76.8%`):**
+  - Backed up untouched originals to `~/Local Sites/oceanview/uploads-originals-backup-2026-12-19/` (outside `app/public/`) and compressed **117/121** referenced upload images `≥500 KB` from **`147.56 MB → 34.20 MB`** while preserving exact filenames, formats, and WordPress `-WxH` thumbnail dimensions (Home hero `1027→197 KB`, Products hero `848→159 KB`, 3 AdobeStock JPEGs `9.7–11.5 MB → 286–353 KB`, `/blog/` 17-image payload `~12 MB → 2.76 MB`).
+  - Saved exact 117-file manifest to `docs/parity/OPTIMIZED-MEDIA-2026-12-19.json`, visually verified crispness via Playwright screenshots on `https://oceanview.local/`, re-synced `wp-mirror/` (`192/192`), and logged `#11` in `docs/LOCAL_CHANGES_QUEUE.md`.
 
-**Next:** Ask Matt whether to compress the oversized `wp-content/uploads/` images (`B07` Phase 2, keeping originals backed up) or move to `B08` / WPE staging upload review. Holding all WPE staging/prod uploads until Matt explicitly says go.
+**Next:** All local engineering & UX/performance backlog items (`#01–#11`) are complete and verified. Only `B08` (compliance ACF rate sign-off + Staging/Prod promotion) remains — holding all WPE staging/prod uploads until Matt explicitly says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 
