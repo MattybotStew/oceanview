@@ -37,8 +37,11 @@ Shared session log for all AI agents. Newest entries at the top.
     - Declared all 14 bundled `.otf` files (`PP Editorial New` 200/400/800 + `PP Mori` 200/400/600/900 normal & italic) + `"Editorial New"` `@font-face` alias + `#content .ov-h1..h3` `--ov-ff-display` (cleared Times New Roman fallback on `/rates/`, `/contact-us/`, `/compliance-corner/`).
     - Aligned Home (`/`), Compliance Corner (`page-id-1951`), Renewal Rates (`page-id-6728`), and MYGA Comparison (`.ov-myga-hero`) `800` heading overrides to `400`, removed Home/LPL/Cetera hero heading italics, and changed `td.ov-cr-rate` (`600 → 400`, eliminating faux-bold on `PP Editorial New`). Kept intentional `800` stat numbers & product category pill labels matching React.
   - Re-audited all 17 live pages on `https://oceanview.local/`: every `h1`/`h2` now computes as `PP Editorial New 400 normal`. Promoted `#05` (`B02` + `B04`) into Section 1 of `docs/LOCAL_CHANGES_QUEUE.md`.
+- **Promoted `B01`, `B03`, `B05` into Local WP & re-synced `wp-mirror/` (all 8 items `#01–#08` ready on Local):**
+  - Applied `B01` (`header.php`, `oceanview-wpbakery.css`), `B03` (`oceanview-wpbakery.css`), and `B05` (`oceanview-wpbakery.css`, `tcm-vc/class/vc_prd_scrollspy_nav.php`) to Local WP, PHP-linted clean, verified live on `https://oceanview.local/` (`0` JS errors, `B01` both paths verified, `#70BABF` dark eyebrows, mobile `/products/` pills `175×44` + `.is-past` footer clear).
+  - Committed & pushed private `MattybotStew/oceanview-wp-theme` (`0f21f8f`), ran `npm run mirror:sync` (`192/192` pages rebuilt from Local WP), and promoted `#06–#08` into Section 1 of `docs/LOCAL_CHANGES_QUEUE.md` (6 files listed for SFTP when Matt says go).
 
-**Next:** Continue iterating on `B01`/`B03`/`B05` in `http://localhost:4174/` and port approved items to Local WP — holding all WPE staging/prod uploads until Matt explicitly says go.
+**Next:** Remaining Local backlog is `B06` (4 WP Admin copy typos), `B07` (performance: `/blog/` PNG compression + hero WebPs + reCAPTCHA/BugHerd audit), and `B08` (compliance ACF rate sign-off + prod cutover). Holding all WPE staging/prod uploads until Matt explicitly says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 

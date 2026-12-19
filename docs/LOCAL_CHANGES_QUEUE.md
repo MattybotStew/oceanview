@@ -9,10 +9,12 @@
 ## 1. Ready on Local — Pending Staging Upload
 
 ### Files to Upload via SFTP (when Matt says go)
-1. `wp-content/themes/oceanviewlife/footer.php`
-2. `wp-content/themes/oceanviewlife/oceanview-wpbakery.css`
-3. `wp-content/plugins/tcm-vc/class/vc_featured_post.php`
-4. `wp-content/plugins/tcm-vc/class/vc_products_accordion_details.php`
+1. `wp-content/themes/oceanviewlife/header.php`
+2. `wp-content/themes/oceanviewlife/footer.php`
+3. `wp-content/themes/oceanviewlife/oceanview-wpbakery.css`
+4. `wp-content/plugins/tcm-vc/class/vc_featured_post.php`
+5. `wp-content/plugins/tcm-vc/class/vc_products_accordion_details.php`
+6. `wp-content/plugins/tcm-vc/class/vc_prd_scrollspy_nav.php`
 
 ### Active Queue
 
@@ -23,22 +25,13 @@
 | 03 | 2026-12-19 | Render `/blog/` featured hero heading as `<h1 class="ov-h2">` (`h1=0 → h1=1`) | Plugin (`tcm-vc`) | `tcm-vc/class/vc_featured_post.php:91` | ✅ | ✅ | ⏳ | ⏳ |
 | 04 | 2026-12-19 | Add `'extra_class' => ''` default + `esc_attr()` (clears PHP 8.2 `Undefined variable $extra_class` warning) | Plugin (`tcm-vc`) | `tcm-vc/class/vc_products_accordion_details.php:146-158` | ✅ | ✅ | ⏳ | ⏳ |
 | 05 | 2026-12-19 | Complete all 14 `PP Editorial New`/`PP Mori` `@font-face` rules + `"Editorial New"` alias (fixes `/rates/`, `/contact-us/`, `/compliance-corner/` fallback); align Home, Compliance Corner, Renewal Rates, MYGA Comparison headings & `td.ov-cr-rate` cells to upright `400`; remove Home/LPL/Cetera hero heading italics (`B02` + `B04` promoted) | Theme | `oceanviewlife/oceanview-wpbakery.css` (`b3e05fa`) | ✅ | ✅ | ⏳ | ⏳ |
+| 06 | 2026-12-19 | `PROFESSIONALS` single-step popup (`B01`): keep 2 links (`Agent Portal`, `Sales Tools`) + `View all professional resources ›` + `"For licensed financial professionals only."`; clicking any link sets `snp_snppopup-welcome2221=1; path=/; SameSite=Lax` so Popup #2 only fires on direct landings; full-card border hover, chevron nudge, `44×44` close btn | Theme | `oceanviewlife/header.php`, `oceanview-wpbakery.css` (`0f21f8f`) | ✅ | ✅ | ⏳ | ⏳ |
+| 07 | 2026-12-19 | Dark-hero eyebrow WCAG contrast (`B03`): `#2494C1` → `#70BABF` on Products, MYGA, FIA, Client Resources, navy bands, and dark CTA banners | Theme | `oceanviewlife/oceanview-wpbakery.css` (`0f21f8f`) | ✅ | ✅ | ⏳ | ⏳ |
+| 08 | 2026-12-19 | Mobile `/products/` sticky sub-nav (`B05`): slide away via `.is-past` once scrolled past product catalog (never covers footer, zero layout jump) + fit both category pills side-by-side (`175×44`, zero clipping) at `390px` | Theme + Plugin (`tcm-vc`) | `oceanview-wpbakery.css` (`0f21f8f`), `tcm-vc/class/vc_prd_scrollspy_nav.php` | ✅ | ✅ | ⏳ | ⏳ |
 
 ---
 
-## 2. Prototype / Exploration in Static Clone (`wp-mirror/`, `http://localhost:4174/`) — Not Yet Applied to Local WP
-
-> Changes below are **live ONLY in the `wp-mirror/` static clone** so Matt can inspect and iterate safely without touching Local WP (`~/Local Sites/oceanview/`), Staging, or Production. Once approved, port them into `oceanviewlife` / `tcm-vc` on Local WP and promote to Section 1.
-
-| # | Priority | Change | Target (when promoted to Local WP) | Mirror (`:4174`) | Local WP | Staging | Prod | Notes |
-|---|---|---|---|:---:|:---:|:---:|:---:|---|
-| B01 | P1 | Solve `PROFESSIONALS` double-popup flow: kept 2 links (`Agent Portal`, `Sales Tools`) + `View all professional resources ›` + `"For licensed financial professionals only."`; clicking any link in Popup #1 sets `snp_snppopup-welcome2221=1; path=/; SameSite=Lax` so Popup #2 only fires on direct landings; full-card border hover + chevron nudge + `44×44` close btn | `oceanviewlife/header.php`, `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified both paths in Playwright (Path A skips `#2221`; Path B direct visit fires `#2221`) |
-| B03 | P1 | Dark-hero eyebrow contrast (`#2494C1` → `#70BABF`) on Products, MYGA, FIA, Client Resources, navy bands, and dark CTA banners | `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified `rgb(112, 186, 191)` on `/products/` & `/client-resources/` |
-| B05 | P1 | Fix mobile `/products/` sticky sub-nav: slide away via `.is-past` once scrolled past product catalog (never covers footer, zero layout jump) & fit both category pills side-by-side (`175×44`, zero clipping) at `390px` | `oceanview-wpbakery.css`, `tcm-vc/class/vc_prd_scrollspy_nav.php` | ✅ | ⏳ | ⏳ | ⏳ | Verified at `390×844` (stuck + footer) |
-
----
-
-## 3. Planned Backlog (Not Yet Applied Anywhere)
+## 2. Planned Backlog (Not Yet Applied)
 
 | # | Priority | Planned Change | Layer | Target | Notes |
 |---|---|---|---|---|---|
@@ -48,7 +41,7 @@
 
 ---
 
-## 4. Promoted to Staging / Production (Archive)
+## 3. Promoted to Staging / Production (Archive)
 
 | Date | What | Target | Environment | Verified |
 |---|---|---|---|---|
