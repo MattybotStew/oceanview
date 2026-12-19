@@ -2,7 +2,9 @@
 
 **Date:** 2026-12-19  
 **Scope:** All **92 published WordPress pages** (`post_type=page`, `post_status=publish`) at **`1440×900`** and **`390×844`** via Playwright (Chromium).  
-**Theme baseline:** `oceanviewlife` (`45c81d7`, byte-for-byte synced with `oceanviewstg.wpengine.com` as of 2026-12-14).
+**Theme baseline:** `oceanviewlife` (`45c81d7` pre-fix → `9470dc9` post-fix in private `MattybotStew/oceanview-wp-theme`).
+
+> **Update (2026-12-19, commit `9470dc9` on `oceanview-wp-theme`):** P1 items #1 (Ninja Popups `#` JS crash via `footer.php` guard) and #2 (`/pickleball/` `+130px` desktop overflow via `overflow-x: clip`), plus P2 items #5 (mobile `≥44px` tap targets for footer social icons, footer checkbox, `.ov-btn`, `.ov-text-link`, `.ov-back-link`, `.gform_button`) and #8 (dark-card badge contrast `0.55 → 0.78`) are now **FIXED and Playwright-verified on `https://oceanview.local/`**. See [`docs/PROD_CUTOVER_CHECKLIST.md`](../PROD_CUTOVER_CHECKLIST.md) for staging/prod promotion steps.
 
 ---
 

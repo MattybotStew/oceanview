@@ -60,6 +60,7 @@ Open via URL/hash only. Do not “fix” by adding nav links unless stakeholders
 | [`docs/FIGMA_QA_FULL_SCOPE_AND_QUICK_WINS.md`](docs/FIGMA_QA_FULL_SCOPE_AND_QUICK_WINS.md) | All 11 page pairs; **Q0 / Q1 / S** tiers |
 | [`docs/DESIGN_QA_WP_HANDOFF.md`](docs/DESIGN_QA_WP_HANDOFF.md) | Full gap list (G1–G9) + SFTP notes |
 | [`docs/RATE_PAGES_INVENTORY.md`](docs/RATE_PAGES_INVENTORY.md) | **Where every published rate lives** — staging + production + prototype surfaces, the 4 shortcodes and their attributes, conflicts, and the one-source plan for Mae/Mikko |
+| [`docs/PROD_CUTOVER_CHECKLIST.md`](docs/PROD_CUTOVER_CHECKLIST.md) | **Staging → Production cutover runbook** — SFTP theme delta (`9470dc9`), ACF rate sign-off, `oceanviewstg.wpengine.com` search-replace, smoke checks, rollback |
 
 **Fix tiers:** **Q0** = sitewide SFTP bundle (Phase 1). **Q1** = small per-page CSS or builder tweak. **S** = structural rebuild (nav shell, tabs, grid).
 

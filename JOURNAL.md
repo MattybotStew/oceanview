@@ -14,7 +14,12 @@ Shared session log for all AI agents. Newest entries at the top.
   - **P1:** Uncaught jQuery `Syntax error, unrecognized expression: #` on `/agent-portal/`, `/product-brochures/`, `/professionals/`, `/sales-tools/`; `+130px` desktop overflow on `/pickleball/` at `1440px`; `25` published pages with hardcoded `oceanviewstg.wpengine.com` links/PDFs (needs search-replace on prod cutover).
   - **P2:** Mobile `<44px` tap targets on WP (`.ov-footer-social-btn` `30×30`, footer checkbox `13×20`, `.ov-btn` `43px`, `.ov-text-link` `29px`); `11` pages with `h1 !== 1` (incl. `/blog/` `h1=0`, `/fixed-indexed-annuity-calculator/` `h1=44`); PHP 8.2 warning `$extra_class` in `tcm-vc/class/vc_products_accordion_details.php:157`.
 
-**Next:** Either fix the WP theme/JS bugs in `oceanviewlife` (jQuery `#` error, `/pickleball/` overflow, mobile `<44px` CSS) and prepare a staging deploy, or write `docs/PROD_CUTOVER_CHECKLIST.md`.
+- **Theme fixes committed & pushed (`MattybotStew/oceanview-wp-theme` @ `9470dc9`):**
+  - `footer.php`: added update-safe `window.snp_resp` guard against empty `#snp_popup` value — verified `0` uncaught JS errors across `/professionals/`, `/sales-tools/`, `/product-brochures/`, `/agent-portal/` even on viewport resize.
+  - `oceanview-wpbakery.css`: added `html, body { overflow-x: clip; }` (verified `/pickleball/` `1440px` `sw: 1440`, down from `1570`), boosted `.ov-prd-card--dark .ov-prd-rate-lbl` contrast (`0.55 → 0.78`), and added `@media (max-width: 767px)` `≥44px` touch targets (`.ov-footer-social-btn` `44×44`, footer checkbox `44×44` hitbox preserving `20×20` box, `.ov-btn`, `.ov-text-link`, `.ov-back-link`, `.gform_button`).
+- **Prod runbook:** wrote `docs/PROD_CUTOVER_CHECKLIST.md` covering SFTP staging promotion of the 2 updated theme files, the 3 WP Admin typos + `/blog/` H1, ACF rate schedule sign-off, WPE backup + `oceanviewstg.wpengine.com` search-replace, post-cutover smoke tests, and rollback.
+
+**Next:** SFTP-upload `footer.php` and `oceanview-wpbakery.css` (`9470dc9`) to WPE staging when ready, or optionally add `npm run qa` to GitHub Actions CI.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 
