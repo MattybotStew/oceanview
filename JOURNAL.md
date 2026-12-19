@@ -23,8 +23,17 @@ Shared session log for all AI agents. Newest entries at the top.
   - Visually inspected 10 core Local WP pages at `1440px` & `390px` (noted P1 polish items: Home `<h1>` still `w800` italic, dark-hero eyebrow `#2494C1` contrast, `/rates/` `"Editorial New"` font typo, mobile `/products/` sticky bar over footer, plus `/blog/` 11.7 MB PNGs & double-modal `PROFESSIONALS` flow cookie `snp_snppopup-welcome2221=1`).
   - Built repeatable `scripts/sync-wp-mirror.mjs` (`npm run mirror:sync`) and `scripts/serve-wp-mirror.mjs` (`npm run mirror:serve` → `http://localhost:4174/` + `/_directory.html`), syncing **192/192 published Local WP URLs** (`92` pages, `63` blog, `10` pro-blog, `23` press releases, `4` training videos) + 948 local assets + theme fonts/images + `gravityforms/assets/js/dist/` into gitignored `wp-mirror/` (`388 MB`, ~15s sync). Verified 13 core mirror routes in Playwright (`13/13` HTTP 200, `0` broken images, `0` overflow).
   - Created `docs/LOCAL_CHANGES_QUEUE.md` (and wired it into `AGENTS.md` rules + doc map) as the single living promotion tracker for all Local theme, `tcm-vc` plugin, and WP Admin edits (`Local → Mirror → Staging → Prod`), pre-loaded with `#01–#04` ready on Local and `B01–B08` planned backlog.
+- **`B01–B05` prototyped & verified in `wp-mirror/` (`http://localhost:4174/`) ONLY (Local WP left untouched):**
+  - Per Matt's direction to explore strictly in the new static clone first, kept `~/Local Sites/oceanview/` clean (`c39335d`) and applied `B01–B05` directly inside `wp-mirror/` (`oceanview-wpbakery.css`, `products/index.html`, and all `192` HTML pages' header popup).
+  - Verified live on `http://localhost:4174/` via Playwright (`0` JS errors, `0` overflow, visual screenshots inspected):
+    - `B01`: Header `PROFESSIONALS` popup keeps 2 links (`Agent Portal`, `Sales Tools`) + `View all professional resources ›` + `"For licensed financial professionals only."`, `44×44` close btn, clean card hover border + chevron nudge; clicking through sets `snp_snppopup-welcome2221=1` and skips Ninja Popup `#2221`, while direct incognito visits to `/professionals/` still fire `#2221`.
+    - `B02`: Home `/` (`w400`, upright) & `/lpl-landing-page/` (upright) match Dec 8 standard.
+    - `B03`: Dark-hero / navy / CTA-banner eyebrows render `#70BABF` (`rgb(112, 186, 191)`).
+    - `B04`: `/rates/` `<h1>` renders loaded `PP Editorial New` (`w400`) + `"Editorial New"` font alias added.
+    - `B05`: Mobile `/products/` (`390×844`) shows both category pills side-by-side (`175×44`, unclipped) and slides `.ov-prd-nav` away (`.is-past`) once scrolled past the catalog so the footer is unobstructed.
+  - Updated `docs/LOCAL_CHANGES_QUEUE.md` Section 2 (`Mirror ✅ / Local WP ⏳ / Staging ⏳ / Prod ⏳`).
 
-**Next:** Start knocking out `B01` (`PROFESSIONALS` single-popup flow) and `B02–B05` (P1 Local WP visual polish), logging each row in `docs/LOCAL_CHANGES_QUEUE.md` and refreshing `wp-mirror/` via `npm run mirror:sync`. Holding all WPE staging uploads until Matt says go.
+**Next:** Let Matt explore `B01–B05` live at `http://localhost:4174/`; once he signs off on what he wants kept, port approved changes cleanly to Local WP (`oceanviewlife` + `tcm-vc`) — still holding all WPE staging/prod uploads until Matt explicitly says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 

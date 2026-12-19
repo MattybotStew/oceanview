@@ -25,22 +25,31 @@
 
 ---
 
-## 2. Planned Local Backlog (Not Yet Applied)
+## 2. Prototype / Exploration in Static Clone (`wp-mirror/`, `http://localhost:4174/`) — Not Yet Applied to Local WP
+
+> Changes below are **live ONLY in the `wp-mirror/` static clone** so Matt can inspect and iterate safely without touching Local WP (`~/Local Sites/oceanview/`), Staging, or Production. Once approved, port them into `oceanviewlife` / `tcm-vc` on Local WP and promote to Section 1.
+
+| # | Priority | Change | Target (when promoted to Local WP) | Mirror (`:4174`) | Local WP | Staging | Prod | Notes |
+|---|---|---|---|:---:|:---:|:---:|:---:|---|
+| B01 | P1 | Solve `PROFESSIONALS` double-popup flow: kept 2 links (`Agent Portal`, `Sales Tools`) + `View all professional resources ›` + `"For licensed financial professionals only."`; clicking any link in Popup #1 sets `snp_snppopup-welcome2221=1; path=/; SameSite=Lax` so Popup #2 only fires on direct landings; full-card border hover + chevron nudge + `44×44` close btn | `oceanviewlife/header.php`, `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified both paths in Playwright (Path A skips `#2221`; Path B direct visit fires `#2221`) |
+| B02 | P1 | Home `<h1>` & card/banner headings aligned to upright `400` weight (removed `800` + italic overrides); LPL hero & closing banner upright accent | `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified on `/` & `/lpl-landing-page/` (`w400`, `fontStyle: normal`) |
+| B03 | P1 | Dark-hero eyebrow contrast (`#2494C1` → `#70BABF`) on Products, MYGA, FIA, Client Resources, navy bands, and dark CTA banners | `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified `rgb(112, 186, 191)` on `/products/` & `/client-resources/` |
+| B04 | P1 | Fix `/rates/` `<h1>` font fallback (`"Editorial New"` → `"PP Editorial New"` via `.ov-h1..h3` `--ov-ff-display` + `"Editorial New"` `@font-face` alias) | `oceanview-wpbakery.css` | ✅ | ⏳ | ⏳ | ⏳ | Verified `PP Editorial New` loaded & rendered on `/rates/` |
+| B05 | P1 | Fix mobile `/products/` sticky sub-nav: slide away via `.is-past` once scrolled past product catalog (never covers footer, zero layout jump) & fit both category pills side-by-side (`175×44`, zero clipping) at `390px` | `oceanview-wpbakery.css`, `tcm-vc/class/vc_prd_scrollspy_nav.php` | ✅ | ⏳ | ⏳ | ⏳ | Verified at `390×844` (stuck + footer) |
+
+---
+
+## 3. Planned Backlog (Not Yet Applied Anywhere)
 
 | # | Priority | Planned Change | Layer | Target | Notes |
 |---|---|---|---|---|---|
-| B01 | P1 | Solve `PROFESSIONALS` double-popup flow: clicking any link in Popup #1 (`header.php`) sets `snp_snppopup-welcome2221=1; path=/` so Popup #2 only fires on direct landings; polish Popup #1 card hover border (`border-left` → full `1px` teal border + chevron nudge + `44×44` close btn) | Theme | `oceanviewlife/header.php`, `oceanview-wpbakery.css` | Confirmed cookie via Playwright (`snp_snppopup-welcome2221=1`) |
-| B02 | P1 | Home `<h1>` upright `400` weight (currently bold `800` + italic) & mobile Home stats `400` weight; LPL hero upright accent | Theme | `oceanview-wpbakery.css` | Aligns Home & LPL with Dec 8 upright `400` design decision |
-| B03 | P1 | Dark-hero eyebrow contrast (`#2494C1` → `#70BABF`) on Products, MYGA, FIA, Client Resources | Theme | `oceanview-wpbakery.css` | Currently ~2:1 contrast on dark scrim |
-| B04 | P1 | Fix `/rates/` `<h1>` font-family typo (`"Editorial New"` → `"PP Editorial New"`) | Theme / Page | `oceanview-wpbakery.css` (or `/rates/` post `#6158`) | Caught in Local telemetry |
-| B05 | P1 | Fix mobile `/products/` sticky category bar overlapping dark navy footer (`207px` fixed height at `390px`) & mid-word clipped second pill | Theme | `oceanview-wpbakery.css` / JS | Caught in `products-390-footer.png` |
 | B06 | P1 | Fix 3 live copy typos + `/rates/` comma spacing (`"4 Artices"`, `"Anual"`, lowercase `"credits are calculated..."`, `"2,3,4, 5,6, 7"`) | WP Admin DB | Posts `#7502`, `#61`, `#7580`, `#6158` | Manual WP Admin edits (never push Local DB) |
 | B07 | P2 | Compress `/blog/` 5 uncompressed PNGs (`11.67 MB` payload) & `>1 MB` hero WebPs on Home/MYGA/FIA; audit BugHerd widget & double-loaded reCAPTCHA (`359 KB × 2`) | Media / Plugins | `wp-content/uploads/` + WPCode/plugins | Major LCP / Core Web Vitals win |
 | B08 | P2 | Compliance sign-off on ACF shared rates (`reviewed_date` on FIA, `valid_through`, withheld products) + `oceanviewstg.wpengine.com` search-replace across 25 pages at prod cutover | WP Admin / WPE | Shared Rates ACF + Prod DB | See [`docs/PROD_CUTOVER_CHECKLIST.md`](PROD_CUTOVER_CHECKLIST.md) |
 
 ---
 
-## 3. Promoted to Staging / Production (Archive)
+## 4. Promoted to Staging / Production (Archive)
 
 | Date | What | Target | Environment | Verified |
 |---|---|---|---|---|
