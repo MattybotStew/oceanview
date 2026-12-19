@@ -41,7 +41,7 @@ export function BandTable({ product }) {
             <tr key={band.label} style={{ background: i % 2 === 0 ? '#fff' : 'var(--ov-surface-tint)', borderTop: i === 0 ? 'none' : '1px solid rgba(13,31,78,.07)' }}>
               <td style={{ ...td, textAlign: 'left', fontWeight: 600, color: '#0D1F4E' }}>{band.label}</td>
               {band.values.map((v, j) => (
-                <td key={j} style={{ ...td, color: v === '—' ? '#B6BFCB' : '#2494C1', fontFamily: 'var(--ov-ff-display)', fontSize: v === '—' ? 15 : 18, fontWeight: 600 }}>{v}</td>
+                <td key={j} style={{ ...td, color: v === '—' ? '#B6BFCB' : '#2494C1', fontFamily: 'var(--ov-ff-display)', fontSize: v === '—' ? 15 : 18, fontWeight: 400 }}>{v}</td>
               ))}
             </tr>
           ))}

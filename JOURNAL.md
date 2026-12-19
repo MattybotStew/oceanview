@@ -47,8 +47,11 @@ Shared session log for all AI agents. Newest entries at the top.
 - **Completed `B07` Phase 2 (Local WP media optimization — `-113.36 MB`, `-76.8%`):**
   - Backed up untouched originals to `~/Local Sites/oceanview/uploads-originals-backup-2026-12-19/` (outside `app/public/`) and compressed **117/121** referenced upload images `≥500 KB` from **`147.56 MB → 34.20 MB`** while preserving exact filenames, formats, and WordPress `-WxH` thumbnail dimensions (Home hero `1027→197 KB`, Products hero `848→159 KB`, 3 AdobeStock JPEGs `9.7–11.5 MB → 286–353 KB`, `/blog/` 17-image payload `~12 MB → 2.76 MB`).
   - Saved exact 117-file manifest to `docs/parity/OPTIMIZED-MEDIA-2026-12-19.json`, visually verified crispness via Playwright screenshots on `https://oceanview.local/`, re-synced `wp-mirror/` (`192/192`), and logged `#11` in `docs/LOCAL_CHANGES_QUEUE.md`.
+- **Full dual-site regression QA PASSED + React parity sync:**
+  - Re-ran full 92-page × `[1440px, 390px]` Playwright QA sweep on `https://oceanview.local/`: `0` JS errors, `0` broken images, `0` horizontal overflow, `0` PHP notices, `0` `<44px` mobile tap targets.
+  - Synced React prototype (`src/components/ProfessionalPopup.jsx` to 2 links + compliance note + card border hover + `44×44` close btn; `src/components/RatesPage.jsx` rate cells `600 → 400`) and verified `npm run check` PASSED (`86 routes × [1440px, 390px]`, `0` errors/overflow/broken images/a11y/tap issues).
 
-**Next:** All local engineering & UX/performance backlog items (`#01–#11`) are complete and verified. Only `B08` (compliance ACF rate sign-off + Staging/Prod promotion) remains — holding all WPE staging/prod uploads until Matt explicitly says go.
+**Next:** Ready for Matt's sign-off to promote `#01–#11` to WPE Staging (6 SFTP code files + optional 117 optimized media uploads + 4 WP Admin typos) and compliance ACF rate review (`B08`). Holding all WPE staging/prod uploads until Matt explicitly says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 
