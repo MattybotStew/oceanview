@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "qa": "node scripts/qa-sweep.mjs",
     "check": "npm run build && npm run qa",
+    "mirror:sync": "node scripts/sync-wp-mirror.mjs",
+    "mirror:serve": "node scripts/serve-wp-mirror.mjs",
     "deploy": "npm run build && gh-pages -d dist",
     "figma:init": "figma init --project .",
     "figma:fetch": "figma fetch --project .",

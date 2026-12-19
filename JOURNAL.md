@@ -19,8 +19,11 @@ Shared session log for all AI agents. Newest entries at the top.
   - **Custom plugin (`wp-content/plugins/tcm-vc` on Local):** `vc_featured_post.php:91` (`<h1 class="ov-h2">` so `/blog/` now has `h1=1`), `vc_products_accordion_details.php:146-157` (added `'extra_class' => ''` + `esc_attr()` fixing PHP 8.2 warning).
   - **Verified:** `92/92` HTTP 200, `0` broken images, `0` JS errors, `0` overflow (`1440px` & `390px`), `0` `<44px` mobile tap targets, `/blog/` `h1=1`, and `tests/shared-rates-regression.php` PASSED.
 - **Prod runbook:** wrote `docs/PROD_CUTOVER_CHECKLIST.md` listing the exact 4 Local files (`footer.php`, `oceanview-wpbakery.css`, `vc_featured_post.php`, `vc_products_accordion_details.php`), the 3 WP Admin typos, ACF rate sign-off, WPE backup + `oceanviewstg.wpengine.com` search-replace, post-cutover smoke tests, and rollback.
+- **Visual frontend inspection + exact Local WP static mirror (`wp-mirror/`):**
+  - Visually inspected 10 core Local WP pages at `1440px` & `390px` (noted P1 polish items: Home `<h1>` still `w800` italic, dark-hero eyebrow `#2494C1` contrast, `/rates/` `"Editorial New"` font typo, mobile `/products/` sticky bar over footer, plus `/blog/` 11.7 MB PNGs & double-modal `PROFESSIONALS` flow cookie `snp_snppopup-welcome2221=1`).
+  - Built repeatable `scripts/sync-wp-mirror.mjs` (`npm run mirror:sync`) and `scripts/serve-wp-mirror.mjs` (`npm run mirror:serve` → `http://localhost:4174/` + `/_directory.html`), syncing **192/192 published Local WP URLs** (`92` pages, `63` blog, `10` pro-blog, `23` press releases, `4` training videos) + 948 local assets + theme fonts/images + `gravityforms/assets/js/dist/` into gitignored `wp-mirror/` (`388 MB`, ~15s sync). Verified 13 core mirror routes in Playwright (`13/13` HTTP 200, `0` broken images, `0` overflow).
 
-**Next:** Continue nailing down any remaining Local items (e.g. fixing the 3 WP copy typos on Local or inspecting remaining legacy `h1 !== 1` pages) until Matt says to upload to staging.
+**Next:** Explore via `http://localhost:4174/` (`npm run mirror:serve`), apply the `PROFESSIONALS` single-popup cookie fix (`snp_snppopup-welcome2221=1`) and P1 Local WP visual polish (Home `400` upright H1, dark-hero eyebrow `#70BABF`, `/rates/` font fix, mobile `/products/` sticky bar), then re-sync mirror via `npm run mirror:sync`. Holding all WPE staging uploads until Matt says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 

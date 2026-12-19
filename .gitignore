@@ -21,3 +21,6 @@ src/figma/
 # auto-generated subdirectory AGENTS.md templates (keep root AGENTS.md tracked)
 **/AGENTS.md
 !/AGENTS.md
+
+# generated exact Local WP static mirror (rebuild anytime via `npm run mirror:sync`)
+wp-mirror/
