@@ -50,8 +50,11 @@ Shared session log for all AI agents. Newest entries at the top.
 - **Full dual-site regression QA PASSED + React parity sync:**
   - Re-ran full 92-page × `[1440px, 390px]` Playwright QA sweep on `https://oceanview.local/`: `0` JS errors, `0` broken images, `0` horizontal overflow, `0` PHP notices, `0` `<44px` mobile tap targets.
   - Synced React prototype (`src/components/ProfessionalPopup.jsx` to 2 links + compliance note + card border hover + `44×44` close btn; `src/components/RatesPage.jsx` rate cells `600 → 400`) and verified `npm run check` PASSED (`86 routes × [1440px, 390px]`, `0` errors/overflow/broken images/a11y/tap issues).
+- **Sitewide Hero `<h1>` Ultrabold `800` + `800 italic` accent standard (Matt decision 2026-12-19):**
+  - Audited live WPE Staging (`oceanviewstg.wpengine.com`) and confirmed mixed hero weights (`800` on Home & Compliance Corner vs `400` on inner pages). Per Matt's explicit call (**Option B — `800` Ultrabold** for hero headings), standardized all hero `<h1>` headings sitewide to `PP Editorial New` `800` Ultrabold + `800 italic` on hero `<em>` accents (keeping section `<h2>`/`<h3>` and `td.ov-cr-rate` at clean `400`).
+  - Verified live across all 15 core pages on `https://oceanview.local/` (including LPL & Cetera `h1.ov-h2`), pushed `7def0dd` to private `MattybotStew/oceanview-wp-theme`, re-synced `wp-mirror/` (`192/192`), synced React (`Hero.jsx`, `PageHero.jsx`, `RatesPage.jsx`, `tokens.css`), and updated `AGENTS.md`, `LOCAL_CHANGES_QUEUE.md`, and `PROD_CUTOVER_CHECKLIST.md`.
 
-**Next:** Ready for Matt's sign-off to promote `#01–#11` to WPE Staging (6 SFTP code files + optional 117 optimized media uploads + 4 WP Admin typos) and compliance ACF rate review (`B08`). Holding all WPE staging/prod uploads until Matt explicitly says go.
+**Next:** Ready for Matt's explicit go-ahead to upload `#01–#11` to WPE Staging (6 SFTP code files @ `7def0dd` + optional 117 optimized media uploads + 4 WP Admin typos) and compliance ACF rate review (`B08`). Holding all WPE staging/prod uploads until Matt explicitly says go.
 
 ## 2026-12-18 (Repo & Local status review + working tree cleanup) — Antigravity (Gemini)
 

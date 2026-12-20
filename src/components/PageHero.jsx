@@ -37,7 +37,7 @@ export default function PageHero({ image, imgFocus, badge, badgeStyle, eyebrow, 
                 </span>
               </div>
             )}
-            <h1 className="ov-hero-title" style={{ fontFamily: "var(--ov-ff-display)", fontWeight: 400, fontSize: "clamp(28px, 5.5vw, 63px)", lineHeight: 1.1, color: "#F2FCFF", margin: 0, ...titleStyle }}>
+            <h1 className="ov-hero-title" style={{ fontFamily: "var(--ov-ff-display)", fontWeight: 800, fontSize: "clamp(28px, 5.5vw, 63px)", lineHeight: 1.1, color: "#F2FCFF", margin: 0, ...titleStyle }}>
               {title && <>{title}{titleAccent && <><br /></>}</>}
               {titleAccent && <em style={{ fontStyle: 'normal', color: '#70BABF' }}>{titleAccent}</em>}
             </h1>

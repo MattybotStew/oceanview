@@ -7,12 +7,12 @@
 
 ## Phase A — Before Cutover (On Staging + Local Theme)
 
-### 1. Promote Local Theme & `tcm-vc` Fixes (`6aafbde`) to Staging via SFTP (when ready)
-Only **6 files** changed on Local since the Dec 14 staging sync (nothing uploaded until you say go — see [`docs/LOCAL_CHANGES_QUEUE.md`](LOCAL_CHANGES_QUEUE.md) for the full `#01–#10` table):
-- **Theme (`MattybotStew/oceanview-wp-theme` @ `45c81d7..6aafbde`):**
+### 1. Promote Local Theme & `tcm-vc` Fixes (`7def0dd`) to Staging via SFTP (when ready)
+Only **6 files** changed on Local since the Dec 14 staging sync (nothing uploaded until you say go — see [`docs/LOCAL_CHANGES_QUEUE.md`](LOCAL_CHANGES_QUEUE.md) for the full `#01–#11` table):
+- **Theme (`MattybotStew/oceanview-wp-theme` @ `45c81d7..7def0dd`):**
   - `wp-content/themes/oceanviewlife/header.php` — single-step `PROFESSIONALS` popup flow (`snp_snppopup-welcome2221=1` cookie + `"For licensed financial professionals only."` note), plus removed duplicate Font Awesome 5.15.4 and unused render-blocking GSAP/ScrollTrigger `<script>` tags.
   - `wp-content/themes/oceanviewlife/footer.php` — update-safe `window.snp_resp` guard (eliminates Ninja Popups 4.7.5 `Syntax error, unrecognized expression: #` on `/professionals/`, `/sales-tools/`, `/product-brochures/`, `/agent-portal/`).
-  - `wp-content/themes/oceanviewlife/oceanview-wpbakery.css` — `html, body { overflow-x: clip; }` (`/pickleball/` overflow), dark-card rate label contrast (`0.55 → 0.78`), `@media (max-width: 767px)` `≥44px` tap targets (`92 → 0`), complete 14-file `PP Editorial New`/`PP Mori` `@font-face` + `"Editorial New"` alias, upright-`400` headings & `td.ov-cr-rate` cells, `#70BABF` dark-hero/navy/CTA eyebrows, `PROFESSIONALS` popup polish, and mobile `/products/` sticky sub-nav pills & `.is-past` auto-hide.
+  - `wp-content/themes/oceanviewlife/oceanview-wpbakery.css` — `html, body { overflow-x: clip; }` (`/pickleball/` overflow), dark-card rate label contrast (`0.55 → 0.78`), `@media (max-width: 767px)` `≥44px` tap targets (`92 → 0`), complete 14-file `PP Editorial New`/`PP Mori` `@font-face` + `"Editorial New"` alias, **sitewide `800` Ultrabold hero `<h1>` + `800 italic` hero `<em>` accents** (keeping section `<h2>`/`<h3>` & `td.ov-cr-rate` at `400`), `#70BABF` dark-hero/navy/CTA eyebrows, `PROFESSIONALS` popup polish, and mobile `/products/` sticky sub-nav pills & `.is-past` auto-hide.
 - **Custom Oceanview plugin (`tcm-vc`, on Local):**
   - `wp-content/plugins/tcm-vc/class/vc_featured_post.php` — `<h1 class="ov-h2">` so `/blog/` (`id=1933`) has a proper `<h1>`.
   - `wp-content/plugins/tcm-vc/class/vc_products_accordion_details.php` — add `'extra_class' => ''` default + `esc_attr()` (eliminates PHP 8.2 `Undefined variable $extra_class` warning).

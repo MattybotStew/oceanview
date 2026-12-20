@@ -59,7 +59,7 @@ const heroStyles = {
   },
   h1: {
     fontFamily: "var(--ov-ff-display)",
-    fontWeight: 400,
+    fontWeight: 800,
     fontSize: "clamp(28px, 8vw, 63px)",
     lineHeight: 1.1,
     color: "#F2FCFF",

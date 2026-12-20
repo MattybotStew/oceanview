@@ -8,7 +8,7 @@ const S = {
   eyebrowRow: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 },
   eyebrowLine: { width: 18, height: 1, background: '#2494C1', flexShrink: 0 },
   eyebrow: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' },
-  h1: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(34px,4.4vw,56px)', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#0D1F4E', margin: 0 },
+  h1: { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(34px,4.4vw,56px)', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#0D1F4E', margin: 0 },
   h2: { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(24px,2.4vw,32px)', color: '#0D1F4E', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0 },
   h3: { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 12, letterSpacing: '1px', textTransform: 'uppercase', color: '#2494C1', margin: 0 },
   body: { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, color: '#4A5568', lineHeight: 1.7, margin: 0 },
