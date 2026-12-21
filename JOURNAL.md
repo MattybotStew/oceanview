@@ -18,8 +18,11 @@ Shared session log for all AI agents. Newest entries at the top.
   - Mapped `PP Mori` `font-weight: 600 700` to `PPMori-Semibold` / `SemiboldItalic` in both `src/styles/tokens.css` and `wp-mirror/` (stops `<strong>`/`<b>` jumping to `900 Black`).
   - Visually audited 10 product detail, strategy, comparison & campaign pages (`MYGA`, `CurrentRate`, `FIA`, `CapLock`, `MSCI World`, `CapLock vs Harbourview`, `Protection for What's Next`, `Alzheimer's Awareness`, `National Senior Games`, `Pickleball`); caught & fixed `/national-senior-games/` and `/pickleball/` `.hero_section_v2` missing `<h1>` (`h1Count: 0 → 1`), `800` Ultrabold + `800 italic` hero titles, `400` subtitle weight, and side-by-side desktop CTAs.
 - Verified `npm run check` PASSED (`86 routes × [1440px, 390px]`) and logged `B09` in `docs/LOCAL_CHANGES_QUEUE.md`.
+- **Batch 3 visual QA (Insights, Articles, Newsroom, Brochures, FAQs, Legal — 10 pages × `[1440px, 390px]` on `http://localhost:4174/`):**
+  - `10/10` HTTP 200, `0` JS errors, `0` overflow, `0` broken images; `Retirement Risk Series`, `Life Events Series`, `Market Risk`, `Brochures`, `Agent FAQs`, and `Privacy Notice` clean.
+  - Logged 4 findings as **`B10`** in `docs/LOCAL_CHANGES_QUEUE.md` and updated `docs/PROD_CUTOVER_CHECKLIST.md`: (1) `/professional-blog/` `page-id-6076` hero `<h1>` still `400` + square `0px` photo corners; (2) `/disclaimers/` prints `www.oceanviewstg.wpengine.com` twice in visible text (added to search-replace checklist), cites stale Dec 11, 2024 AM Best date, and `General` heading sits ~16px left of body paragraphs; (3) single blog post `← Back to Blog` tight top padding + `h3` (`800`) > `h2` (`400`) inverted weight; (4) `/newsroom/` `"News Room"` vs `"Newsroom"`.
 
-**Next:** All edits remain strictly in-repo (`wp-mirror/` + React). Promote `B09` to Local WP whenever Matt wants; never upload to WPE.
+**Next:** All edits & notes remain strictly in-repo. Fix `B10` in-repo, inspect interactive chrome (mega-menus, mobile drawer, footers), or promote `B09`/`B10` to Local WP whenever Matt says; never upload to WPE.
 
 ## 2026-12-19 (Local WP 92-page Playwright QA sweep) — Antigravity (Gemini)
 

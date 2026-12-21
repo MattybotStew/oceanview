@@ -36,7 +36,7 @@ Since Dec 14 removed the `ov_rates_public_enabled()` environment gate in `inc/sh
   - `caplock-fia` (eff `2026-11-20` — **`reviewed_date` currently blank**)
 - [ ] Confirm with Mae/compliance whether `reviewed_date` (FIA schedules) and `valid_through` (blank across all 10) should be populated before go-live.
 - [ ] Confirm **withheld products** (`levelcap-fia`, `horizon-myga`, `topsider-fia`) remain unconfigured unless channel-approved rates have been signed off (they currently fail closed cleanly with `rate_acf_missing`).
-- [ ] Confirm client sign-off on `/privacy-notice/` (Sep 2026 notice) and `/disclaimers/` cleanup.
+- [ ] Confirm client sign-off on `/privacy-notice/` (Sep 2026 notice) and `/disclaimers/` cleanup (currently still cites stale **`A.M. Best Rating as of December 11, 2024`** instead of `February 11, 2026`, and prints `www.oceanviewstg.wpengine.com` twice in visible text).
 
 ---
 
@@ -46,11 +46,13 @@ Since Dec 14 removed the `ov_rates_public_enabled()` environment gate in `inc/sh
 - [ ] **2. Create a manual WP Engine Staging backup checkpoint** (Files + DB).
 - [ ] **3. Confirm `wp-content/uploads/2026/12/*.pdf`** (e.g., `Harbourview_MYGA_DISC-CA-Rev.-10.22.pdf`, `Harbourview_MYGA_DISC-Rev.-10.22-3.pdf`) are included in the file copy.
 - [ ] **4. Copy Staging → Production** (Files + Database) in WPE User Portal, OR deploy theme + selected tables per WPE process.
-- [ ] **5. Run URL search-replace on Production DB** (25 published pages currently contain hardcoded `https://oceanviewstg.wpengine.com` links/PDFs — see `docs/parity/WP-LOCAL-QA.md`):
+- [ ] **5. Run URL search-replace on Production DB** (25+ published pages currently contain hardcoded `https://oceanviewstg.wpengine.com` links/PDFs, and `/disclaimers/` prints plain `www.oceanviewstg.wpengine.com` twice in body text — see `docs/parity/WP-LOCAL-QA.md`):
   ```bash
   wp search-replace 'https://oceanviewstg.wpengine.com' 'https://oceanviewlife.com' --dry-run
+  wp search-replace 'www.oceanviewstg.wpengine.com' 'www.oceanviewlife.com' --dry-run
   # verify counts, then run without --dry-run
   wp search-replace 'https://oceanviewstg.wpengine.com' 'https://oceanviewlife.com'
+  wp search-replace 'www.oceanviewstg.wpengine.com' 'www.oceanviewlife.com'
   ```
 - [ ] **6. Flush caches & re-save Permalinks** (WP Admin → Settings → Permalinks → Save; WPE → Purge All Caches).
 - [ ] **7. Verify Search Engine Visibility** (WP Admin → Settings → Reading → ensure **"Discourage search engines"** is **UNCHECKED** on Production!).
