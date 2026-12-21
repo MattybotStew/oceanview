@@ -2,6 +2,23 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-21 (Inner-page & large-screen `1920px`/`2560px` visual QA + repo polish) — Antigravity (Gemini)
+
+**Ask:** Visually QA the 10 remaining inner pages and check how the design feels on larger monitors (`1920px`, `2560px`), working strictly inside this repo (`wp-mirror/` + React — no changes to Local WP or WPE).
+
+**Done:**
+- Captured & visually inspected 20 screenshots (`10 pages × [1440px, 390px]`) plus 12 large-screen screenshots (`6 pages × [1920px, 2560px]`) on `http://localhost:4174/`.
+- Applied & visually verified **`B09`** strictly inside this repo (`wp-mirror/`, `scripts/serve-wp-mirror.mjs`, and React `src/styles/tokens.css`, `src/components/Hero.jsx`, `src/components/PageHero.jsx`):
+  - Capped `.ov-hero-wrap`/`.ov-hero-wrapper` at `1440px` above `1480px` (was `1680px`), aligning hero cards 1:1 with the `1440px` navbar on `1920px` and `2560px` monitors.
+  - Set `/products/` hero `background-position: center 22%` so the portrait subject's head stays cleanly framed on wide screens.
+  - Tightened `.ov-state-table` `th`/`td` padding and allowed header wrap so all 9 columns (including `CURRENT RATE FIA`) fit inside `1200px` with `0px` clipping at `1440px`, `1920px`, and `2560px`; fixed mobile stacked `.ov-stats-inline` (`49`/`2`/`7`) to align flush-left with clean horizontal top dividers.
+  - Bumped mobile `.ov-hero-title` clamp floor from `28px → 34px` across `wp-mirror/` and React.
+  - Removed forced `<br />` inside Cetera `<h1>` + added italic `f` swash left breathing room; fixed `/professionals/` `"Agent FAQ's"` → `"Agent FAQs"`.
+  - Updated `scripts/serve-wp-mirror.mjs` to hide the localhost-only reCAPTCHA invalid-site-key badge on `http://localhost:4174/` preview.
+- Verified `npm run check` PASSED (`86 routes × [1440px, 390px]`) and logged `B09` in `docs/LOCAL_CHANGES_QUEUE.md`.
+
+**Next:** All edits remain strictly in-repo (`wp-mirror/` + React). Promote `B09` to Local WP whenever Matt wants; never upload to WPE.
+
 ## 2026-12-19 (Local WP 92-page Playwright QA sweep) — Antigravity (Gemini)
 
 **Ask:** Run a full Playwright QA sweep against Local WordPress (`https://oceanview.local/`).

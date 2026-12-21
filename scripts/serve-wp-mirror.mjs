@@ -57,6 +57,17 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(target).toLowerCase();
+  if (ext === '.html') {
+    let html = fs.readFileSync(target, 'utf8');
+    // Hide the localhost-only reCAPTCHA "invalid site key" warning badge during local preview
+    html = html.replace('</head>', '<style>.grecaptcha-badge{display:none!important}</style></head>');
+    res.writeHead(200, {
+      'Content-Type': MIME[ext],
+      'Cache-Control': 'no-cache',
+    });
+    res.end(html);
+    return;
+  }
   res.writeHead(200, {
     'Content-Type': MIME[ext] || 'application/octet-stream',
     'Cache-Control': 'no-cache',
