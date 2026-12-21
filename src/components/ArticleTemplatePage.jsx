@@ -40,7 +40,7 @@ const P = {
   eyebrowRow:  { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 },
   eyebrowLine: { width: 18, height: 1, background: '#2494C1', flexShrink: 0 },
   eyebrow:     { fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' },
-  h1:          { fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(28px,4vw,42px)', color: '#233D7C', letterSpacing: '-0.02em', lineHeight: 1.2, margin: 0 },
+  h1:          { fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(34px,4vw,46px)', color: '#233D7C', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0 },
   date:        { fontFamily: 'var(--ov-ff-sans)', fontSize: 13, color: '#6B7280', margin: 0 },
   body:        { fontFamily: 'var(--ov-ff-sans)', fontSize: 15, lineHeight: 1.7, color: '#4A5568', margin: 0 },
   bodyBold:    { fontFamily: 'var(--ov-ff-sans)', fontWeight: 700, fontSize: 15, lineHeight: 1.7, color: '#4A5568', margin: 0 },
@@ -131,7 +131,7 @@ function SeriesLayout({ post }) {
             <div style={{ width: 18, height: 1, background: '#2494C1', flexShrink: 0 }} />
             <span style={{ fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 10, letterSpacing: '1.4px', textTransform: 'uppercase', color: '#2494C1' }}>{post.series}</span>
           </div>
-          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 400, fontSize: 'clamp(32px,4.5vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
+          <h1 style={{ fontFamily: 'var(--ov-ff-display)', fontWeight: 800, fontSize: 'clamp(34px,4.5vw,57.6px)', letterSpacing: '-0.025em', lineHeight: 1.08, color: '#0D1F4E', margin: '0 auto 24px', maxWidth: '22ch' }}>
             {post.title}
           </h1>
           <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 'clamp(15px,1.4vw,17px)', lineHeight: 1.65, color: '#4A5568', margin: '0 auto', maxWidth: '54ch' }}>
