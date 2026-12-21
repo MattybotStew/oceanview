@@ -59,12 +59,12 @@
 @font-face {
   font-family: "PP Mori";
   src: url("../fonts/PPMori-Semibold.otf") format("opentype");
-  font-weight: 600; font-style: normal; font-display: swap;
+  font-weight: 600 700; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "PP Mori";
   src: url("../fonts/PPMori-SemiboldItalic.otf") format("opentype");
-  font-weight: 600; font-style: italic; font-display: swap;
+  font-weight: 600 700; font-style: italic; font-display: swap;
 }
 @font-face {
   font-family: "PP Mori";

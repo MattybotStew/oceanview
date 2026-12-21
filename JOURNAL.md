@@ -15,6 +15,8 @@ Shared session log for all AI agents. Newest entries at the top.
   - Bumped mobile `.ov-hero-title` clamp floor from `28px → 34px` across `wp-mirror/` and React.
   - Removed forced `<br />` inside Cetera `<h1>` + added italic `f` swash left breathing room; fixed `/professionals/` `"Agent FAQ's"` → `"Agent FAQs"`.
   - Updated `scripts/serve-wp-mirror.mjs` to hide the localhost-only reCAPTCHA invalid-site-key badge on `http://localhost:4174/` preview.
+  - Mapped `PP Mori` `font-weight: 600 700` to `PPMori-Semibold` / `SemiboldItalic` in both `src/styles/tokens.css` and `wp-mirror/` (stops `<strong>`/`<b>` jumping to `900 Black`).
+  - Visually audited 10 product detail, strategy, comparison & campaign pages (`MYGA`, `CurrentRate`, `FIA`, `CapLock`, `MSCI World`, `CapLock vs Harbourview`, `Protection for What's Next`, `Alzheimer's Awareness`, `National Senior Games`, `Pickleball`); caught & fixed `/national-senior-games/` and `/pickleball/` `.hero_section_v2` missing `<h1>` (`h1Count: 0 → 1`), `800` Ultrabold + `800 italic` hero titles, `400` subtitle weight, and side-by-side desktop CTAs.
 - Verified `npm run check` PASSED (`86 routes × [1440px, 390px]`) and logged `B09` in `docs/LOCAL_CHANGES_QUEUE.md`.
 
 **Next:** All edits remain strictly in-repo (`wp-mirror/` + React). Promote `B09` to Local WP whenever Matt wants; never upload to WPE.
