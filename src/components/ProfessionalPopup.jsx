@@ -89,17 +89,14 @@ export default function ProfessionalPopup({ open, onClose }) {
           {LINKS.map(l => <PopupLink key={l.label} {...l} onClose={onClose} />)}
         </div>
 
-        <div style={{ borderTop: '1px solid rgba(13,31,78,.08)', marginTop: 16, paddingTop: 14, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '8px 16px' }}>
+        <div style={{ borderTop: '1px solid rgba(13,31,78,.08)', marginTop: 16, paddingTop: 12 }}>
           <a
             href="#professionals"
             onClick={(e) => { e.preventDefault(); window.location.hash = 'professionals'; window.scrollTo({ top: 0, behavior: 'instant' }); onClose(); }}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 36, fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-600)', textDecoration: 'none' }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 44, fontFamily: 'var(--ov-ff-sans)', fontWeight: 600, fontSize: 13, color: 'var(--ov-navy-600)', textDecoration: 'none' }}
           >
-            View all professional resources <ArrowRight size={13} strokeWidth={2} />
+            View all resources for licensed professionals <ArrowRight size={13} strokeWidth={2} />
           </a>
-          <p style={{ fontFamily: 'var(--ov-ff-sans)', fontSize: 11, color: 'rgba(13,31,78,.55)', margin: 0 }}>
-            For licensed financial professionals only.
-          </p>
         </div>
       </div>
     </div>

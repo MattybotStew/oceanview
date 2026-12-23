@@ -12,6 +12,7 @@ Shared session log for all AI agents. Newest entries at the top.
 - **Root-caused & fixed `<h1>` weight bug:** an older Dec 9 rule in `src/styles/tokens.css` (`#app h1, #app h1 * { font-weight: 400 !important; font-style: normal !important }`, specificity `(1,0,1)`) was beating `.ov-hero-title { font-weight: 800 !important }` (`(0,1,0)`) and `.home-v2-page .ov-hero-title` (`(0,2,0)`) on **every single route** (and 20+ inner pages didn't carry `.ov-hero-title` at all).
 - Replaced that rule in `src/styles/tokens.css` with `#app h1, #app h1 *, #app .ov-hero-title, #app .ov-hero-title *` at `800 normal` + `em` at `800 italic`, keeping `#app h2–h6` at `400 normal`.
 - Added permanent `h1` `800` + `h1 em` `800 italic` checks to `scripts/qa-sweep.mjs` and verified `npm run check` PASSED across all **86 routes × `[1440px, 390px]`**.
+- Combined the `ProfessionalPopup.jsx` footer link + compliance note into a single plain-English link: `"View all resources for licensed professionals →"` (`minHeight: 44`).
 
 **Note:** Local WP remains untouched at `7def0dd` (Dec 19); `B09` and `B10` edits remain in-repo (`wp-mirror/` + React) only.
 
