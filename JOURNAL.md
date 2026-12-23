@@ -2,6 +2,16 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
+## 2026-12-23 (Vercel base-path support) — Antigravity (Gemini)
+
+**Ask:** Set up the repo for a new Vercel project (using the repo as a playground while leaving Local WP and WPE untouched).
+
+**Done:**
+- Updated `vite.config.js` `base` from hardcoded `'/oceanview/'` to `process.env.VERCEL ? '/' : '/oceanview/'` so Vercel serves cleanly from `/` while GitHub Pages and `npm run qa` keep `/oceanview/`.
+- Verified both `VERCEL=1 npm run build` (`<base href="/">`) and default `npm run build` (`<base href="/oceanview/">`), then pushed to `origin/main`.
+
+**Note:** Local WP remains untouched at `7def0dd` (Dec 19); `B09` and `B10` edits remain in-repo (`wp-mirror/` + React) only.
+
 ## 2026-12-21 (Inner-page & large-screen `1920px`/`2560px` visual QA + repo polish) — Antigravity (Gemini)
 
 **Ask:** Visually QA the 10 remaining inner pages and check how the design feels on larger monitors (`1920px`, `2560px`), working strictly inside this repo (`wp-mirror/` + React — no changes to Local WP or WPE).
