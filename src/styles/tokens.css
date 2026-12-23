@@ -2235,11 +2235,24 @@ a { color: inherit; text-decoration: none; }
 /* Home product cards: allow the 1-col grid to shrink below the card's min-content at 320px. */
 .home-v2-page .home-v2-product-grid > * { min-width: 0; }
 
-/* ── Sitewide heading rule (2026-12-09): every h1–h6 is weight 400 and upright.
-   !important because many headings carry inline weights; accents (<em>) inherit
-   the same treatment, per the "no italics in headings" decision. ───────────── */
-#app h1, #app h2, #app h3, #app h4, #app h5, #app h6,
-#app h1 *, #app h2 *, #app h3 *, #app h4 *, #app h5 *, #app h6 * {
+/* ── Sitewide heading rules:
+   - Every h1 (hero / page heading): PP Editorial New Ultrabold (800), with
+     800 italic on <em> accents (2026-12-19 sitewide decision).
+   - Section headings h2–h6: weight 400 and upright. ─────────────────────────── */
+#app h1,
+#app h1 *,
+#app .ov-hero-title,
+#app .ov-hero-title * {
+  font-weight: 800 !important;
+  font-style: normal !important;
+}
+#app h1 em,
+#app .ov-hero-title em {
+  font-weight: 800 !important;
+  font-style: italic !important;
+}
+#app h2, #app h3, #app h4, #app h5, #app h6,
+#app h2 *, #app h3 *, #app h4 *, #app h5 *, #app h6 * {
   font-weight: 400 !important;
   font-style: normal !important;
 }
@@ -2399,6 +2412,3 @@ html, body { overflow-x: clip; }
   .cr-brochure-grid { grid-template-columns: 1fr; }
 }
 
-/* Sitewide hero heading standard (2026-12-19): PP Editorial New Ultrabold (800), with Ultrabold Italic (800 italic) accents */
-.ov-hero-title { font-weight: 800 !important; }
-.ov-hero-title em { font-weight: 800 !important; font-style: italic !important; }

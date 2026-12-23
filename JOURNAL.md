@@ -2,13 +2,16 @@
 
 Shared session log for all AI agents. Newest entries at the top.
 
-## 2026-12-23 (Vercel base-path support) — Antigravity (Gemini)
+## 2026-12-23 (Vercel setup + killed rogue `#app h1` 400 rule) — Antigravity (Gemini)
 
-**Ask:** Set up the repo for a new Vercel project (using the repo as a playground while leaving Local WP and WPE untouched).
+**Ask:** Set up Vercel for the repo playground (`https://oceanviewwip.vercel.app/`), install Vercel CLI/skills/MCP for Antigravity, and find/kill whatever CSS rule was stopping hero `<h1>` headings from rendering at weight `800` everywhere.
 
 **Done:**
-- Updated `vite.config.js` `base` from hardcoded `'/oceanview/'` to `process.env.VERCEL ? '/' : '/oceanview/'` so Vercel serves cleanly from `/` while GitHub Pages and `npm run qa` keep `/oceanview/`.
-- Verified both `VERCEL=1 npm run build` (`<base href="/">`) and default `npm run build` (`<base href="/oceanview/">`), then pushed to `origin/main`.
+- Updated `vite.config.js` `base` to `process.env.VERCEL ? '/' : '/oceanview/'`; switched Vercel project `oceanview_wip` from `MattybotStew/oceanview_wip` to `MattybotStew/oceanview` (`main`) and verified live render at `https://oceanviewwip.vercel.app/` (`0` errors, `0` 404s, `0` broken images).
+- Completed Vercel agent setup (`vercel` CLI `68.9.0` logged in as `mattybotstew`, 9 global skills from `vercel-labs/agent-skills` in `~/.agents/skills`, `vercel` Streamable HTTP MCP merged into `~/.gemini/config/mcp_config.json`).
+- **Root-caused & fixed `<h1>` weight bug:** an older Dec 9 rule in `src/styles/tokens.css` (`#app h1, #app h1 * { font-weight: 400 !important; font-style: normal !important }`, specificity `(1,0,1)`) was beating `.ov-hero-title { font-weight: 800 !important }` (`(0,1,0)`) and `.home-v2-page .ov-hero-title` (`(0,2,0)`) on **every single route** (and 20+ inner pages didn't carry `.ov-hero-title` at all).
+- Replaced that rule in `src/styles/tokens.css` with `#app h1, #app h1 *, #app .ov-hero-title, #app .ov-hero-title *` at `800 normal` + `em` at `800 italic`, keeping `#app h2–h6` at `400 normal`.
+- Added permanent `h1` `800` + `h1 em` `800 italic` checks to `scripts/qa-sweep.mjs` and verified `npm run check` PASSED across all **86 routes × `[1440px, 390px]`**.
 
 **Note:** Local WP remains untouched at `7def0dd` (Dec 19); `B09` and `B10` edits remain in-repo (`wp-mirror/` + React) only.
 

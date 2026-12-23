@@ -93,7 +93,20 @@ async function sweepWidth(width, height, checkTapTargets) {
     const res = await page.evaluate((doTapCheck) => {
       const vw = window.innerWidth;
       const overflow = document.documentElement.scrollWidth > vw + 1;
-      const h1s = document.querySelectorAll('h1').length;
+      const h1Nodes = [...document.querySelectorAll('h1')];
+      const h1s = h1Nodes.length;
+      const badH1 = h1Nodes.flatMap((el) => {
+        const issues = [];
+        const cs = getComputedStyle(el);
+        if (cs.fontWeight !== '800') issues.push(`h1 weight=${cs.fontWeight}`);
+        for (const em of el.querySelectorAll('em')) {
+          const ecs = getComputedStyle(em);
+          if (ecs.fontWeight !== '800' || ecs.fontStyle !== 'italic') {
+            issues.push(`h1 em=${ecs.fontWeight} ${ecs.fontStyle}`);
+          }
+        }
+        return issues;
+      });
       const mains = document.querySelectorAll('main').length;
       const brokenImgs = [...document.querySelectorAll('img')]
         .filter((i) => i.complete && i.naturalWidth === 0)
@@ -132,11 +145,12 @@ async function sweepWidth(width, height, checkTapTargets) {
           }
         }
       }
-      return { overflow, h1s, mains, brokenImgs, unlabeled, emptyCtrl, smallTargets };
+      return { overflow, h1s, badH1, mains, brokenImgs, unlabeled, emptyCtrl, smallTargets };
     }, checkTapTargets);
 
     if (res.overflow) failures.push(`[${width}px] #${r}: horizontal overflow`);
     if (res.h1s !== 1) failures.push(`[${width}px] #${r}: h1 count=${res.h1s}`);
+    if (res.badH1.length) failures.push(`[${width}px] #${r}: ${res.badH1.join(', ')}`);
     if (res.mains !== 1) failures.push(`[${width}px] #${r}: main landmark count=${res.mains}`);
     if (res.brokenImgs.length) failures.push(`[${width}px] #${r}: broken images (${res.brokenImgs.join(', ')})`);
     if (res.unlabeled.length) failures.push(`[${width}px] #${r}: unlabeled controls (${res.unlabeled.join(', ')})`);
